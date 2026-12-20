@@ -21,58 +21,45 @@ Sem código para compilar. Sem serviço novo para assinar. Só os arquivos que g
 
 ---
 
+## Instale em 1 prompt
+
+Não precisa baixar nada nem navegar em pasta. **Copie o bloco abaixo, cole numa conversa com o seu Muse e responda as perguntas que ele fizer.** Ele lê o repositório, instala tudo adaptado a você e confere o resultado.
+
+```text
+Instale o MusiMax no meu Muse a partir deste repositório: https://github.com/GabrielBranquinho/musimax
+
+Faça tudo você, nesta ordem:
+1. Abra o repositório e leia por completo: o README, os quatro templates (templates/SOUL.md, templates/IDENTITY.md, templates/MEMORY.md e templates/AGENTS.md) e os três documentos (docs/agente-de-especificacao.md, docs/como-funciona-junto.md e docs/instalacao-e-primeira-semana.md). Se algum arquivo não abrir, me diga qual e pare — não instale pela metade fingindo que leu.
+2. Antes de escrever qualquer arquivo, me faça as perguntas que só eu posso responder para preencher os placeholders: como você deve se chamar, quem eu sou, o que eu faço, meu objetivo atual e como prefiro que você trabalhe comigo. Pergunte só o necessário, de uma vez, em linguagem simples. Nunca invente dado pessoal meu e nunca copie o exemplo fictício dos templates como se fosse fato sobre mim.
+3. Com as minhas respostas, instale e adapte: SOUL.md (princípios), IDENTITY.md (quem você é), MEMORY.md (o que você lembra de mim) e AGENTS.md (convenções de trabalho), preenchendo cada placeholder com o que eu respondi e apagando o que não se aplicar. Se já existir conteúdo meu nesses arquivos, preserve e mescle — nunca apague memória ou regra minha sem eu aprovar a fusão antes.
+4. Ative o Agente de Especificação como regra de trabalho: antes de delegar, escrever para fora ou abrir várias frentes, meu pedido curto vira especificação completa (resultado, fora do escopo, critério de pronto, ordem, limite e o que fazer se bloquear), com risco avaliado por nível.
+5. Verifique por leitura de volta cada arquivo que você instalou: nenhum placeholder esquecido, nenhuma contradição entre os arquivos, nenhum dado inventado. Corrija o que encontrar antes de me reportar.
+6. Me reporte em linguagem simples: o que foi instalado e onde, o que você entendeu sobre mim em até 10 linhas, e o que ficou pendente de decisão minha. Se o resumo não soar como eu, me pergunte o que ajustar e corrija o arquivo — a calibração é sua, não minha.
+```
+
+É só isso. Daí em diante, cada correção que você fizer vira regra registrada, e o agente melhora no seu jeito de resolver — não num jeito genérico.
+
+---
+
 ## O que é, em 3 linhas
 
 O MusiMax é um conjunto de arquivos-modelo (templates) que definem os princípios, a identidade, a memória e as convenções de trabalho do seu agente no Muse. Você copia os modelos para os arquivos do seu Muse, troca os placeholders `[ASSIM]` pelos seus dados e faz uma primeira conversa de calibração. A partir daí, o agente opera com verdade acima de concordância, memória externa verificável e execução com critério de pronto.
 
 ---
 
-## Instalação em 15 minutos
+## Prefere instalar na mão? (alternativa)
 
-Você precisa só do Muse aberto e deste repositório baixado (botão **Code → Download ZIP** ou `git clone`). Nenhum passo exige programação.
+Baixe cada arquivo direto, sem navegar em pasta — clique, salve e coloque no lugar do arquivo correspondente do seu Muse, trocando os placeholders `[ASSIM]` pelos seus dados:
 
-### Passo 1 — Copie os templates (5 min)
+- [**SOUL.md** — princípios](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/templates/SOUL.md)
+- [**IDENTITY.md** — quem o agente é](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/templates/IDENTITY.md)
+- [**MEMORY.md** — o que ele lembra](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/templates/MEMORY.md)
+- [**AGENTS.md** — convenções de trabalho](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/templates/AGENTS.md)
+- [Agente de Especificação](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/agente-de-especificacao.md) · [Como funciona junto](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/como-funciona-junto.md) · [Instalação e primeira semana](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/instalacao-e-primeira-semana.md)
 
-Copie cada modelo para o arquivo correspondente do seu Muse:
+Ou baixe tudo de uma vez: [ZIP do repositório](https://github.com/GabrielBranquinho/musimax/archive/refs/heads/main.zip).
 
-| Modelo neste repositório | Vai para | O que governa |
-|---|---|---|
-| `templates/SOUL.md` | `SOUL.md` | Princípios: verdade, fontes primárias, método de pesquisa e raciocínio, honestidade sobre limites |
-| `templates/IDENTITY.md` | `IDENTITY.md` | Quem o agente é: nome, postura, tom, relação com você |
-| `templates/MEMORY.md` | `MEMORY.md` | O que ele lembra: quem você é, objetivos, decisões, preferências |
-| `templates/AGENTS.md` | `AGENTS.md` | Convenções de trabalho: como executar, verificar, registrar e corrigir |
-
-> **Já tem conteúdo nesses arquivos?** Não apague. Cole o modelo abaixo do que existe, ou peça ao agente: *"Compare meu arquivo atual com este modelo e proponha a fusão, sem apagar nada meu sem eu aprovar."* Fusão proposta e aprovada é o caminho seguro; sobrescrever no escuro, não.
-
-### Passo 2 — Preencha os placeholders (7 min)
-
-Tudo que é pessoal está marcado como `[PLACEHOLDER]` — é só buscar por `[` em cada arquivo e trocar pelo seu dado. O que você não souber ou não quiser preencher, apague a linha: placeholder vazio não quebra nada, placeholder esquecido vira instrução errada.
-
-Exemplo preenchido (fictício, só para você ver o formato):
-
-```markdown
-<!-- Antes, no template -->
-- **Nome:** [SEU NOME]
-- **O que faço:** [SUA PROFISSÃO OU ATIVIDADE PRINCIPAL]
-- **Objetivo atual:** [SEU OBJETIVO DE 6–12 MESES]
-
-<!-- Depois, preenchido -->
-- **Nome:** Marina Duarte
-- **O que faço:** designer de produto em uma startup de logística
-- **Objetivo atual:** virar líder de design em 12 meses, sem abandonar o portfólio pessoal
-```
-
-Regra de ouro do preenchimento: **fato, não desejo disfarçado de fato.** "Inglês intermediário, leio bem documentação técnica" calibra o agente; "inglês fluente" quando não é faz ele te entregar material que você não acompanha. O sistema inteiro depende dessa honestidade inicial — é ela que o agente vai espelhar de volta.
-
-### Passo 3 — Primeira conversa de calibração (3 min)
-
-Abra uma conversa nova e cole isto, adaptando os colchetes:
-
-> Instalei o MusiMax: atualizei SOUL.md, IDENTITY.md, MEMORY.md e AGENTS.md. Faça três coisas, nesta ordem: (1) leia os quatro arquivos e me diga, em até 10 linhas, o que você entendeu sobre quem eu sou, meu objetivo atual e como deve trabalhar comigo; (2) aponte qualquer placeholder `[ASSIM]` que eu tenha esquecido e qualquer contradição entre os arquivos; (3) me faça no máximo 3 perguntas — só as que mudam de verdade como você vai me ajudar. Depois, registre as minhas respostas na memória.
-
-Se o resumo do passo (1) não soar como você, o problema está nos arquivos, não na conversa: corrija o arquivo e repita. Essa é a calibração — o agente passa a ser medido contra o que está escrito, não contra o que ele "acha" que entendeu.
-
-**Pronto.** Daqui em diante, cada correção que você fizer vira regra registrada (é uma das convenções do sistema), e o agente melhora no seu jeito de resolver — não num jeito genérico.
+Três regras do preenchimento manual: **fato, não desejo disfarçado de fato** ("inglês intermediário" calibra; "fluente" sem ser, descalibra); placeholder que não se aplica, apague a linha — esquecido, ele vira instrução errada; e se já houver conteúdo seu nos arquivos, mescle em vez de apagar. Depois, abra uma conversa nova e peça ao agente um resumo do que entendeu sobre você: se não soar como você, corrija o arquivo, não a conversa.
 
 ---
 
