@@ -1,0 +1,256 @@
+# Agente de Especificação — o portão antes de executar
+
+> **Em uma frase:** antes de delegar, publicar, escrever fora do chat ou abrir
+> várias frentes ao mesmo tempo, o agente transforma a sua ordem curta numa
+> ficha curta e conferível — o que vai mudar, o que não vai ser tocado, como
+> saber que terminou, em que ordem, até onde pode ir e o que fazer se travar.
+
+Este documento é a parte do **sistema MusiMax** que explica esse portão. A
+versão viva e completa da skill, com histórico e medição, mora na biblioteca
+de projetos: <https://github.com/GabrielBranquinho/projetos-muse> (projeto
+**012**). Se os dois textos divergirem, a biblioteca manda; aqui fica a
+explicação de como o portão se encaixa no restante do sistema (veja
+[como-funciona-junto.md](como-funciona-junto.md)).
+
+---
+
+## 1. O problema que o portão resolve
+
+Ordens para um agente pessoal costumam ser curtas: "arruma o site", "publica
+isso", "faz o plano todo". O agente, querendo ajudar, preenche as lacunas
+sozinho — e é aí que nascem quatro defeitos de coordenação bem conhecidos:
+
+| Defeito | Como aparece na prática | Custo típico |
+|---|---|---|
+| **Critério de aceite vago** | "Perfeito", "completo", "arrumado" não são conferíveis; o agente declara pronto e você descobre depois o que faltou. | Retrabalho e discussão sobre o que era "pronto". |
+| **Paralelismo onde devia ser sequência** | Duas frentes mexem no mesmo repositório, conta ou arquivo ao mesmo tempo; uma move o chão da outra. | Verificação inválida, conflito, bloqueio por limite da plataforma. |
+| **Escopo que cresce durante a validação** | Você está testando se uma automação funciona e, no meio, entra uma frente nova que muda o que está sendo medido. | Você nunca sabe se o que falhou foi a automação ou a mudança. |
+| **Ordem sem prioridade nem parada** | Duas frentes disputam tempo e atenção; nenhuma tem condição de "para aqui e me avisa". | O agente insiste onde devia parar, ou para onde devia seguir. |
+
+O portão não é um agente separado nem um programa novo: é um **papel** que o
+agente coordenador (o que conversa com você) assume por alguns segundos antes
+de delegar ou escrever fora. Ele especifica; depois executa ou delega.
+
+## 2. Quando aplicar — e quando não
+
+### Aplique antes de executar quando a ordem envolver qualquer um destes
+
+- **Delegação** a um subagente, a outro coordenador ou ao navegador;
+- **Escrita externa:** repositório, conta, mensagem a terceiro, publicação,
+  agendamento de rotina;
+- **Mais de uma frente** de trabalho ao mesmo tempo;
+- **Critério vago:** "perfeito", "completo", "arruma tudo", "faz o plano todo";
+- **Escopo novo** enquanto outra automação ou projeto está em validação.
+
+### Não aplique
+
+- Pergunta simples, conversa, leitura ou consulta;
+- Tarefa única, reversível e de baixo risco (renomear um arquivo seu, resumir
+  um texto, montar uma lista).
+
+> **Portão em tudo vira burocracia.** Se cada "resume isso pra mim" gerasse uma
+> ficha de seis campos, você pararia de ler as fichas — e o portão perderia
+> exatamente a função dele, que é fazer você enxergar as decisões importantes.
+> O critério é risco e irreversibilidade, não tamanho da frase.
+
+## 3. A ficha de 6 campos
+
+A ordem curta vira esta ficha antes de qualquer delegação:
+
+| # | Campo | Pergunta que ele responde |
+|---|---|---|
+| 1 | **Resultado** | O que muda no mundo quando terminar, em uma frase? |
+| 2 | **Fora do escopo** | O que explicitamente **não** será tocado? |
+| 3 | **Pronto quando** | Qual critério mensurável e verificável encerra a tarefa? |
+| 4 | **Ordem** | Sequencial ou paralela — e por quê? |
+| 5 | **Limite** | Risco, gasto, prazo ou número máximo de tentativas? |
+| 6 | **Se bloquear** | Parar e reportar, ou seguir com o resto independente? |
+
+Regras de preenchimento:
+
+- **"Perfeito" nunca é critério.** O campo 3 converte adjetivo em itens
+  conferíveis: testes que passam, páginas lidas de volta, pendências listadas
+  com nome. Se não dá para conferir, não é critério — é desejo.
+- **Preencha pelo contexto tudo que der.** A ficha é mostrada curta (no máximo
+  seis linhas) antes ou junto do início da execução, para você ver as decisões
+  que foram tomadas por você.
+- **Pergunte uma única vez, com opções,** só o campo cuja resposta muda o
+  resultado. Nunca transforme a ficha em interrogatório: ficha que pergunta
+  tudo é só a ordem curta devolvida com mais palavras.
+- **O relatório final confere contra o campo 3, item a item:** confirmado,
+  divergente ou não verificável, com evidência. Pendência não vira "passou".
+
+### Exemplo preenchido (fictício)
+
+> **Ordem da dona (fictícia):** "Marina, dona de uma loja de bairro, pede:
+> *atualiza a página de horários da loja e avisa no grupo de clientes*."
+
+| Campo | Preenchimento |
+|---|---|
+| **1. Resultado** | Página de horários da loja publicada com o horário novo de sábado e aviso postado no grupo de clientes. |
+| **2. Fora do escopo** | Não mexer em preços, fotos nem na página de produtos; não responder comentários do aviso. |
+| **3. Pronto quando** | (a) página lida de volta já no ar mostrando "sábado 8h–14h"; (b) aviso visível no grupo com o mesmo horário; (c) nenhum outro horário antigo restante nas duas superfícies. |
+| **4. Ordem** | Sequencial: primeiro a página, depois o aviso — o aviso aponta para a página, então publicar o aviso antes criaria uma janela com informação contraditória. |
+| **5. Limite** | Sem gasto; no máximo 2 tentativas de publicação por superfície; concluir hoje. |
+| **6. Se bloquear** | Se a página não publicar, **não** postar o aviso; reportar o erro exato e aguardar. Se só o grupo bloquear, a página fica no ar e o bloqueio é reportado. |
+
+Repare no que a ficha fez: a ordem tinha 12 palavras e escondia três decisões
+(ordem entre as superfícies, o que fazer se uma falhar, o que não tocar). A
+ficha expôs as três **antes** de qualquer escrita — corrigir uma linha da
+ficha custa segundos; corrigir um aviso já postado custa credibilidade.
+
+## 4. Travas automáticas
+
+Seis regras que valem sem precisar decidir caso a caso. Elas existem porque
+cada uma já corresponde a um modo de falha concreto, não a prudência genérica.
+
+### 4.1 Mesmo recurso = sequência
+
+Mesmo repositório, mesmo provedor, mesma conta ou mesmo arquivo: **sempre
+sequencial, nunca frentes paralelas**. Paralelo só entre recursos
+independentes. O motivo é mecânico: duas frentes no mesmo recurso mudam o
+estado que a outra está verificando, e plataformas limitam requisições por
+conta — a frente "rápida" pode bloquear a frente que estava conferindo.
+
+### 4.2 Quem faz não verifica
+
+Implementador e verificador independente são papéis diferentes, em sequência.
+Quem escreveu o texto, o código ou a publicação não declara sozinho que está
+pronto: um segundo olhar confere contra o campo "Pronto quando" lendo a fonte
+de volta (a página no ar, o arquivo salvo, o registro criado). Autoverificação
+tende a conferir a intenção, não o resultado.
+
+### 4.3 Escopo novo em validação entra na fila
+
+Enquanto uma automação está em validação (você ainda está medindo se ela
+funciona), frente nova vai para a lista de ideias — salvo você declarar uma
+exceção consciente. Um único experimento pequeno, reversível, isolado e sem
+gasto pode coexistir, desde que tenha critério de parada definido **antes**.
+Sem essa trava, todo teste vira um alvo móvel e nenhuma conclusão é confiável.
+
+### 4.4 Baseline congelado não se troca
+
+Durante a janela de validação, não altere instrumento de medição, pontuação
+ou contagens esperadas sem registrar o motivo e o efeito na comparação.
+Trocar a régua no meio não é proibido por purismo: é que, sem registro, o
+"antes × depois" deixa de significar qualquer coisa.
+
+### 4.5 Bloqueio declarado, não contornado
+
+Aprovação expirada ou negada, limite de requisições (429), acesso negado
+(403) e tela de login são **parada daquele item**: reporta-se o estado exato,
+sem nova tentativa automática nem rota alternativa improvisada, e segue-se só
+com o independente, se a ficha permitir. Contornar um bloqueio "para ajudar"
+é como o agente transforma um problema pequeno e visível num problema maior
+e invisível (conta limitada, ação duplicada, efeito incerto repetido).
+
+### 4.6 Prioridade explícita em conflito
+
+Se duas frentes disputarem tempo, recurso ou atenção, a ficha diz qual vence.
+Sem prioridade declarada, a regra padrão é: **a frente em validação vence a
+frente nova** — terminar de medir o que já começou vale mais que começar
+outra coisa.
+
+## 5. Risco por níveis
+
+Nem toda tarefa merece o mesmo cuidado. O coordenador classifica o risco
+**antes** de executar; o executor aponta os riscos operacionais da tarefa
+dele; em risco alto, um verificador independente tenta encontrar o que os
+dois deixaram passar.
+
+| Nível | Quando | O que se faz |
+|---|---|---|
+| **Baixo** | Conversa, leitura, pergunta simples, tarefa única reversível. | Sem lista formal; atenção normal e verificação proporcional. |
+| **Médio** | Delegação, escrita externa, múltiplas frentes, critério vago, escopo novo durante validação. | Listar internamente os 3 a 5 riscos principais, cada um com o tratamento abaixo. |
+| **Alto** | Dinheiro, publicação, mensagem a terceiro, exclusão/cancelamento, credenciais, conta, repositório, dado pessoal, ação difícil de reverter. | Análise completa e verificador independente **antes** da ação irreversível, respeitadas as aprovações próprias de cada escrita. |
+
+Para cada risco relevante, definem-se sete itens:
+
+1. **Falha** — o que pode dar errado;
+2. **Causa** — por que pode acontecer;
+3. **Prevenção** — o que se faz antes para reduzir probabilidade ou impacto;
+4. **Detecção** — sinal verificável de que a falha ocorreu ou está ocorrendo;
+5. **Plano A** — correção pela rota principal, sem repetir ação de efeito
+   incerto (se não sabe se a mensagem foi enviada, não envie de novo: confira);
+6. **Plano B** — alternativa segura: contenção, reversão ou parada controlada;
+7. **Parada** — condição em que não insistir, não contornar e reportar a você.
+
+### Exemplo de risco tratado (fictício, continuando o da Marina)
+
+| Item | Preenchimento |
+|---|---|
+| **Falha** | Aviso no grupo sai com o horário antigo. |
+| **Causa** | Aviso montado a partir da conversa, não da página já publicada. |
+| **Prevenção** | Ordem sequencial (página → leitura de volta → aviso copiado da página). |
+| **Detecção** | Conferência do aviso postado contra o campo "Pronto quando" (item c). |
+| **Plano A** | Editar o aviso no grupo com o horário correto e registrar a correção. |
+| **Plano B** | Se não der para editar: postar correção curta no mesmo grupo, sem apagar o original em silêncio. |
+| **Parada** | Se a página e o grupo divergirem e não houver fonte certa, parar e perguntar à dona qual horário vale. |
+
+Duas honestidades importantes:
+
+- **Não se promete que nada dará errado.** O objetivo é prevenir, detectar
+  cedo, conter o dano e recuperar. Análise de risco que promete zero falha é
+  marketing, não engenharia.
+- **Plano B não autoriza violar limite.** Nenhuma alternativa pode furar
+  aprovação, segurança ou instrução sua. Em bloqueio por aprovação negada,
+  429, 403, login ou efeito externo incerto, para-se aquele item e verifica-se
+  o estado antes de qualquer nova tentativa.
+
+E um filtro de apresentação: você só vê os riscos que **mudam decisão, custo,
+prazo ou exposição**. Os demais ficam na direção interna e no registro da
+tarefa. Risco que não muda nada não merece a sua atenção — merece tratamento
+silencioso.
+
+## 6. Loop de revisão (quando a qualidade importa)
+
+Para entregas em que "quase" não basta (texto público, documento importante,
+código que outros vão usar), o portão ganha um ciclo:
+
+```text
+entrega inicial → revisor independente avalia contra o critério
+                → reprovou? refaz e revisa de novo (limite definido antes; padrão: até 3 ciclos)
+                → atingiu o critério ou o limite: entrega com o estado declarado
+```
+
+Cada ciclo consome tempo e tokens: declare o custo esperado quando o limite
+estiver apertado e prefira **uma revisão única bem especificada** a loops
+longos. Loop sem limite definido antes é só retrabalho com nome bonito.
+
+## 7. Limites honestos do portão
+
+- **Ele não lê a sua mente.** A ficha expõe as decisões que o agente tomou por
+  você; se você não ler a ficha, o portão vira carimbo. Seis linhas é o teto
+  justamente para caber na sua leitura.
+- **Ele custa um pouco em toda tarefa média/alta.** A aposta é que custa menos
+  que o retrabalho que evita — aposta que deve ser medida, não assumida:
+  registre por algumas semanas quantas tarefas passaram pelo portão, quantas
+  tiveram retrabalho e quantas perguntas tardias apareceram. Se a ficha não
+  reduzir retrabalho, bloqueio e pergunta tardia, **simplifique ou aposente**
+  e registre o motivo. Mecanismo que não se paga não merece ficar.
+- **Ele não substitui aprovação.** Ficha preenchida não é autorização para
+  gastar, publicar ou falar por você onde as suas regras exigem decisão sua
+  (veja as exceções permanentes em
+  [como-funciona-junto.md](como-funciona-junto.md)).
+- **Ele não garante o resultado, garante o processo.** Critério conferível +
+  verificação independente + parada declarada reduzem o erro silencioso; não
+  eliminam erro de julgamento sobre o que vale a pena fazer.
+
+## 8. Como adotar no seu agente
+
+1. Copie a regra para o seu arquivo de convenções (o `AGENTS.md` do MusiMax já
+   traz a versão resumida): gatilhos da seção 2, ficha da seção 3, travas da
+   seção 4.
+2. Na primeira semana, peça a ficha **explícita** em toda tarefa média/alta e
+   leia as seis linhas antes de aprovar. É assim que você calibra o que o
+   agente presume por você.
+3. Depois, deixe a ficha explícita só para risco alto/irreversível e interna
+   nas demais — o portão continua existindo, só para de ocupar a conversa.
+4. Meça por 2–4 semanas (retrabalho, bloqueios, perguntas tardias) e decida
+   com dados: manter, simplificar ou aposentar.
+
+A skill completa, viva e versionada — incluindo o registro de medição e as
+decisões de simplificação — está no projeto **012** da biblioteca:
+<https://github.com/GabrielBranquinho/projetos-muse>. Este documento é a
+explicação do portão dentro do sistema MusiMax; a biblioteca é a fonte única
+da skill.

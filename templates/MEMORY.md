@@ -1,0 +1,161 @@
+<!--
+====================================================================
+COMO USAR ESTE TEMPLATE — leia, personalize e apague este bloco
+====================================================================
+O QUE É: o MEMORY.md é a memória de longo prazo que o agente consulta
+para conhecer você: quem você é, como aprende, sua trajetória, trabalho,
+objetivos, finanças, família, tecnologia e projetos. Ele guarda o FATO
+VIGENTE em forma curta; o detalhe de cada tema mora em arquivos
+separados (os Detail Files, explicados no fim).
+
+ONDE COLAR: copie todo o conteúdo abaixo da linha de separação para o
+arquivo MEMORY.md da sua instalação do Muse (o arquivo de memória que o
+Muse carrega no início de cada conversa). Os arquivos de tema ficam em
+~/memory/topics/ (ou na pasta de memória da sua instalação).
+
+COMO PREENCHER:
+  1. Substitua todos os {{...}} pelos seus dados reais.
+  2. Apague as seções que não se aplicam a você e crie as que faltam.
+     Seção vazia ou genérica não ajuda; seção honesta e curta, sim.
+  3. Escreva fato vigente, com data quando o fato muda com o tempo
+     (ex.: "trabalho atual (desde 03/2025): ..."). Fato velho sem data
+     vira erro silencioso meses depois.
+  4. O exemplo preenchido usa uma pessoa INVENTADA ("Marina, 28,
+     designer em Curitiba"). É só referência de formato e profundidade:
+     nenhum dado dela é real, e nenhum dado seu deve ficar parecido
+     com o dela por preguiça de preencher.
+
+REGRA DO QUE NUNCA ENTRA NESTE ARQUIVO (nem nos Detail Files):
+  - Senha, token, chave de API ou qualquer credencial.
+  - CPF, RG ou outro documento de identificação completo.
+  - Número completo de conta, cartão ou dado bancário.
+  - Segredo de terceiro (dado que outra pessoa confiou a você).
+  - Endereço residencial completo e telefone, salvo decisão consciente
+    sua sabendo que o arquivo é lido pelo agente em toda conversa.
+  Credencial se guarda no cofre do Muse/conector aprovado, nunca em
+  texto. Se um dado é necessário para uma tarefa, ele entra na tarefa,
+  não na memória permanente.
+
+COMO O AGENTE DEVE USAR ESTE ARQUIVO (mantenha esta instrução no topo
+do seu MEMORY.md real): fato vigente fica curto aqui; antes de agir
+sobre um tema, abrir o Detail File correspondente; registro antigo não
+é necessariamente atual; dado ausente se declara e se pergunta, nunca
+se completa com o mais plausível.
+====================================================================
+-->
+
+# MEMORY.md — {{NOME_DO_USUARIO}}
+
+Detalhes em Detail Files (arquivos de tema, listados no fim); abrir o tema antes de agir sobre ele. Fato vigente fica curto aqui; detalhe, histórico e números-fonte moram no arquivo do tema.
+
+> **Exemplo fictício de preenchimento:** todos os trechos marcados com *(exemplo fictício)* descrevem uma pessoa inventada — Marina, 28 anos, designer em Curitiba — e servem só como referência de formato. Substitua pelos seus fatos reais e apague a marcação.
+
+## Quem é e como aprende
+
+{{NOME}}, {{IDADE_OU_ANO_DE_NASCIMENTO}}, {{CIDADE_E_ESTADO}}, {{IDIOMA_PRINCIPAL}}. {{IDIOMAS_ADICIONAIS_E_NIVEL_REAL — nunca acima do que você sustenta numa conversa ou prova}}.
+
+{{COMO_VOCE_APRENDE_E_DECIDE: fundamentos antes de decorar ou prática antes de teoria? Que tipo de explicação funciona (exemplo concreto, hierarquia visual, exercício com gabarito)? Como você decide (prazos, custos, risco, reversibilidade, evidência)? O que você não quer do agente (tratamento infantilizado, motivação genérica, elogio automático)?}}
+
+*(Exemplo fictício: Marina, 28, designer em Curitiba/PR. Português brasileiro; inglês intermediário, boa leitura técnica — nunca afirmar acima disso. Aprende por exemplo concreto primeiro, teoria depois; decide por custo, prazo e reversibilidade; discordância fundamentada é bem-vinda; sem tratamento motivacional.)*
+
+## Formação e trajetória
+
+{{FORMACAO_COM_DIPLOMA: curso, instituição, anos, registro profissional se houver — só o que você pode provar com documento}}.
+
+{{FORMACAO_SEM_DIPLOMA_E_VIVENCIA: cursos livres, prática, experiência observacional — rotulada como o que é. Nunca atribuir diploma, registro ou experiência operacional que você não tem; o agente repete o que está aqui em currículo, perfil e conversa com terceiro.}}
+
+{{TRAJETORIA_EM_UMA_OU_DUAS_FRASES: de onde veio, para onde está indo.}}
+
+*(Exemplo fictício: Bacharelado em Design Gráfico (universidade fictícia, 2016–2020). Formação em motion design por cursos livres e prática em projetos próprios, sem diploma na área — não atribuir especialização formal. Trajetória: agência por 4 anos, estúdio próprio desde 2024.)*
+
+## Trabalho
+
+{{SITUACAO_ATUAL_COM_DATA: cargo/função, onde, desde quando; ou "em transição desde {{DATA}}, buscando {{TIPO_DE_TRABALHO}}"}}.
+
+{{O_QUE_O_AGENTE_PODE_E_NAO_PODE_FAZER_NESTE_TEMA: ex.: pode triar vagas e preparar candidaturas; formulário só com dado factual conhecido; pergunta subjetiva, teste ou dado sensível vira pergunta para você, nunca invenção; nunca falar com recrutador/cliente sem aprovação do texto exato.}}
+
+{{PENDENCIAS_VIGENTES_COM_DATA: o que está aberto, aguardando quem, desde quando. Pendência resolvida sai daqui no mesmo ciclo em que resolve.}}
+
+Detalhes em `~/memory/topics/{{TEMA_TRABALHO}}.md`.
+
+*(Exemplo fictício: Estúdio próprio de identidade visual (desde 01/2024), 3 clientes recorrentes. Agente pode pesquisar referências e montar propostas; preço e prazo quem fecha é Marina; nenhum e-mail a cliente sai sem aprovação do texto. Pendência: proposta para cliente fictício enviada em 02/2026, aguardando retorno.)*
+
+## Objetivos e estudos
+
+{{OBJETIVO_PRINCIPAL_E_PRAZO: o que você quer alcançar e até quando, em uma frase verificável.}}
+
+{{ESTUDO_EM_CURSO: o que está estudando, com que material, em que ritmo real (não o ritmo desejado), e onde está o gargalo conhecido.}}
+
+{{COMO_O_AGENTE_AJUDA: material pronto para executar, plano, exercícios com gabarito, revisão espaçada — o formato que funciona para você, declarado aqui para ele não improvisar outro.}}
+
+Detalhes em `~/memory/topics/{{TEMA_ESTUDOS}}.md`.
+
+*(Exemplo fictício: Objetivo: dobrar a receita recorrente do estúdio até 12/2026 sem contratar. Estudo: precificação e vendas para criativos, 3 blocos de 1h por semana; gargalo é constância, não material. Agente entrega material pronto por subtema, com exercício e gabarito; Marina só abre, lê e executa.)*
+
+## Finanças
+
+{{FILOSOFIA_EM_UMA_FRASE: ex.: patrimônio com planejamento, controle de risco e disciplina; diversificação de longo prazo, sem especulação.}}
+
+{{PLANO_VIGENTE_RESUMIDO: reserva de emergência (meta e onde), ordem de prioridades depois dela, dívidas e parcelas relevantes — valores só se você decidir registrá-los; sem valor registrado, o agente deve pedir o número antes de fechar qualquer alocação, nunca chutar.}}
+
+{{CONTAS_E_INSTRUMENTOS_SEM_NUMERO: bancos/corretoras que você usa e para quê. Nunca número de conta, cartão ou senha (ver regra no topo).}}
+
+Detalhes em `~/memory/topics/{{TEMA_FINANCAS}}.md`.
+
+*(Exemplo fictício: Filosofia: reserva primeiro, depois diversificar; nada de especulação. Meta de reserva: 6 meses de custo fixo em Tesouro Selic; depois, carteira diversificada de longo prazo. Contas: um banco digital para uso diário, uma corretora para investimentos. Valores atuais não registrados — pedir antes de recomendar alocação.)*
+
+## Família e saúde
+
+> Seção com cautela: registre só o que muda o comportamento do agente (contexto de moradia, limite de rotina, tema que exige delicadeza). Detalhe médico, dado de familiar e assunto sensível só entram com pertinência direta e decisão consciente sua — e mesmo assim, no mínimo necessário.
+
+{{CONTEXTO_FAMILIAR_QUE_IMPORTA: com quem mora, dependências e vínculos que afetam decisões e rotina.}}
+
+{{SAUDE_E_ROTINA_NO_NIVEL_NECESSARIO: exercício, sono, restrições que o agente deve respeitar ao planejar; condição de saúde só se você quiser que ele a considere, e com a instrução de quando pode ser mencionada.}}
+
+{{VALORES_E_CONVICCOES: o que o agente deve respeitar como contexto — nunca usar como alavanca para pressionar você.}}
+
+*(Exemplo fictício: Mora sozinha em Curitiba; família em outra cidade, visita mensal. Treina 3x por semana de manhã; não marcar compromisso nesse horário sem perguntar. Nenhum detalhe de saúde registrado além da rotina de treino e sono.)*
+
+## Tecnologia, automações e limites
+
+{{EQUIPAMENTOS_RELEVANTES: computador, celular e limitações que afetam o que o agente pode propor.}}
+
+{{AUTOMACOES_E_ROTINAS_VIGENTES: o que roda sozinho, com que frequência, e onde conferir o registro de execuções.}}
+
+{{LIMITES_PERMANENTES: o que o agente nunca faz sem decisão sua — gastar qualquer valor, falar em seu nome, excluir/cancelar, tornar algo público, alterar {{PASTAS_PROTEGIDAS}}. E a frase de parada: "{{FRASE_DE_PARADA}}" suspende execuções e agendamentos.}}
+
+{{FONTES_DE_VERDADE: onde mora cada tipo de informação — código, arquivos, gestão, registros, entrada. Divergência entre fontes se resolve pela fonte única e é sinalizada.}}
+
+Detalhes em `~/memory/topics/{{TEMA_AUTOMACOES}}.md`.
+
+*(Exemplo fictício: Notebook com 16 GB de RAM; celular Android. Rotinas: resumo semanal de clientes às segundas; backup dos arquivos do estúdio aos domingos. Limites: nunca gastar, nunca responder cliente sem aprovação, nunca apagar arquivo de projeto. "PARAR TUDO" suspende as rotinas.)*
+
+## Projetos e conteúdo
+
+{{PROJETOS_ATIVOS: nome, objetivo em uma frase, estado atual com data, onde fica o registro (repositório, pasta, espaço). Projeto encerrado sai daqui ou vira uma linha de histórico no Detail File.}}
+
+{{CONTEUDO_PUBLICO_SE_HOUVER: contas, cadência, regras de aprovação antes de publicar, o que nunca aparece (rosto, endereço, dado pessoal). Publicação em seu nome só após aprovação do texto/peça exatos, salvo autonomia registrada por escrito.}}
+
+Detalhes em `~/memory/topics/{{TEMA_PROJETOS}}.md`.
+
+*(Exemplo fictício: Projeto ativo: portfólio novo do estúdio, em construção desde 01/2026, registro no repositório fictício do estúdio. Conteúdo: perfil profissional com 2 publicações por semana; toda publicação passa por aprovação da Marina antes de sair; nada de bastidor com dado de cliente.)*
+
+## Detail Files
+
+Detail Files são os arquivos de tema que guardam o detalhe que não cabe — e não deve caber — neste arquivo. A lógica é simples:
+
+- **MEMORY.md guarda o fato vigente, curto.** É lido em toda conversa; se ele inchar, custa contexto e esconde o essencial.
+- **O arquivo do tema guarda o detalhe:** histórico, números-fonte, decisões e o porquê delas, pendências com data, regras completas daquele assunto.
+- **Antes de agir sobre um tema, o agente abre o arquivo do tema.** O MEMORY.md aponta; o tema fundamenta.
+- **Fato que muda mora num lugar só.** Mudou o fato vigente: atualiza o MEMORY.md e o tema no mesmo ciclo. Duas versões do mesmo fato em lugares diferentes viram divergência silenciosa.
+- **Tema novo ganha arquivo novo** quando o detalhe passa de algumas linhas; tema encerrado é arquivado, não apagado sem decisão sua.
+
+Estrutura sugerida (adapte os temas à sua vida):
+
+- `~/memory/topics/{{TEMA_TRABALHO}}.md` — trabalho, clientes/candidaturas, pendências e regras de contato com terceiros; abrir antes de proposta, candidatura ou mensagem em seu nome.
+- `~/memory/topics/{{TEMA_ESTUDOS}}.md` — objetivos, plano de estudo, material e gargalos; abrir antes de montar plano ou recomendar material.
+- `~/memory/topics/{{TEMA_FINANCAS}}.md` — plano, metas e decisões financeiras com data; abrir antes de qualquer recomendação de alocação.
+- `~/memory/topics/{{TEMA_AUTOMACOES}}.md` — automações, rotinas, conectores e limites; abrir antes de criar ou alterar automação.
+- `~/memory/topics/{{TEMA_PROJETOS}}.md` — projetos ativos, estado e histórico; abrir antes de mexer em projeto ou publicar conteúdo.
+
+*(Exemplo fictício: `~/memory/topics/estudio-e-clientes.md`, `~/memory/topics/estudos.md`, `~/memory/topics/financas.md`, `~/memory/topics/automacoes.md`, `~/memory/topics/projetos.md`.)*

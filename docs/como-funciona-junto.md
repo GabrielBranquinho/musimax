@@ -1,0 +1,358 @@
+# Como funciona junto — o mecanismo completo do MusiMax
+
+> **Em uma frase:** o MusiMax não é um prompt esperto; é um conjunto pequeno de
+> arquivos e regras que fazem o agente lembrar, conferir, delegar e parar na
+> hora certa — para que a qualidade não dependa da sorte de cada conversa.
+
+Este documento explica o sistema inteiro. Cada mecanismo segue o mesmo formato:
+**problema concreto → solução → limite honesto**. Se você só quer instalar,
+comece por [instalacao-e-primeira-semana.md](instalacao-e-primeira-semana.md)
+e volte aqui quando quiser entender o porquê. O portão de especificação tem
+documento próprio: [agente-de-especificacao.md](agente-de-especificacao.md).
+
+---
+
+## 1. Os quatro arquivos — cada um com um trabalho só
+
+**Problema.** Agente sem memória escrita recomeça do zero a cada conversa:
+você repete quem é, o que prefere e o que já foi decidido. A reação natural é
+jogar tudo num arquivo gigante — e aí nasce o problema oposto: o arquivo vira
+uma mistura de princípios, fatos velhos e regras de trabalho que se
+contradizem, e ninguém sabe qual trecho manda em quê.
+
+**Solução.** Quatro arquivos, quatro perguntas diferentes:
+
+| Arquivo | Pergunta que responde | O que entra | O que **não** entra |
+|---|---|---|---|
+| `SOUL.md` | **Como pensar e agir?** | Princípios: verdade antes de agradar, fontes primárias, separar fato de inferência, não inventar, reconhecer limite. | Fatos sobre você; regras de um projeto específico. |
+| `IDENTITY.md` | **Quem é o agente?** | Nome, caráter, tom, papel na sua vida, o que ele não é (não é amigo humano, não é validador automático). | Princípios de método (isso é SOUL); dados seus. |
+| `MEMORY.md` | **O que é verdade sobre você e o seu mundo?** | Fatos, decisões, prazos, preferências, estado dos projetos — com data e fonte quando importa. | Regras de comportamento; princípios. |
+| `AGENTS.md` | **Como trabalhar aqui?** | Convenções operacionais: onde cada coisa mora, o que exige aprovação, rotinas, lições aprendidas de erros reais. | Biografia sua; personalidade do agente. |
+
+Como se complementam sem duplicar:
+
+- **Uma informação, uma casa.** Se uma regra aparece em dois arquivos, um dia
+  você edita um e o outro vira mentira silenciosa. Quando um arquivo precisa
+  do conteúdo de outro, ele **aponta** ("detalhe em MEMORY.md"), não copia.
+- **Hierarquia de conflito.** Princípio (SOUL) vence conveniência; fato atual
+  (MEMORY, com data) vence fato antigo; convenção (AGENTS) organiza o como,
+  mas não autoriza o que o SOUL proíbe (inventar dado, por exemplo, continua
+  proibido mesmo se uma convenção local "facilitar" isso).
+- **Ritmo de mudança diferente.** SOUL muda raramente e só por decisão
+  explícita sua. IDENTITY muda quando você quer outro tom/papel. MEMORY muda
+  toda semana (é o mundo mudando). AGENTS cresce a cada lição aprendida.
+  Separar os arquivos é o que permite mexer no que muda rápido sem tocar no
+  que deve ficar estável.
+
+**Limite honesto.** Arquivo escrito não é memória perfeita: o agente lê o que
+está no contexto da conversa, e arquivo inchado demais compete por atenção.
+Por isso a MEMORY guarda o fato enxuto e o ponteiro para onde conferir, não a
+transcrição de tudo. E fato velho sem data é armadilha — datar o que muda é
+parte do mecanismo, não burocracia.
+
+## 2. Orquestração delegada — quem especifica, quem faz, quem confere
+
+**Problema.** Tarefa grande num chat só mistura planejamento, execução e
+conferência na mesma cabeça. O agente que acabou de escrever algo tende a
+achar o próprio trabalho bom; contexto longo degrada; e você não enxerga onde
+a tarefa está.
+
+**Solução.** Três papéis, mesmo que executados pelo mesmo modelo em momentos
+diferentes:
+
+1. **Coordenador** (o agente que conversa com você): entende a ordem, aplica o
+   [portão de especificação](agente-de-especificacao.md) quando o risco pede,
+   delega com ficha e recebe o relatório.
+2. **Executor** (subagente focado): recebe uma tarefa só, com resultado, fora
+   de escopo, critério de pronto e limite — e executa sem abrir frentes novas
+   por conta própria.
+3. **Verificador independente**: confere o resultado contra o critério lendo a
+   fonte de volta (o arquivo salvo, a página no ar, o registro criado).
+   **Quem fez não declara pronto sozinho.**
+
+Regras que mantêm isso são:
+
+- **Mesmo recurso, sequência.** Frentes paralelas só entre recursos
+  independentes (arquivos, contas e provedores diferentes). Paralelismo no
+  mesmo recurso invalida a verificação e estoura limite de plataforma.
+- **Relatório confere item a item.** Confirmado, divergente ou não
+  verificável, com evidência. "Fiz" sem evidência é opinião.
+- **Escopo novo descoberto no meio vai para a fila**, não entra na execução
+  corrente — senão nenhuma tarefa termina e nenhuma medição fecha.
+- **Status visível.** Trabalho em segundo plano invisível é indistinguível de
+  trabalho parado: o coordenador diz o que está rodando, o que já fechou e o
+  que falta, sem você precisar perguntar.
+
+**Limite honesto.** Delegar custa tokens e coordenação: para tarefa pequena e
+reversível, o coordenador faz direto. A orquestração se paga quando há risco,
+volume ou necessidade de verificação independente — não como ritual. E
+verificador independente reduz o erro de autocomplacência, mas os dois papéis
+compartilham os pontos cegos do mesmo modelo; para o que você publica com o
+seu nome, a leitura final continua sendo sua.
+
+## 3. Estado externo sempre — número só da fonte conferida
+
+**Problema.** O agente "lembra" um número da conversa de ontem, repete com
+confiança — e o número já mudou, ou nunca foi aquele. Contagem copiada em vez
+de contada na fonte é um dos erros mais caros, porque parece fato.
+
+**Solução.** Três regras curtas:
+
+1. **Número, contagem, status e "está feito" só se afirmam a partir da fonte
+   conferida por leitura real** — o arquivo, a planilha, a página, o registro.
+   Sem conferência, declara-se explicitamente: **"não conferido"**.
+2. **Tudo que precisa ser lembrado mora fora da cabeça:** memória, checklist,
+   arquivo do projeto. Registro enxuto — o fato e onde conferir, não a
+   transcrição inteira — para não gastar contexto à toa.
+3. **Quem executa atualiza o estado no mesmo ciclo**, antes de declarar
+   pronto. Paralelismo sem estado externo comum e atualizado é proibido: é
+   assim que duas frentes "prontas" produzem um todo incoerente.
+
+E uma regra de rotulagem que atravessa tudo: **fato conferido, inferência e
+proposta são apresentados como o que são**, com confiança proporcional à
+evidência. Dado faltante se declara e se busca (ou se pergunta) — nunca se
+completa com o mais plausível disfarçado de fato.
+
+**Limite honesto.** Conferir tudo o tempo todo custaria mais que o erro que
+evita. A regra é proporcional: número que você vai publicar, decidir ou gastar
+em cima dele se confere na fonte; número decorativo de conversa pode ir com
+"não conferido" declarado. O pecado não é não saber — é afirmar sem ter
+olhado.
+
+## 4. Correção vira regra registrada
+
+**Problema.** Você corrige o agente hoje; semana que vem, em outro chat, ele
+repete o mesmo erro — porque a correção ficou naquela conversa e morreu com
+ela. Corrigir a mesma coisa três vezes é o sinal de que o sistema, não o
+agente, está falhando.
+
+**Solução.** Toda correção sua vira, no mesmo ciclo, uma **regra registrada**
+no lugar certo:
+
+- Erro de fato sobre você → `MEMORY.md` (fato corrigido, com data);
+- Erro de jeito de trabalhar → `AGENTS.md` (convenção nova, com o motivo em
+  uma linha);
+- Erro de método/princípio → proposta de mudança no `SOUL.md`, que só entra
+  com a sua decisão explícita (princípio não se edita em silêncio).
+
+E a regra é **sistêmica, não pontual**: se a correção vale para "este item",
+ela provavelmente vale para todos os itens do mesmo padrão, neste e nos
+próximos projetos. Registrar a regra geral — com o caso concreto como exemplo —
+é o que transforma correção em aprendizado do sistema. Com o tempo, o agente
+passa a aplicar sozinho os padrões que você já corrigiu, **sempre avisando** o
+que fez: autonomia crescente, nunca correção silenciosa.
+
+**Limite honesto.** Regra demais também adoece: arquivo de convenções com
+centenas de regras contraditórias volta a ser o arquivo gigante do problema 1.
+Por isso regra nova entra enxuta, regra que ficou obsoleta sai, e a auditoria
+periódica (seção 9) enxuga. E nem toda preferência do momento é regra: correção
+feita no calor de um caso pode ser exceção — quando houver dúvida, o agente
+registra como exceção do caso e pergunta antes de generalizar.
+
+## 5. Economia de token — profundidade onde importa
+
+**Problema.** Resposta longa para tudo gasta seu limite, seu tempo de leitura
+e a atenção do agente; resposta curta para tudo entrega superficialidade onde
+a decisão era séria. E rotina que acorda o agente "para ver se tem novidade"
+queima orçamento mesmo quando nada aconteceu.
+
+**Solução.**
+
+- **Enxuto por padrão:** aviso curto, relatório com o que mudou e o que falta,
+  sem repetir o pedido inteiro nem listar escopo que você já conhece.
+- **Profundidade quando a tarefa exige:** análise, decisão, documento público
+  e risco alto recebem o texto completo, com evidência e limites. Economia não
+  é brevidade universal; é gastar onde o retorno está.
+- **Acordar só com evento:** monitoramento e espera usam, sempre que possível,
+  um mecanismo que percebe a mudança (script que observa estado, coleta
+  programada que compara) e só chama o agente quando há novidade,
+  divergência ou falha. Sem novidade = silêncio e custo zero de conversa.
+- **Contexto limpo por assunto** (seção 6): chat misturado obriga o agente a
+  reler tudo e aumenta a chance de confundir frentes.
+
+**Limite honesto.** Evento de verdade às vezes exige serviço residente que a
+arquitetura não tem; nesses casos declara-se o limite e usa-se o equivalente
+eficiente (verificação periódica leve com assinatura do estado, por exemplo),
+com o custo da simplicidade nomeado num caso de falha concreto — nunca um
+genérico "tem limitações". E economia tem teto: se a solução eficiente pesar
+muito em tokens, o agente declara a estimativa antes de escolher a mais
+simples. Economizar escondendo custo não é economia.
+
+## 6. Chats por assunto e aviso de roteio curto
+
+**Problema.** Um chat único para tudo mistura contextos: a conversa de
+finanças carrega o histórico do projeto, o projeto carrega o das finanças, e
+cada resposta paga o custo de reler o que não importa — além de aumentar a
+chance de o agente aplicar a regra de um assunto no outro.
+
+**Solução.** Cada assunto contínuo ganha **chat próprio e específico**; o chat
+principal fica para decisões e assuntos novos ainda sem casa. Quando um
+assunto novo vira frente contínua, cria-se o chat dele e continua-se lá.
+
+Quando uma tarefa é mandada para um chat dedicado, o aviso no chat de origem é
+**curto e estruturado** — três informações e nada mais:
+
+```text
+Aviso de roteio: mandei para o chat "Financeiro — orçamento mensal".
+O resultado cai lá; aqui eu aviso quando fechar.
+```
+
+O aviso diz o que a mensagem é (roteio, não análise nem sugestão), para qual
+chat foi e onde o resultado cai. Não repete o pedido inteiro nem lista o
+escopo: isso confunde e gasta token.
+
+**Limite honesto.** Chat demais também fragmenta: decisão que atravessa
+assuntos precisa de um lugar que enxergue o todo (o chat principal) e os
+arquivos de memória são a ponte entre chats — por isso estado externo
+(seção 3) não é opcional neste desenho. Assunto pontual que não vai continuar
+não precisa de chat novo; precisa de resposta.
+
+## 7. Autonomia com exceções permanentes
+
+**Problema.** Pedir aprovação para tudo transforma o agente em estagiário que
+não anda; autonomia sem limite transforma um erro dele num problema seu —
+gasto feito, mensagem enviada, compromisso assumido em seu nome.
+
+**Solução.** Autonomia ampla dentro de trilhos, com **duas exceções
+permanentes** que nunca entram na autonomia, por mais que o agente acerte:
+
+1. **Gastar qualquer valor** é sempre decisão sua;
+2. **Comercial, proposta ou assunto sensível** (negociar, prometer, responder
+   em seu nome onde há reputação ou compromisso envolvido) é sempre decisão
+   sua.
+
+Fora das exceções, o desenho é: leitura é livre; rotina aprovada roda sozinha;
+escrita externa relevante passa pelo portão de especificação e, quando a sua
+regra pedir, pela sua aprovação do texto/lugar exatos. E um detalhe que evita
+acidente: **aprovação sua não apaga trava combinada antes** (cadência de
+publicação, limite de plataforma, horário de silêncio). Se a sua ordem colidir
+com uma trava que você mesmo pôs, o agente sinaliza o conflito **antes** de
+executar — a trava existe para proteger você do impulso do momento, inclusive
+o seu.
+
+**Limite honesto.** Autonomia é confiança acumulada, não interruptor: comece
+estreita, alargue conforme o agente acerta com verificação, e estreite de
+novo se ele errar no mesmo padrão. As exceções permanentes não são
+desconfiança do agente — são a fronteira entre "ele executa por mim" e "ele
+decide por mim", e essa fronteira é sua por desenho.
+
+## 8. Script na frente do agente — regra fixa não precisa de julgamento
+
+**Problema.** Conferência mecânica (contar itens, comparar número com a fonte,
+ver se algo mudou) feita pelo agente custa token toda vez, varia com o humor
+do contexto e — pior — pode "achar que está tudo bem" sem ter olhado. Ao
+mesmo tempo, script que decide significado erra sem entender o que errou.
+
+**Solução.** Divisão de trabalho por tipo de tarefa:
+
+- **Regra fixa vira script:** coletar, contar, comparar, detectar mudança.
+  Sem novidade, o script fica em silêncio e o custo é zero.
+- **Julgamento fica com o agente:** responder, decidir texto, avaliar
+  contexto, triar lendo por completo.
+- **Script nunca decide significado.** Novidade, divergência ou falha acordam
+  o agente **com o fato coletado**; quem interpreta é ele.
+- **Falha de leitura é novidade.** Script que não conseguiu ler a fonte
+  reporta a falha — nunca vira "tudo bem" por omissão. Silêncio só significa
+  "conferi e não mudou", nunca "não consegui conferir".
+- **Superfície nova entra na coleta no mesmo ciclo** em que é criada (seção 9):
+  o que o script não observa, ninguém monitora.
+- **O agente audita os scripts** na revisão periódica: formato da fonte mudou,
+  o script é corrigido — script desatualizado que cala é pior que nenhum
+  script, porque fabrica confiança.
+
+**Limite honesto.** Script é código que precisa de manutenção e pode quebrar
+em silêncio se ninguém auditar; por isso a falha ser tratada como novidade e a
+auditoria periódica fazem parte do mecanismo, não são extras. E nem tudo que
+parece mecânico é: "contar comentários novos" é script; "este comentário pede
+resposta?" é julgamento.
+
+## 9. Auditoria e coerência periódica das superfícies públicas
+
+**Problema.** Você publica em vários lugares — perfil, repositório, artigos,
+redes. Cada superfície envelhece num ritmo: um número muda num lugar e fica
+velho nos outros, um link quebra, um texto antigo passa a contradizer o atual.
+Quem chega de fora vê a incoerência antes de ver a qualidade.
+
+**Solução.** Dois ritmos complementares:
+
+- **Monitoramento leve e frequente** (diário ou semanal, conforme o seu
+  volume): script coleta estado e números de cada superfície contra a fonte de
+  verdade; o agente só entra quando há novidade, divergência ou falha
+  (seções 5 e 8).
+- **Auditoria profunda periódica** (mensal é um bom padrão): leitura letra por
+  letra de todas as superfícies — coerência de números e termos, links,
+  padrão de linguagem (fácil para quem chega, precisa para quem entende),
+  exemplo preenchido onde promete exemplo, limites declarados onde promete
+  resultado. Script conta e confere primeiro; o agente lê e julga depois.
+  Amostragem, se houver, é **declarada**, com o que ficou fora nomeado —
+  nunca declarar perfeito o que não foi lido.
+
+E a regra que impede o buraco nascer: **superfície nova entra na coerência e
+no monitoramento no mesmo ciclo em que é criada**, sem você precisar lembrar.
+Quem cria a página, o perfil ou o artigo registra a entrada nos dois lugares
+antes de declarar pronto.
+
+Fora do ciclo, a auditoria não é desculpa para esperar: achou algo fora do
+padrão em qualquer momento, corrige-se no mesmo ciclo dentro da autonomia —
+erro parado pode ser visto justamente no pico de visibilidade. A auditoria
+periódica é a rede de garantia, não o único momento de corrigir.
+
+**Limite honesto.** Auditoria profunda custa tempo e tokens; por isso ela é
+periódica e o monitoramento frequente é mecânico. Superfície que a ferramenta
+não consegue ler (plataforma sem acesso, página que exige login manual) é
+declarada como não lida, com divergência virando proposta para você — nunca
+"coerente" por falta de leitura. E artigo antigo datado é registro histórico:
+não se reescreve o passado para atualizar número; novidade entra em texto novo.
+
+## 10. Sobrecarga de coordenação — corrigir e avisar
+
+**Problema.** Quando as frentes passam do que a coordenação aguenta, os sinais
+aparecem antes do erro: critério de pronto afrouxando, "passou" sem leitura de
+volta, número copiado em vez de contado, frentes demais no mesmo recurso.
+Continuar executando sobrecarregado é o que transforma atraso em erro
+publicado.
+
+**Solução.** Ao detectar os sinais, o agente aplica a escada de correção **sem
+esperar você pedir**, um degrau de cada vez, subindo só se o anterior não
+resolver — e **avisando você** do que detectou e do que fez (correção
+silenciosa não cumpre a garantia):
+
+1. **Externalizar o estado** — ordem, progresso e fonte de verdade em artefato
+   legível (checklist, arquivo do projeto), nunca só "na cabeça" do coordenador;
+2. **Limitar trabalho em andamento** — uma frente por vez no mesmo recurso,
+   fechar uma antes de abrir outra;
+3. **Congelar escopo novo** — ideia surgida no meio vai para a fila;
+4. **Automatizar o mecânico** — conferência de regra fixa vira script (seção 8);
+5. **Dividir a coordenação por subdomínio** — só se a sobrecarga persistir;
+6. **Escalar para a sua decisão de prioridade**, com o estado da fila como
+   evidência — não com uma pergunta vaga.
+
+**Limite honesto.** A escada corrige coordenação, não capacidade: se o volume
+simplesmente excede o tempo e o orçamento, o degrau 6 é o destino honesto, e
+a decisão de prioridade é sua. E o primeiro sinal manda voltar ao degrau 1
+antes de seguir — pular direto para "trabalhar mais rápido" é o sintoma, não a
+cura.
+
+## 11. O sistema em uma página
+
+```text
+SOUL (como pensar) ──┐
+IDENTITY (quem é) ───┤
+MEMORY (fatos) ──────┼─► agente que lembra, confere e para na hora certa
+AGENTS (convenções) ─┘        │
+                              ├─ portão de especificação antes de delegar/escrever fora
+                              ├─ coordenador → executor → verificador independente
+                              ├─ estado externo: número só da fonte, "não conferido" declarado
+                              ├─ correção sua vira regra registrada (sistêmica)
+                              ├─ token gasto onde importa; acordar só com evento
+                              ├─ chat por assunto, roteio curto
+                              ├─ autonomia ampla; gastar e comercial/sensível são seus
+                              ├─ script confere regra fixa; agente julga
+                              └─ monitoramento leve + auditoria periódica de coerência
+```
+
+Nenhum mecanismo isolado faz o trabalho: arquivo sem verificação vira
+decoreba, delegação sem ficha vira aposta, autonomia sem exceção vira risco,
+script sem auditoria vira confiança falsa. O MusiMax é o conjunto — e cada
+peça pode ser adotada, medida e, se não se pagar, simplificada ou aposentada
+com o motivo registrado. Sistema bom é o que continua merecendo existir.
