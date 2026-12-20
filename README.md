@@ -120,6 +120,12 @@ Leia antes de instalar. Um sistema que promete verdade começa dizendo onde ele 
 
 ---
 
+## Biblioteca de projetos
+
+O MusiMax é o mecanismo; as automações construídas com ele vivem na biblioteca [projetos-muse](https://github.com/GabrielBranquinho/projetos-muse) — projetos reais, cada um com skill autossuficiente para baixar e reproduzir adaptado à sua realidade.
+
+---
+
 ## Licença
 
 MIT — use, copie, adapte, redistribua, inclusive comercialmente, mantendo o aviso de copyright. Texto completo em [`LICENSE`](LICENSE).
