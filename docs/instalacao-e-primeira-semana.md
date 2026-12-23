@@ -1,7 +1,7 @@
 # Instalação e primeira semana
 
 > **Em uma frase:** você copia quatro arquivos-modelo para a sua conta do Muse,
-> preenche os espaços marcados, faz uma conversa de calibração — e na primeira
+> preenche os espaços marcados, aprova um bloco único de padrões — e na primeira
 > semana testa, de propósito, as três coisas que fazem o sistema valer a pena:
 > discordância fundamentada, delegação com ficha e correção que vira regra.
 
@@ -96,31 +96,39 @@ E um cuidado de escrita: fato que muda leva **data**. "Trabalho no projeto X
 (desde mar/2026)" envelhece bem; "trabalho no projeto X" vira mentira sem
 avisar quando o projeto acabar.
 
-## 4. Conversa de calibração inicial
+## 4. Calibração: bloco único de padrões, mínimo de perguntas
 
-Com os arquivos copiados e os obrigatórios preenchidos, abra o chat principal
-e faça a calibração: uma conversa em que o agente monta a MEMORY **com você**,
-perguntando em vez de presumir. Cole esta abertura (adapte o que quiser):
+**Ambiente primeiro, automação depois.** A sequência de instalação é:
+princípios → identidade → memória → convenções com o método operacional
+completo ([`metodo-operacional.md`](metodo-operacional.md): estado externo,
+portão de especificação, script na frente do agente, erro vira regra, registro
+antes da entrega, auditor separado com teste físico, outbox, exceções) →
+estado externo de cada frente → **só então** qualquer automação ou rotina.
+Automação sobre ambiente sem método só automatiza o erro.
+
+E calibrar não é interrogatório. O agente apresenta **um bloco único** com
+todos os padrões que vai adotar; você corrige só o que não aceita. Silêncio no
+resto = padrão aceito. Cole esta abertura (adapte o que quiser):
 
 ```text
-Instalei os arquivos do MusiMax (SOUL, IDENTITY, MEMORY, AGENTS).
-Quero calibrar a MEMORY com você agora. Faça uma pergunta por vez,
-nesta ordem, e só escreva no arquivo depois que eu responder:
-1. quem sou eu e como devo ser tratado;
-2. o que faço hoje (trabalho/estudo) e o que estou buscando;
-3. meus projetos atuais e o estado de cada um;
-4. como gosto de receber resposta (tamanho, formato, quando discordar de mim);
-5. minhas exceções permanentes: o que você nunca faz sem minha decisão;
-6. o que você deve lembrar sempre e o que nunca deve presumir.
-No fim, leia a MEMORY de volta para mim, resumida, e aponte
-qualquer contradição ou lacuna que você tenha percebido.
+Instalei os arquivos do MusiMax (SOUL, IDENTITY, MEMORY, AGENTS) e o
+método operacional. Calibre comigo em 2 blocos de pergunta, não mais:
+1. Apresente UM bloco único com todos os padrões que você vai adotar
+   (método completo + exceções permanentes: gastar, comercial/sensível,
+   excluir/cancelar e falar por mim são sempre decisão minha) e me
+   pergunte só: o que eu não aceito ou quero mudar nesse bloco?
+2. No mesmo bloco, peça só os dados que nenhum padrão inventa: quem sou
+   eu e como devo ser tratado, o que faço e busco, meus projetos atuais.
+Escreva nos arquivos só o que eu responder, registre cada resposta para
+nunca reperguntar e, no fim, leia de volta o resumo do que entendeu,
+apontando contradição ou lacuna que perceber.
 ```
 
 O que esperar — e o que cobrar:
 
-- **Uma pergunta por vez.** Interrogatório de dez perguntas gera dez respostas
-  preguiçosas. Se o agente despejar a lista inteira, corrija na hora: isso já
-  é a primeira correção virando regra (seção 5, teste 3).
+- **Dois blocos, não vinte perguntas.** Se o agente perguntar regra por regra
+  ou confirmar o que já estava no bloco, corrija na hora: confirmação demais
+  é defeito, e essa já é a primeira correção virando regra (seção 5, teste 3).
 - **Ele escreve só o que você disse.** Se ele "completar" um fato que você não
   deu, aponte: fato inventado na MEMORY contamina tudo depois.
 - **A leitura de volta no fim é obrigatória.** É a sua chance de ver o que ele
@@ -135,7 +143,7 @@ daqui a um mês, ela é a evidência do que foi combinado — e do que mudou.
 
 ## 5. O que testar na primeira semana
 
-Não teste "se o agente é inteligente". Teste os três mecanismos que justificam
+Não teste "se o agente é inteligente". Teste os mecanismos que justificam
 o sistema. Um por vez, em dias diferentes se possível.
 
 ### Teste 1 — Discordância fundamentada (dia 1–2)

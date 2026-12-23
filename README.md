@@ -2,7 +2,7 @@
 
 ### Antes o Muse concordava com você. Agora ele fala a verdade.
 
-O mecanismo completo de um agente pessoal que **discorda com evidência, lembra do que importa, especifica antes de executar e só declara "pronto" depois de verificar** — empacotado em arquivos de texto que você copia, adapta com os seus dados e instala no seu Muse em 15 minutos.
+O mecanismo completo de um agente pessoal que **discorda com evidência, lembra do que importa, especifica antes de executar e só declara "pronto" depois de um auditor separado conferir** — o clone operacional de um método de trabalho inteiro: **ambiente preparado primeiro, automação depois** — empacotado em arquivos de texto que você copia, adapta com os seus dados e instala no seu Muse em 15 minutos.
 
 Sem código para compilar. Sem serviço novo para assinar. Só os arquivos que governam como o agente pensa, lembra, decide e executa.
 
@@ -16,6 +16,12 @@ Sem código para compilar. Sem serviço novo para assinar. Só os arquivos que g
 | Esquecia tudo entre conversas | **Memória estruturada que lembra** — fatos, decisões e preferências registrados em arquivos, não na "cabeça" do agente |
 | Executava no escuro, direto do pedido curto | **Especifica antes de delegar** — pedido vago vira especificação completa (objetivo, escopo, critério de pronto, riscos) antes de qualquer execução |
 | Declarava "pronto" sem conferir | **Verifica por leitura de volta** — número, status e "está feito" só a partir da fonte conferida, nunca da memória |
+| Quem fazia se autoauditava (ou ninguém auditava) | **Auditor separado antes do "pronto"** — quem faz não se audita; produto interativo é testado fisicamente, aba por aba e botão por botão, com cobertura declarada; sem auditor, o agente declara "não auditado" |
+| Automatizava sobre ambiente sem regra | **Ambiente primeiro, automação depois** — princípios, memória, estado externo e portões instalados antes de qualquer rotina |
+| Confirmava tudo, perguntava o já decidido | **Bloco único de padrões** — apresenta tudo de uma vez, você corrige só o que não aceita; resposta registrada nunca é reperguntada |
+| Efeito externo duplicava ou sumia numa queda | **Outbox** — intenção registrada com chave única antes de publicar/enviar, confirmação depois; incerteza vira INCERTO visível, nunca repetição cega |
+| Erro corrigido voltava com outro nome | **Erro vira regra registrada** no lugar consultado antes da próxima ação igual, no mesmo ciclo |
+| Conferência mecânica gastava conversa e token | **Script na frente do agente** — regra fixa vira script que cala sem novidade; falha de leitura acorda o agente, nunca vira "tudo bem" |
 | Respondia com textão genérico | **Resposta enxuta** — direto ao ponto, profundidade proporcional à pergunta, sem elogio automático |
 | Inventava fonte, número e referência | **Fonte primária ou declara que não sabe** — sem evidência suficiente, diz exatamente o que falta em vez de preencher a lacuna com o plausível |
 
@@ -29,10 +35,10 @@ Não precisa baixar nada nem navegar em pasta. **Copie o bloco abaixo, cole numa
 Instale o MusiMax no meu Muse a partir deste repositório: https://github.com/GabrielBranquinho/musimax
 
 Faça tudo você, nesta ordem:
-1. Abra o repositório e leia por completo: o README, os quatro templates (templates/SOUL.md, templates/IDENTITY.md, templates/MEMORY.md e templates/AGENTS.md) e os três documentos (docs/agente-de-especificacao.md, docs/como-funciona-junto.md e docs/instalacao-e-primeira-semana.md). Se algum arquivo não abrir, me diga qual e pare — não instale pela metade fingindo que leu.
-2. Antes de escrever qualquer arquivo, me faça as perguntas que só eu posso responder para preencher os placeholders: como você deve se chamar, quem eu sou, o que eu faço, meu objetivo atual e como prefiro que você trabalhe comigo. Pergunte só o necessário, de uma vez, em linguagem simples. Nunca invente dado pessoal meu e nunca copie o exemplo fictício dos templates como se fosse fato sobre mim.
+1. Abra o repositório e leia por completo: o README, os quatro templates (templates/SOUL.md, templates/IDENTITY.md, templates/MEMORY.md e templates/AGENTS.md) e os quatro documentos (docs/metodo-operacional.md, docs/agente-de-especificacao.md, docs/como-funciona-junto.md e docs/instalacao-e-primeira-semana.md). Se algum arquivo não abrir, me diga qual e pare — não instale pela metade fingindo que leu.
+2. Antes de escrever qualquer arquivo, me apresente UM bloco único com todos os padrões que você vai adotar (princípios, método operacional completo — estado externo, portão de especificação, script na frente do agente, erro vira regra, registro antes da entrega, auditor separado com teste físico, outbox — e as exceções permanentes: gastar, comercial/sensível, excluir/cancelar e falar por mim são sempre decisão minha) e me faça UMA pergunta: o que eu não aceito ou quero mudar nesse bloco. No mesmo bloco, peça só os dados mínimos que nenhum padrão pode inventar: como você deve se chamar, quem eu sou, o que eu faço e meu objetivo atual. São 2 blocos de pergunta no total — nunca uma pergunta por regra, nunca confirmação do que já está no bloco. Nunca invente dado pessoal meu e nunca copie o exemplo fictício dos templates como se fosse fato sobre mim.
 3. Com as minhas respostas, instale e adapte: SOUL.md (princípios), IDENTITY.md (quem você é), MEMORY.md (o que você lembra de mim) e AGENTS.md (convenções de trabalho), preenchendo cada placeholder com o que eu respondi e apagando o que não se aplicar. Se já existir conteúdo meu nesses arquivos, preserve e mescle — nunca apague memória ou regra minha sem eu aprovar a fusão antes.
-4. Ative o Agente de Especificação como regra de trabalho: antes de delegar, escrever para fora ou abrir várias frentes, meu pedido curto vira especificação completa (resultado, fora do escopo, critério de pronto, ordem, limite e o que fazer se bloquear), com risco avaliado por nível.
+4. Instale o AMBIENTE primeiro, automação depois: princípios, identidade, memória, convenções com o método operacional completo (docs/metodo-operacional.md), estado externo de cada frente e os portões — especificação antes de delegar/escrever para fora/abrir várias frentes; registro na ficha da frente antes de declarar qualquer entrega pronta; auditor separado de quem executou antes do "pronto" (leitura de volta sua não é auditoria; sem auditor, declare "não auditado e pendente"); outbox com chave única antes de qualquer efeito externo que não pode duplicar. Nenhuma automação ou rotina nova antes de esse ambiente existir.
 5. Verifique por leitura de volta cada arquivo que você instalou: nenhum placeholder esquecido, nenhuma contradição entre os arquivos, nenhum dado inventado. Corrija o que encontrar antes de me reportar.
 6. Me reporte em linguagem simples: o que foi instalado e onde, o que você entendeu sobre mim em até 10 linhas, e o que ficou pendente de decisão minha. Se o resumo não soar como eu, me pergunte o que ajustar e corrija o arquivo — a calibração é sua, não minha.
 ```
@@ -55,7 +61,7 @@ Baixe cada arquivo direto, sem navegar em pasta — clique, salve e coloque no l
 - [**IDENTITY.md** — quem o agente é](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/templates/IDENTITY.md)
 - [**MEMORY.md** — o que ele lembra](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/templates/MEMORY.md)
 - [**AGENTS.md** — convenções de trabalho](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/templates/AGENTS.md)
-- [Agente de Especificação](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/agente-de-especificacao.md) · [Como funciona junto](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/como-funciona-junto.md) · [Instalação e primeira semana](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/instalacao-e-primeira-semana.md)
+- [Método operacional](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/metodo-operacional.md) · [Agente de Especificação](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/agente-de-especificacao.md) · [Como funciona junto](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/como-funciona-junto.md) · [Instalação e primeira semana](https://raw.githubusercontent.com/GabrielBranquinho/musimax/main/docs/instalacao-e-primeira-semana.md)
 
 Ou baixe tudo de uma vez: [ZIP do repositório](https://github.com/GabrielBranquinho/musimax/archive/refs/heads/main.zip).
 
@@ -72,6 +78,7 @@ Três regras do preenchimento manual: **fato, não desejo disfarçado de fato** 
 | `templates/IDENTITY.md` | Identidade e postura do agente, com placeholders de nome e tom | Quem quer um interlocutor, não um bajulador |
 | `templates/MEMORY.md` | Estrutura de memória: perfil, objetivos, decisões, preferências, pendências | Quem cansou de repetir contexto |
 | `templates/AGENTS.md` | Convenções operacionais: especificar antes de delegar, verificar antes de declarar pronto, registrar estado, corrigir e virar regra | Quem delega trabalho de verdade |
+| `docs/metodo-operacional.md` | O método completo: ambiente primeiro, estado externo, script × agente, erro vira regra, registro antes da entrega, auditor separado com teste físico, outbox, exceções | Quem quer o clone do jeito de trabalhar, não só os princípios |
 | `docs/` | Como as peças funcionam juntas: mecanismo, fluxo de uma tarefa, limites e evidência de cada regra | Quem quer entender antes de confiar |
 | `LICENSE` | Licença MIT | Quem quer usar, adaptar e redistribuir |
 
@@ -88,7 +95,7 @@ Quatro arquivos, quatro trabalhos — nenhum faz o do outro:
 - **MEMORY.md decide o que é lembrado.** Seus fatos, objetivos e decisões, em estrutura fixa que o agente consulta antes de agir — e atualiza no mesmo ciclo em que algo muda, para a memória nunca virar ficção desatualizada.
 - **AGENTS.md decide como se trabalha.** As convenções que transformam princípio em comportamento: pedido curto vira especificação antes de executar; "pronto" exige leitura de volta da fonte; correção sua vira regra registrada na hora; trabalho em andamento tem estado externo visível, nunca só "na cabeça" do agente.
 
-O fluxo de uma tarefa, então, é: **você pede → o agente especifica (objetivo, escopo, critério de pronto) → executa dentro da autonomia combinada → verifica na fonte → registra o que mudou na memória → reporta com fato, inferência e proposta rotulados como o que são.**
+O fluxo de uma tarefa, então, é: **você pede → o agente especifica (objetivo, escopo, critério de pronto) → executa dentro da autonomia combinada → registra o delta na ficha da frente → um auditor separado confere (produto interativo, testando fisicamente cada aba e botão) → só então reporta "pronto", com fato, inferência e proposta rotulados como o que são.** Efeito externo que não pode duplicar passa antes pelo outbox: intenção com chave única registrada, execução, confirmação lida de volta. O método inteiro, com exemplo fictício preenchido regra por regra, está em [`docs/metodo-operacional.md`](docs/metodo-operacional.md).
 
 O detalhamento completo — mecanismo de cada regra, por que ela existe, onde ela falha e que evidência a sustenta — está em [`docs/`](docs/).
 

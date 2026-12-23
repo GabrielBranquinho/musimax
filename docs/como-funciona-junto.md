@@ -348,6 +348,12 @@ AGENTS (convenções) ─┘        │
                               ├─ chat por assunto, roteio curto
                               ├─ autonomia ampla; gastar e comercial/sensível são seus
                               ├─ script confere regra fixa; agente julga
+                              ├─ ambiente primeiro; automação só depois do método
+                              ├─ registro na ficha antes de declarar entrega pronta
+                              ├─ auditor separado (quem faz não se audita); produto
+                              │  interativo testado fisicamente, cobertura declarada
+                              ├─ outbox: intenção com chave única antes do efeito
+                              │  externo, confirmação depois, INCERTO visível
                               └─ monitoramento leve + auditoria periódica de coerência
 ```
 
@@ -356,3 +362,9 @@ decoreba, delegação sem ficha vira aposta, autonomia sem exceção vira risco,
 script sem auditoria vira confiança falsa. O MusiMax é o conjunto — e cada
 peça pode ser adotada, medida e, se não se pagar, simplificada ou aposentada
 com o motivo registrado. Sistema bom é o que continua merecendo existir.
+
+O detalhamento operacional de cada portão — ambiente primeiro, estado externo,
+script × agente, erro vira regra, registro antes da entrega, auditor separado
+com teste físico, outbox e exceções permanentes, com exemplo fictício
+preenchido regra por regra — está em
+[`metodo-operacional.md`](metodo-operacional.md).
