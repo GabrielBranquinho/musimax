@@ -1,5 +1,11 @@
 # Instalação e primeira semana
 
+> **Rótulo:** este é o guia da instalação **manual (alternativa)** e da
+> primeira semana. O caminho principal é o prompt único do
+> [README](../README.md) — colar, responder uma vez, pronto. Use este
+> guia se preferir copiar arquivo por arquivo, ou para os testes da
+> primeira semana depois de instalar por qualquer caminho.
+
 > **Em uma frase:** você copia quatro arquivos-modelo para a sua conta do Muse,
 > preenche os espaços marcados, aprova um bloco único de padrões — e na primeira
 > semana testa, de propósito, as três coisas que fazem o sistema valer a pena:
@@ -52,8 +58,9 @@ Passo a passo:
    conteúdo seu, copie os atuais para `~/workspace/backup-antes-do-musimax/`
    (com a data no nome da pasta). Instalação boa é reversível: se não gostar,
    você volta atrás em um minuto.
-2. **Copie um template de cada vez** para o destino da tabela, substituindo o
-   conteúdo. Não misture: não cole o SOUL dentro da MEMORY "para ficar tudo
+2. **Copie um template de cada vez** para o destino da tabela. Se já houver
+   conteúdo seu no destino, preserve e mescle em vez de substituir
+   apagando (backup do passo 1 antes; nada seu sai sem a sua aprovação). Não misture: não cole o SOUL dentro da MEMORY "para ficar tudo
    junto" — a separação é o mecanismo (veja
    [como-funciona-junto.md](como-funciona-junto.md), seção 1).
 3. **Confira lendo de volta.** Abra cada arquivo no destino e confirme que o
@@ -75,7 +82,7 @@ mesmo peso:
 | fuso horário (sem placeholder próprio: registrar na MEMORY) | MEMORY | Ex.: `America/Sao_Paulo`. Toda rotina, prazo e "amanhã" depende disso. |
 | `{{IDIOMA_PRINCIPAL}}` | MEMORY, IDENTITY | Idioma principal das respostas e o seu nível em outros idiomas que usa (sem inflar: o agente vai prometer em seu nome o que estiver escrito). |
 | `{{NOME_DO_AGENTE}}` e tom | IDENTITY | Nome e caráter que você quer: direto, formal, bem-humorado. Tom não declarado vira tom padrão genérico. |
-| `{{EXCECOES_PERMANENTES}}` | AGENTS | No mínimo as duas do sistema: **gastar qualquer valor** e **comercial/proposta/sensível** são decisão sua. Acrescente as suas (ex.: "não responder e-mail de cliente sem eu aprovar o texto"). |
+| `{{EXCECOES_PERMANENTES}}` | AGENTS | As do sistema, sempre decisão sua: **gastar qualquer valor**, **comercial/proposta/sensível**, **excluir/cancelar** e **falar por você** fora do texto aprovado (mais tornar público o que é privado e reescrever histórico). Acrescente as suas (ex.: "não responder e-mail de cliente sem eu aprovar o texto"). |
 | `{{SITUACAO_ATUAL_COM_DATA}}` e `{{PENDENCIAS_VIGENTES_COM_DATA}}` | MEMORY | Suas frentes reais (2 a 5), uma linha cada, com estado atual e pendências. É o que permite ao agente priorizar e não misturar assuntos. |
 
 ### Opcional (melhora, mas pode vir depois)
@@ -118,7 +125,11 @@ método operacional. Calibre comigo em 2 blocos de pergunta, não mais:
    excluir/cancelar e falar por mim são sempre decisão minha) e me
    pergunte só: o que eu não aceito ou quero mudar nesse bloco?
 2. No mesmo bloco, peça só os dados que nenhum padrão inventa: quem sou
-   eu e como devo ser tratado, o que faço e busco, meus projetos atuais.
+   eu e como devo ser tratado, o que faço e busco, meus projetos atuais
+   e meu fuso horário (ex.: America/Sao_Paulo). Se já houver conteúdo
+   meu nos arquivos, o bloco traz o plano de fusão (backup datado,
+   preservar e mesclar) e meu "aprovado" já aprova esse plano, sem
+   comando extra.
 Escreva nos arquivos só o que eu responder, registre cada resposta para
 nunca reperguntar e, no fim, leia de volta o resumo do que entendeu,
 apontando contradição ou lacuna que perceber.

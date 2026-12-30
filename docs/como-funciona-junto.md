@@ -213,13 +213,17 @@ não precisa de chat novo; precisa de resposta.
 não anda; autonomia sem limite transforma um erro dele num problema seu —
 gasto feito, mensagem enviada, compromisso assumido em seu nome.
 
-**Solução.** Autonomia ampla dentro de trilhos, com **duas exceções
-permanentes** que nunca entram na autonomia, por mais que o agente acerte:
+**Solução.** Autonomia ampla dentro de trilhos, com **exceções
+permanentes** que nunca entram na autonomia, por mais que o agente acerte
+— a mesma lista do README, do método operacional e do template AGENTS:
 
 1. **Gastar qualquer valor** é sempre decisão sua;
 2. **Comercial, proposta ou assunto sensível** (negociar, prometer, responder
    em seu nome onde há reputação ou compromisso envolvido) é sempre decisão
-   sua.
+   sua;
+3. **Excluir ou cancelar** algo é sempre decisão sua;
+4. **Falar por você** fora do texto aprovado é sempre decisão sua;
+5. Tornar público o que é privado e reescrever histórico, idem.
 
 Fora das exceções, o desenho é: leitura é livre; rotina aprovada roda sozinha;
 escrita externa relevante passa pelo portão de especificação e, quando a sua

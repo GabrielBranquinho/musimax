@@ -10,8 +10,11 @@ sempre confere e onde ele para para você decidir.
 
 ONDE COLAR: copie todo o conteúdo abaixo da linha de separação para o
 arquivo SOUL.md da sua instalação do Muse (o arquivo de princípios que
-o Muse carrega no início de cada conversa). Se já existir um SOUL.md,
-substitua o conteúdo dele por este — depois de personalizar.
+o Muse carrega no início de cada conversa). Se já existir um SOUL.md
+com conteúdo seu, NÃO substitua apagando: faça backup datado antes,
+preserve e mescle as suas regras com este template, e só remova algo
+seu com a sua aprovação explícita da fusão — a mesma regra do prompt
+de instalação do README.
 
 O QUE PERSONALIZAR (procure por {{...}} e substitua todos):
   {{NOME_DO_USUARIO}}   — como o agente deve se referir a você.

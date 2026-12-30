@@ -296,17 +296,22 @@ corrige só o que não aceita. Silêncio no resto = padrão aceito e instalado.
    externo, auditor, outbox) e fazer **uma única pergunta**: "o que você não
    aceita ou quer mudar neste bloco?" — mais apenas os dados pessoais mínimos
    que nenhum padrão pode inventar (como você se chama, o que faz, objetivo
-   atual), também num bloco só;
-3. instalar ambiente primeiro (seção 0), mesclando com o que já existir sem
-   apagar memória ou regra sua sem aprovação da fusão;
+   atual e fuso horário — ex.: America/Sao_Paulo, registrado na MEMORY),
+   também num bloco só;
+3. instalar ambiente primeiro (seção 0), mesclando com o que já existir:
+   o plano de fusão (backup datado antes, preservar e mesclar, nunca
+   apagar memória ou regra sua) já veio no bloco único e foi aprovado no
+   mesmo "aprovado" — sem comando extra nem aprovação separada no meio;
 4. verificar por leitura de volta e reportar o que ficou pendente de decisão
    sua.
 
 Contagem honesta: **2 blocos de pergunta no total** (padrões + dados mínimos),
 numa mensagem só, não uma pergunta por regra. O bloco de padrões traz explícito
 todo padrão que preenche placeholder obrigatório (idioma, tom, autonomia,
-pastas protegidas, frase de parada, local do estado, monitoramento, estilo,
-horário de resumo), para o agente nunca inventar padrão fora do bloco nem
+pastas protegidas, frase de parada, local do estado, monitoramento diário
+às 21h no fuso da pessoa, estilo, resumo junto do monitoramento, papel do
+agente, áreas de atuação derivadas do que a pessoa faz/busca e fontes de
+verdade padrão por tipo de informação), para o agente nunca inventar padrão fora do bloco nem
 perguntar à parte. Se o prompt de uma automação vier colado na mesma mensagem
 (com o documento dela anexado), ambiente e automação fundem num bloco e numa
 resposta só — 2 comandos da pessoa no total até a automação ficar de pé. Cada
