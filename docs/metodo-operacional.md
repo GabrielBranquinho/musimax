@@ -303,8 +303,14 @@ corrige só o que não aceita. Silêncio no resto = padrão aceito e instalado.
    sua.
 
 Contagem honesta: **2 blocos de pergunta no total** (padrões + dados mínimos),
-não uma pergunta por regra. Cada resposta sua vira registro; nada do que você
-responder será reperguntado.
+numa mensagem só, não uma pergunta por regra. O bloco de padrões traz explícito
+todo padrão que preenche placeholder obrigatório (idioma, tom, autonomia,
+pastas protegidas, frase de parada, local do estado, monitoramento, estilo,
+horário de resumo), para o agente nunca inventar padrão fora do bloco nem
+perguntar à parte. Se o prompt de uma automação vier colado na mesma mensagem
+(com o documento dela anexado), ambiente e automação fundem num bloco e numa
+resposta só — 2 comandos da pessoa no total até a automação ficar de pé. Cada
+resposta sua vira registro; nada do que você responder será reperguntado.
 
 ---
 

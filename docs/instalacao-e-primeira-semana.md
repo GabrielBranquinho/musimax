@@ -71,12 +71,12 @@ mesmo peso:
 
 | Placeholder | Onde | Como preencher |
 |---|---|---|
-| `{{SEU_NOME}}` e como quer ser chamado | MEMORY, IDENTITY | Nome e forma de tratamento. Sem isso o agente chuta — e chutar identidade é o primeiro erro que você vai corrigir. |
-| `{{SEU_FUSO_HORARIO}}` | MEMORY | Ex.: `America/Sao_Paulo`. Toda rotina, prazo e "amanhã" depende disso. |
-| `{{SEU_IDIOMA}}` | MEMORY, IDENTITY | Idioma principal das respostas e o seu nível em outros idiomas que usa (sem inflar: o agente vai prometer em seu nome o que estiver escrito). |
+| `{{NOME_DO_USUARIO}}` e como quer ser chamado | MEMORY, IDENTITY | Nome e forma de tratamento. Sem isso o agente chuta — e chutar identidade é o primeiro erro que você vai corrigir. |
+| fuso horário (sem placeholder próprio: registrar na MEMORY) | MEMORY | Ex.: `America/Sao_Paulo`. Toda rotina, prazo e "amanhã" depende disso. |
+| `{{IDIOMA_PRINCIPAL}}` | MEMORY, IDENTITY | Idioma principal das respostas e o seu nível em outros idiomas que usa (sem inflar: o agente vai prometer em seu nome o que estiver escrito). |
 | `{{NOME_DO_AGENTE}}` e tom | IDENTITY | Nome e caráter que você quer: direto, formal, bem-humorado. Tom não declarado vira tom padrão genérico. |
-| `{{SUAS_EXCECOES_PERMANENTES}}` | AGENTS | No mínimo as duas do sistema: **gastar qualquer valor** e **comercial/proposta/sensível** são decisão sua. Acrescente as suas (ex.: "não responder e-mail de cliente sem eu aprovar o texto"). |
-| `{{SEUS_PROJETOS_ATUAIS}}` | MEMORY | 2 a 5 frentes reais, uma linha cada, com estado atual. É o que permite ao agente priorizar e não misturar assuntos. |
+| `{{EXCECOES_PERMANENTES}}` | AGENTS | No mínimo as duas do sistema: **gastar qualquer valor** e **comercial/proposta/sensível** são decisão sua. Acrescente as suas (ex.: "não responder e-mail de cliente sem eu aprovar o texto"). |
+| `{{SITUACAO_ATUAL_COM_DATA}}` e `{{PENDENCIAS_VIGENTES_COM_DATA}}` | MEMORY | Suas frentes reais (2 a 5), uma linha cada, com estado atual e pendências. É o que permite ao agente priorizar e não misturar assuntos. |
 
 ### Opcional (melhora, mas pode vir depois)
 
@@ -126,6 +126,7 @@ apontando contradição ou lacuna que perceber.
 
 O que esperar — e o que cobrar:
 
+- **Automação junto, onboarding um só.** Se você colar o prompt de uma automação (ex.: vagas, com currículo anexado) na mesma mensagem da instalação, o agente funde padrões do ambiente, padrões/pacote da automação e dados que faltarem numa mensagem só, e a sua resposta única ("aprovado" + correções + dados) fecha os dois: 2 comandos seus no total. Dois onboardings em sequência é defeito.
 - **Dois blocos, não vinte perguntas.** Se o agente perguntar regra por regra
   ou confirmar o que já estava no bloco, corrija na hora: confirmação demais
   é defeito, e essa já é a primeira correção virando regra (seção 5, teste 3).
