@@ -41,7 +41,30 @@ instalação — README, partes A/B; nenhum fica órfão):
   5. O exemplo preenchido usa uma pessoa INVENTADA ("Marina, 28,
      designer em Curitiba"). É só referência de formato e profundidade:
      nenhum dado dela é real, e nenhum dado seu deve ficar parecido
-     com o dela por preguiça de preencher.
+     com o dela por preguiça de preencher. Este MEMORY é arquivo
+     GOVERNANTE: todo trecho "(exemplo fictício)" é apagado na
+     instalação, sempre (exemplo rotulado permitido é só nos docs de
+     metodo/). Sugestão dentro de placeholder {{...}} é instrução de
+     preenchimento, nunca fato: só entra o que você respondeu, o que já
+     existia, o documento anexado ou o padrão aprovado.
+  6. Subcampo em branco tem destino próprio, item a item no bloco:
+     nome em branco = título só "# MEMORY.md"; idade em branco =
+     segmento omitido da primeira linha, sem vírgula órfã nem "idade
+     não informada" no corpo; frente sem objetivo/estado = "não
+     informado", sem pendência/superfície/regra = "nenhuma registrada",
+     sem onde mora = padrão A7 escrito como padrão; conteúdo público
+     sem cadência = "sem cadência registrada — publicar só sob pedido",
+     sem regra de aprovação = aprovação do texto exato sempre;
+     automação sem objetivo não é construída, sem cadência é manual,
+     sem canal usa o chat da instalação. Um subcampo respondido nunca
+     preenche o vizinho em branco.
+  7. {{EXCECOES_APROVADAS}} é a lista final aprovada (A2/B18 renumerada,
+     com a contagem dela), {{CANAL_DAS_ROTINAS}} o canal aprovado
+     (padrão: chat da instalação). Caminho e horário citados são padrões
+     aprovados: corrigido no bloco, substitui todas as ocorrências.
+     Automação vigente registrada aqui tem registro completo: ficha,
+     automacoes/<slug>/CONFIG.md, agendamento musimax-automacao-<slug>
+     conferido ou pendência declarada, superficies.json e roteiro.
 
 REGRA DO QUE NUNCA ENTRA NESTE ARQUIVO (nem nos Detail Files):
   - Senha, token, chave de API ou qualquer credencial.
@@ -69,7 +92,7 @@ Detalhes em Detail Files (arquivos de tema, listados no fim); abrir o tema antes
 > **Exemplo fictício de preenchimento:** todos os trechos marcados com *(exemplo fictício)* descrevem uma pessoa inventada — Marina, 28 anos, designer em Curitiba — e servem só como referência de formato. Substitua pelos seus fatos reais e apague a marcação.
 
 - **Fuso horário:** {{FUSO_HORARIO}} (fonte: B3 — fuso mostrado no bloco a partir da conta/sistema e aceito, ou respondido; sem fonte, "não informado" e as rotinas (diária e mensal, nos horários aprovados; padrão 21h e dia 1º 13h) não são agendadas). Toda rotina, prazo e "amanhã" usa este fuso.
-- **Frentes ativas:** {{FRENTES_ATIVAS}} (fonte: B8, uma linha por frente com estado e pendência; ficha de cada uma em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md`; sem frente respondida, "não informado" e nenhuma frente inventada).
+- **Frentes ativas:** {{FRENTES_ATIVAS}} (fonte: B8, uma linha por frente com estado e pendência — subcampo em branco com o destino do B8; ficha de cada uma em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md` no local aprovado; sem frente respondida, "não informado" e nenhuma frente inventada).
 
 ## Quem é e como aprende
 
@@ -147,9 +170,9 @@ Detalhes em `~/memory/topics/{{TEMA_FINANCAS}}.md`.
 
 {{EQUIPAMENTOS_RELEVANTES: computador, celular e limitações que afetam o que o agente pode propor.}}
 
-{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário no horário aprovado (padrão 21h) no fuso acima (agendamento musimax-monitoramento-diario; script de coleta no local de estado aprovado primeiro, coletando arquivo local e URL pública sem credencial; decisão pelo código de saída — 0 silêncio para a pessoa, 2 novidade/falha vira uma mensagem com resumo do dia junto; modo registrado: hook/executor conferido que roda o script antes de acordar o agente, ou despertar curto no horário sem mensagem quando não há novidade — nunca "zero tokens" absoluto) e auditoria mensal de coerência no dia/horário aprovados (padrão dia 1º às 13h) (agendamento musimax-auditoria-coerencia-mensal, roteiro em ~/workspace/musimax-estado/coerencia/ROTEIRO.md, registro em auditorias/); superfície só com login não é coletada pelo script, fica no roteiro para leitura na auditoria mensal; mais a automação de B17 se construída com evidência na ficha dela; rotina/automação pendente ou bloqueada se declara com o bloqueio exato, nunca como de pé.}}
+{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário no horário aprovado (padrão 21h) no fuso acima (agendamento musimax-monitoramento-diario; script de coleta no local de estado aprovado primeiro, coletando arquivo local e URL pública sem credencial; decisão pelo código de saída — 0 silêncio para a pessoa, 2 novidade/falha vira uma mensagem com resumo do dia junto; canal aprovado {{CANAL_DAS_ROTINAS}} (padrão: chat da instalação); modo registrado: executor agendado musimax-coleta-diaria conferido por teste (dispara no horário sem acordar o agente, comando exato do script, código 0 não acorda ninguém, código 2 entrega a saída integral ao agente) ou despertar curto no horário sem mensagem quando não há novidade — nunca "zero tokens" absoluto; depois de reportar e registrar o delta próprio, a rotina restabelece a linha de base antes de encerrar, para mudança do próprio agente não virar novidade) e auditoria mensal de coerência no dia/horário aprovados (padrão dia 1º às 13h) (agendamento musimax-auditoria-coerencia-mensal, roteiro em ~/workspace/musimax-estado/coerencia/ROTEIRO.md, registro em auditorias/); superfície só com login não é coletada pelo script, fica no roteiro para leitura na auditoria mensal; mais a automação de B17 se construída com evidência na ficha dela; rotina/automação pendente ou bloqueada se declara com o bloqueio exato, nunca como de pé.}}
 
-Limites permanentes — sempre decisão sua, exatamente estas 6 exceções: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada). Frase de parada: "{{FRASE_DE_PARADA}}" (padrão no idioma aprovado: PARAR TUDO; em inglês, STOP EVERYTHING) suspende execuções e agendamentos.
+Limites permanentes — sempre decisão sua, exceções permanentes aprovadas: {{EXCECOES_APROVADAS}} (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — corrigida ou rejeitada pelo número no bloco, vale a lista final renumerada, com a contagem dela). Adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional, escrito assim). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada, escrito assim). O mesmo texto em todos os arquivos governantes, sem remissão no lugar do texto. Frase de parada: "{{FRASE_DE_PARADA}}" (padrão no idioma aprovado: PARAR TUDO; em inglês, STOP EVERYTHING) suspende execuções e agendamentos.
 
 {{FONTES_DE_VERDADE: onde mora cada tipo de informação — código, arquivos, gestão, registros, entrada. Divergência entre fontes se resolve pela fonte única e é sinalizada.}}
 

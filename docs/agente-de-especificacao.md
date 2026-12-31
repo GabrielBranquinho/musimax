@@ -7,10 +7,17 @@
 
 Este documento é a parte do **sistema MusiMax** que explica esse portão. Na
 instalação, ele é copiado para o destino persistente
-`~/workspace/musimax-estado/metodo/agente-de-especificacao.md` (junto do
-método completo, do como-funciona-junto e do guia de instalação/primeira
-semana, na mesma pasta; placeholders preenchidos e links ajustados na
-cópia). O comportamento
+`~/workspace/musimax-estado/metodo/agente-de-especificacao.md` — caminho
+padrão aprovado (A7 do bloco); local corrigido na calibração substitui
+todas as ocorrências —, junto do método completo, do como-funciona-junto
+e do guia de instalação/primeira semana, na mesma pasta, com placeholders
+preenchidos (inclusive exceções aprovadas, adicionais e pastas
+protegidas, com o mesmo texto de todos os arquivos governantes) e links
+ajustados na cópia. Os exemplos fictícios rotulados deste documento
+permanecem na cópia em `metodo/` como referência; em arquivo governante
+instalado, exemplo fictício é apagado sempre. Se o mecanismo do portão
+for rejeitado no item A1 do bloco, este documento é marcado na cópia
+como não instalado e a regra 16 não entra no AGENTS. O comportamento
 não depende de lembrar deste documento: a **regra resumida completa do
 portão — gatilhos da seção 2, ficha da seção 3 e travas da seção 4 — fica
 escrita no `AGENTS.md` instalado, regra 16**, e o `SOUL.md` instalado
@@ -240,11 +247,16 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
   reduzir retrabalho, bloqueio e pergunta tardia, **simplifique ou aposente**
   e registre o motivo. Mecanismo que não se paga não merece ficar.
 - **Ele não substitui aprovação.** Ficha preenchida não é autorização para
-  furar exceção permanente — sempre decisão sua, exatamente estas 6, com o
-  mesmo texto nos arquivos que governam comportamento (SOUL, IDENTITY,
-  AGENTS, MEMORY, índice, fichas, outbox e estes documentos):
-  (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais que você responder no bloco único da
-  instalação (padrão: nenhuma adicional).
+  furar exceção permanente aprovada — sempre decisão sua, com o mesmo
+  texto em todos os arquivos governantes (SOUL, IDENTITY, AGENTS, MEMORY,
+  índice, fichas, outbox, Detail Files e os 4 docs de `metodo/`), sem
+  remissão no lugar do texto:
+  {{EXCECOES_APROVADAS}} (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico).
+  Adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional, escrito
+  assim). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma
+  declarada, escrito assim). Na precedência, exceção aprovada e pasta
+  protegida governam sobre regra existente contrária, que fica suspensa
+  e citada, nunca aplicada.
 - **Ele não garante o resultado, garante o processo.** Critério conferível +
   verificação independente + parada declarada reduzem o erro silencioso; não
   eliminam erro de julgamento sobre o que vale a pena fazer.

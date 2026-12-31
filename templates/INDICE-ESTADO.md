@@ -1,15 +1,20 @@
 <!--
 COMO USAR: copie para ~/workspace/musimax-estado/INDICE.md na instalação e
 preencha {{DATA_DA_INSTALACAO}} (data do dia), {{CAMINHO_DO_BACKUP}}
-(backup datado da parte C, com INVENTARIO.md: existente com tamanho ou "inexistente na instalação"), {{FUSO_HORARIO}} (B3), os valores aprovados (idioma/tom, pronomes/tratamento, local de estado, horários, modo de monitoramento, frase de parada — corrigidos valem no lugar dos padrões) e
-{{EXCECOES_ADICIONAIS}} (B18; padrão: nenhuma adicional). Preencha com os caminhos reais criados; caminho corrigido substitui o padrão em todas as linhas. É o mapa que qualquer agente abre
+(backup datado da parte C, com INVENTARIO.md: existente com tamanho ou "inexistente na instalação"), {{FUSO_HORARIO}} (B3), os valores aprovados (idioma/tom, pronomes/tratamento, local de estado, horários, canal das rotinas, modo de monitoramento, frase de parada — corrigidos valem no lugar dos padrões), as tabelas de mecanismos e exceções aprovados (rejeitado só aparece nelas, como não instalado), {{EXCECOES_APROVADAS}} (lista final A2/B18 renumerada), {{EXCECOES_ADICIONAIS}} (B18; padrão: nenhuma adicional) e {{PASTAS_PROTEGIDAS}} (A6/B16; padrão: nenhuma declarada). Mecanismo rejeitado não ganha linha de destino abaixo: a linha dele é removida e fica só na tabela. Arquivo GOVERNANTE: exemplo fictício aqui é apagado na instalação.
+{{CANAL_DAS_ROTINAS}} é o canal aprovado (padrão: chat da instalação);
+{{MECANISMOS_APROVADOS_RESUMO}} resume a tabela de mecanismos aprovados
+(vigente/rejeitado/corrigido por letra); {{EXECUTOR_UNICO_OUTBOX}} só é
+preenchido quando a trava do outbox não é garantida na plataforma
+(executor único designado; com trava garantida, escreva "trava
+outbox.lock/ garantida neste sistema de arquivos"). Preencha com os caminhos reais criados; caminho corrigido substitui o padrão em todas as linhas. É o mapa que qualquer agente abre
 primeiro para saber onde cada mecanismo mora. Apague este bloco da cópia.
 -->
 
 # Índice do estado — onde cada mecanismo do MusiMax mora
 
 Instalado em {{DATA_DA_INSTALACAO}} a partir do bloco único aprovado.
-Valores aprovados que governam esta instalação (correção sua substitui o padrão em todas as ocorrências — propagação): idioma/tom {{IDIOMA_E_TOM}}; pronomes/tratamento {{PRONOMES_E_TRATAMENTO}}; local de estado {{LOCAL_DO_ESTADO}}; monitoramento {{HORARIO_MONITORAMENTO}} ({{MODO_MONITORAMENTO}}); auditoria {{DIA_HORARIO_AUDITORIA}}; frase de parada "{{FRASE_DE_PARADA}}". Auditor confere contra ESTES valores, não contra os padrões originais do repositório.
+Valores aprovados que governam esta instalação (correção sua substitui o padrão em todas as ocorrências — propagação): idioma/tom {{IDIOMA_E_TOM}}; pronomes/tratamento {{PRONOMES_E_TRATAMENTO}}; local de estado {{LOCAL_DO_ESTADO}}; monitoramento {{HORARIO_MONITORAMENTO}} ({{MODO_MONITORAMENTO}}); auditoria {{DIA_HORARIO_AUDITORIA}}; canal das rotinas {{CANAL_DAS_ROTINAS}} (padrão: chat da instalação); frase de parada "{{FRASE_DE_PARADA}}". Auditor confere contra ESTES valores e contra as tabelas de mecanismos/exceções aprovados registradas na ficha de instalação (e resumidas aqui: {{MECANISMOS_APROVADOS_RESUMO}}), não contra os padrões originais do repositório. Caminhos e horários da tabela abaixo são os padrões aprovados; corrigido no bloco, vale o corrigido em todas as linhas.
 Backup dos arquivos anteriores: `{{CAMINHO_DO_BACKUP}}`.
 
 | Mecanismo | Onde mora (caminho real) | Como conferir que existe |
@@ -23,16 +28,16 @@ Backup dos arquivos anteriores: `{{CAMINHO_DO_BACKUP}}`.
 | Como funciona junto (o conjunto) | `~/workspace/musimax-estado/metodo/como-funciona-junto.md` | arquivo existe, placeholders preenchidos, links íntegros |
 | Instalação e primeira semana (guia) | `~/workspace/musimax-estado/metodo/instalacao-e-primeira-semana.md` | arquivo existe, placeholders preenchidos, links íntegros |
 | Ficha de cada frente | `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md` | uma ficha por frente respondida + `instalacao-musimax` |
-| Outbox | `~/workspace/musimax-estado/outbox.md` | tabela com estados PENDENTE/CONFIRMADO/INCERTO |
-| Superfícies monitoradas | `~/workspace/musimax-estado/superficies.json` | formato {"arquivos": [...], "urls": [URLs públicas]}; lido pelo script de coleta |
+| Outbox | `~/workspace/musimax-estado/outbox.md` | tabela com executor e versão, estados PENDENTE/EXECUTANDO/CONFIRMADO/INCERTO, chave por serialização exata e reivindicação sob trava `outbox.lock/` (ou executor único designado, declarado aqui: {{EXECUTOR_UNICO_OUTBOX}}) |
+| Superfícies monitoradas | `~/workspace/musimax-estado/superficies.json` | formato {"arquivos": [só fichas], "urls": [URLs públicas sem credencial e com host público]}; auditorias/, roteiro, índice, outbox e estado-coleta.json nunca entram; lido pelo script de coleta |
 | Roteiro de coerência | `~/workspace/musimax-estado/coerencia/ROTEIRO.md` | uma entrada por superfície registrada (arquivo/URL pública/só-login), fonte e números a conferir |
 | Script de coleta (regra fixa) | `~/workspace/musimax-estado/scripts/coleta_estado.py` | coleta arquivo local + URL pública (status/tamanho/hash, sem credencial); decisão pelo código de saída (0 silêncio, 2 novidade/falha); linha de base final + teste de silêncio (SEM_NOVIDADE/0) registrados em `auditorias/` |
-| Rotina diária | agendamento `musimax-monitoramento-diario` ({{HORARIO_MONITORAMENTO}}, {{FUSO_HORARIO}}; modo: {{MODO_MONITORAMENTO}}) | listar os agendamentos e conferir nome/horário/fuso contra os valores aprovados; modo hook só vale com teste registrado, senão é despertar curto no horário |
+| Rotina diária | agendamento `musimax-monitoramento-diario` ({{HORARIO_MONITORAMENTO}}, {{FUSO_HORARIO}}; modo: {{MODO_MONITORAMENTO}}) | listar os agendamentos e conferir nome/horário/fuso contra os valores aprovados; modo executor musimax-coleta-diaria só vale com os 4 critérios e teste registrado em auditorias/, senão é despertar curto no horário; canal conferido contra o aprovado |
 | Auditoria mensal de coerência | agendamento `musimax-auditoria-coerencia-mensal` ({{DIA_HORARIO_AUDITORIA}}, {{FUSO_HORARIO}}) | listar os agendamentos e conferir nome/horário/fuso; segue o roteiro e revisa os scripts |
 | Auditorias | `~/workspace/musimax-estado/auditorias/` | um registro por auditoria; sem auditor = "não auditado e pendente" |
-| Automação instalada (se houver) | ficha da frente dela + agendamento próprio | evidência da primeira execução ou bloqueio exato na ficha |
+| Automação instalada (se houver) | ficha `frentes/<slug>/ESTADO.md` + `automacoes/<slug>/CONFIG.md` + agendamento `musimax-automacao-<slug>` | registro completo conferido: ficha, configuração nomeada, agendamento na lista (ou pendência declarada), superficies.json, roteiro, memória; evidência da primeira execução ou bloqueio exato na ficha |
 
-Exceções permanentes (as mesmas 6, com o mesmo texto, nos arquivos que governam comportamento — SOUL, IDENTITY, AGENTS, MEMORY, este índice, cada ficha e o outbox): (1) gastar
+Exceções permanentes aprovadas (o mesmo texto em todos os arquivos governantes — SOUL, IDENTITY, AGENTS, MEMORY, este índice, cada ficha, outbox, Detail Files e os 4 docs de metodo/ —, sem remissão no lugar do texto): {{EXCECOES_APROVADAS}}. Adicionais: {{EXCECOES_ADICIONAIS}}. Pastas protegidas: {{PASTAS_PROTEGIDAS}}.
 qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou
 cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o
 que é privado; (6) reescrever histórico. Além delas, só as adicionais

@@ -9,6 +9,13 @@ Este documento explica o sistema inteiro. Cada mecanismo segue o mesmo formato:
 comece por [instalacao-e-primeira-semana.md](instalacao-e-primeira-semana.md)
 e volte aqui quando quiser entender o porquê. O portão de especificação tem
 documento próprio: [agente-de-especificacao.md](agente-de-especificacao.md).
+Caminho, horário e nome de agendamento citados aqui são os padrões
+aprovados do bloco de instalação (A7/A8): valor corrigido na calibração
+substitui todas as ocorrências na cópia instalada em `metodo/`, onde os
+exemplos fictícios rotulados permanecem como referência — em arquivo
+governante instalado, exemplo fictício é apagado sempre. Mecanismo
+rejeitado no item A1 do bloco é marcado na cópia como não instalado e
+não ganha regra nos arquivos governantes.
 
 ---
 
@@ -31,13 +38,25 @@ contradizem, e ninguém sabe qual trecho manda em quê.
 
 Como se complementam sem duplicar:
 
-- **Uma informação, uma casa.** Se uma regra aparece em dois arquivos, um dia
-  você edita um e o outro vira mentira silenciosa. Quando um arquivo precisa
-  do conteúdo de outro, ele **aponta** ("detalhe em MEMORY.md"), não copia.
-- **Hierarquia de conflito.** Princípio (SOUL) vence conveniência; fato atual
-  (MEMORY, com data) vence fato antigo; convenção (AGENTS) organiza o como,
-  mas não autoriza o que o SOUL proíbe (inventar dado, por exemplo, continua
-  proibido mesmo se uma convenção local "facilitar" isso).
+- **Uma informação, uma casa — com uma exceção deliberada.** Se uma regra
+  aparece em dois arquivos, um dia você edita um e o outro vira mentira
+  silenciosa; por isso, em geral, arquivo que precisa do conteúdo de outro
+  **aponta** ("detalhe em MEMORY.md"), não copia. A exceção são as
+  exceções permanentes aprovadas, as adicionais e as pastas protegidas:
+  o mesmo texto, por extenso, em todos os arquivos governantes, sem
+  remissão — porque trava que só existe num arquivo que ninguém abriu
+  naquela conversa não trava nada; divergência entre as cópias é defeito
+  que o auditor confere.
+- **Hierarquia de conflito (precedência).** (1) Exceções aprovadas e
+  pastas protegidas governam sobre tudo — regra existente que autorize o
+  que uma exceção reserva fica suspensa e citada, nunca aplicada nem
+  apagada em silêncio; (2) correção/rejeição expressa da pessoa no bloco
+  vence template e regra existente; (3) fato/regra da pessoa vence o
+  template; (4) template só preenche lacuna; (5) conflito entre regras
+  existentes ou ambíguo: vale a mais restritiva quanto a gasto, efeito
+  externo, exclusão e publicação até a pessoa decidir. Dentro disso,
+  princípio (SOUL) vence conveniência e fato atual com data vence fato
+  antigo.
 - **Ritmo de mudança diferente.** SOUL muda raramente e só por decisão
   explícita sua. IDENTITY muda quando você quer outro tom/papel. MEMORY muda
   toda semana (é o mundo mudando). AGENTS cresce a cada lição aprendida.
@@ -170,7 +189,7 @@ queima orçamento mesmo quando nada aconteceu.
   espera usam, sempre que possível, um mecanismo que percebe a mudança
   (script que observa estado, coleta programada que compara) e só chama o
   agente quando há novidade, divergência ou falha. Sem novidade =
-  silêncio para a pessoa. Custo honesto: com hook/executor que rode o script antes de acordar o agente, instalado e conferido, sem novidade o agente nem acorda; sem esse mecanismo, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto.
+  silêncio para a pessoa. Custo honesto: com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios (dispara no horário sem acordar o agente, comando exato do script, código 0 não acorda ninguém, código 2 entrega a saída integral ao agente) e conferido por teste registrado, sem novidade o agente nem acorda; sem isso, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. Canal padrão dos resumos: o chat da instalação, salvo correção no bloco.
 - **Contexto limpo por assunto** (seção 6): chat misturado obriga o agente a
   reler tudo e aumenta a chance de confundir frentes.
 
@@ -221,13 +240,18 @@ gasto feito, mensagem enviada, compromisso assumido em seu nome.
 permanentes** que nunca entram na autonomia, por mais que o agente acerte
 — a mesma lista do README, do método operacional e do template AGENTS:
 
-As mesmas 6, com o mesmo texto nos arquivos que governam comportamento
-(SOUL, IDENTITY, AGENTS, MEMORY, índice, fichas, outbox e estes documentos):
+No padrão, estas 6 — cada uma corrigível ou rejeitável pelo número no
+bloco único; a lista final aprovada, renumerada e com a contagem dela, é
+o único texto vigente, idêntico em todos os arquivos governantes (SOUL,
+IDENTITY, AGENTS, MEMORY, índice, fichas, outbox, Detail Files e os 4
+docs de `metodo/`), sem remissão no lugar do texto:
 
-(1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico.
+{{EXCECOES_APROVADAS}} (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico).
 
-Além das 6, só as adicionais que você responder no bloco único da
-instalação (padrão: nenhuma adicional).
+Adicionais aprovadas: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional,
+escrito assim junto da lista em todos os arquivos governantes). Pastas
+protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada, escrito
+assim nos mesmos arquivos).
 
 Fora das exceções, o desenho é: leitura é livre; rotina aprovada roda sozinha;
 escrita externa relevante passa pelo portão de especificação e, quando a sua
@@ -254,18 +278,22 @@ mesmo tempo, script que decide significado erra sem entender o que errou.
 **Solução.** Divisão de trabalho por tipo de tarefa:
 
 - **Regra fixa vira script:** coletar, contar, comparar, detectar mudança.
-  Sem novidade, silêncio para a pessoa; custo: com hook/executor que rode o script antes de acordar o agente, instalado e conferido, sem novidade o agente nem acorda; sem esse mecanismo, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. Decisão pelo
+  Sem novidade, silêncio para a pessoa; custo: com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios (dispara no horário sem acordar o agente, comando exato do script, código 0 não acorda ninguém, código 2 entrega a saída integral ao agente) e conferido por teste registrado, sem novidade o agente nem acorda; sem isso, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. Canal padrão dos resumos: o chat da instalação, salvo correção no bloco. Decisão pelo
   código de saída (0 silêncio, 2 novidade/falha), nunca pelo texto.
 - **Julgamento fica com o agente:** responder, decidir texto, avaliar
   contexto, triar lendo por completo.
 - **Script nunca decide significado.** Novidade, divergência ou falha chegam
-  ao agente **com o fato coletado** (pelo hook conferido, se houver; senão,
+  ao agente **com o fato coletado** (pelo executor conferido, se houver; senão,
   na rodada do horário aprovado); quem interpreta é ele.
 - **Falha de leitura é novidade.** Script que não conseguiu ler a fonte
   reporta a falha — nunca vira "tudo bem" por omissão. Silêncio só significa
   "conferi e não mudou", nunca "não consegui conferir".
 - **URL pública é coletada de verdade:** o script baixa o corpo da página
-  sem credencial e assina status, tamanho e hash; mudança externa (página
+  sem credencial e assina status, tamanho e hash; URL com credencial
+  embutida ou host privado/local é rejeitada como FALHA código 2, sem
+  baixar nada e sem imprimir a credencial, e configuração ou linha de
+  base estruturalmente errada também é FALHA código 2 — nenhum outro
+  código de saída; mudança externa (página
   editada, número trocado no HTML, página fora do ar) vira NOVIDADE/FALHA e
   chega ao agente no monitoramento diário — não fica invisível até alguém
   olhar. Arquivo local é assinado do mesmo jeito, por hash do conteúdo.
@@ -304,8 +332,10 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
   `musimax-monitoramento-diario`): o script coleta de verdade o que é
   coletável sem credencial — hash de arquivo local e status/tamanho/hash
   do corpo de cada URL pública registrada em `superficies.json` — e a
-  mudança ou falha de leitura chega ao agente (hook conferido ou rodada
-  do horário); é o agente que confere números e estado contra a fonte de
+  mudança ou falha de leitura chega ao agente (executor conferido ou rodada
+  do horário), no canal aprovado, e a rotina restabelece a linha de
+  base depois do registro próprio, para mudança do próprio agente não
+  virar novidade; é o agente que confere números e estado contra a fonte de
   verdade. Sem novidade e sem falha, silêncio para a pessoa (seções 5 e 8). Comentário/número atrás de login ou
   renderizado por JavaScript o script não coleta — limite declarado, não
   promessa escondida.
@@ -387,13 +417,13 @@ AGENTS (convenções) ─┘        │
                               ├─ correção sua vira regra registrada (sistêmica)
                               ├─ token gasto onde importa; silêncio sem novidade
                               ├─ chat por assunto, roteio curto
-                              ├─ autonomia ampla dentro das 6 exceções permanentes
+                              ├─ autonomia ampla dentro das exceções aprovadas
                               ├─ script confere regra fixa; agente julga
                               ├─ ambiente primeiro; automação só depois do método
                               ├─ registro na ficha antes de declarar entrega pronta
                               ├─ auditor separado (quem faz não se audita); produto
                               │  interativo testado fisicamente, cobertura declarada
-                              ├─ outbox: intenção com chave única antes do efeito
+                              ├─ outbox: intenção com chave única e trava antes do efeito
                               │  externo, confirmação depois, INCERTO visível
                               └─ monitoramento diário (script coleta arquivo +
                                  URL pública) + auditoria mensal de coerência
@@ -414,14 +444,20 @@ completo com os 4 documentos em `metodo/` (método, portão, como funciona
 junto e guia de instalação/primeira semana, placeholders preenchidos e
 links íntegros), ficha por frente, outbox,
 superfícies, roteiro de coerência em `coerencia/ROTEIRO.md`, script de
-coleta, auditorias), Detail Files em `~/memory/topics/` e os dois
-agendamentos no seu fuso (diário e auditoria mensal nos horários
-aprovados — padrão 21h e dia 1º às 13h — conferidos na lista contra os
-valores aprovados; sem suporte ou sem fuso, pendência declarada) —
-tudo criado e conferido na instalação de 2 comandos, não só descrito.
+coleta, auditorias), Detail Files em `~/memory/topics/`, os dois
+agendamentos no seu fuso e canal aprovado (diário e auditoria mensal nos
+horários aprovados — padrão 21h e dia 1º às 13h, canal padrão chat da
+instalação — conferidos na lista contra os valores aprovados; sem
+suporte ou sem fuso, pendência declarada), a automação pedida com
+registro completo (ficha, `automacoes/<slug>/CONFIG.md`, agendamento
+`musimax-automacao-<slug>`, superficies.json, roteiro, índice, memória)
+e a linha de base final com teste de silêncio depois da última escrita
+monitorada, incluída a automação — a mesma ordem canônica no prompt, no
+guia e no método. Tudo criado e conferido na instalação de 2 comandos,
+não só descrito.
 
 O detalhamento operacional de cada portão — ambiente primeiro, estado externo,
 script × agente, erro vira regra, registro antes da entrega, auditor separado
-com teste físico, outbox e exceções permanentes, com exemplo fictício
+com teste físico, outbox e exceções permanentes, com exemplo fictício rotulado
 preenchido regra por regra — está em
 [`metodo-operacional.md`](metodo-operacional.md).

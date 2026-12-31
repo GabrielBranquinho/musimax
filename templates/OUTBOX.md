@@ -1,30 +1,72 @@
 <!--
-COMO USAR: copie para ~/workspace/musimax-estado/outbox.md na instalação.
-É o registro de intenções de efeito externo que não pode duplicar nem sumir
-(publicar, responder, candidatar, enviar). Apague este bloco da cópia.
+COMO USAR: copie para o outbox.md do local de estado aprovado na
+instalação (padrão ~/workspace/musimax-estado/outbox.md; caminho
+corrigido no bloco substitui o padrão). É o registro de intenções de
+efeito externo que não pode duplicar nem sumir (publicar, responder,
+candidatar, enviar). Preencha {{EXCECOES_APROVADAS}} (lista final
+aprovada A2/B18, renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma
+adicional") e {{PASTAS_PROTEGIDAS}} (padrão "nenhuma declarada") com
+o mesmo texto de todos os arquivos governantes. Arquivo GOVERNANTE:
+a linha de exemplo fictício abaixo é apagada na instalação, sempre.
+Apague este bloco da cópia.
 -->
 
 # Outbox — efeitos externos que não podem duplicar
 
-Regra: **antes** do efeito, registre a intenção com chave única
-(hash de frente + ação + alvo + conteúdo). **Depois** do efeito, confirme
-com evidência lida de volta da superfície real (link, recibo, leitura).
-Caiu no meio: releia a superfície real — efeito lá = CONFIRMADO sem repetir;
-efeito ausente = volta a PENDENTE; não deu para saber = **INCERTO** visível,
-aguardando decisão da pessoa. Nunca repetição cega, nunca "tudo bem" por
-omissão. Só um executor reivindica cada linha (anote quem reivindicou).
+Regra: **antes** do efeito, registre a intenção com chave única.
+**Depois** do efeito, confirme com evidência lida de volta da
+superfície real (link, recibo, leitura). Caiu no meio: releia a
+superfície real — efeito lá = CONFIRMADO sem repetir; efeito ausente
+= volta a PENDENTE; não deu para saber = **INCERTO** visível,
+aguardando decisão da pessoa. Nunca repetição cega, nunca "tudo bem"
+por omissão.
 
-Efeito que cai numa exceção permanente não entra aqui sem decisão
-expressa da pessoa — exatamente estas 6: (1) gastar qualquer valor;
-(2) comercial, proposta ou sensível; (3) excluir ou cancelar;
-(4) falar por você fora do texto aprovado; (5) tornar público o que é
-privado; (6) reescrever histórico — mais as adicionais registradas no
-AGENTS.md, se houver. O outbox impede duplicar; ele não autoriza.
+**Chave única, algoritmo exato.** Serialize o objeto
+`{"acao": <ação>, "alvo": <alvo exato registrado>, "conteudo_sha256":
+<sha256 hex do conteúdo exato aprovado, bytes UTF-8, sem aparar>,
+"frente": <slug da frente>}` em JSON com chaves ordenadas, sem
+espaços (separadores `,` e `:`), UTF-8 sem escapar acento. A chave é
+o sha256 hex completo (64 caracteres) dessa serialização. Mesma
+chave já na tabela = mesma intenção: não cria segunda linha nem
+segundo efeito; quem encontra a chave lê o estado dela e segue a
+recuperação, não executa de novo.
 
-| Chave única | Frente | Ação | Alvo | Estado | Evidência (link/recibo/leitura) | Criado em | Confirmado em |
-|---|---|---|---|---|---|---|---|
-| (exemplo fictício) a1b2c3 | atendimento | responder comentário | perfil do estúdio | CONFIRMADO | link da resposta lido de volta | 2026-01-10 21:00 | 2026-01-10 21:02 |
+**Reivindicação com exclusividade (um executor por linha).**
+1. Adquira a trava criando o diretório `outbox.lock/` ao lado deste
+   arquivo. Criação de diretório é atômica no mesmo sistema de
+   arquivos: se já existe, outro executor está reivindicando — releia
+   a tabela e espere; nunca prossiga sem a trava.
+2. Dentro da trava, releia a tabela e confira estado e versão
+   esperados da linha (criação: chave ausente, versão inicial 1;
+   transição: estado e versão exatamente os lidos).
+3. Grave a transição — estado novo, **executor** (nome do agente +
+   chat/sessão), **versão** incrementada de 1 a cada transição,
+   horário — escrevendo arquivo temporário e renomeando sobre este
+   outbox. Releia de volta.
+4. Solte a trava (remova `outbox.lock/`) e só então execute o efeito.
+5. Confirme do mesmo jeito (trava, reler, gravar CONFIRMADO com
+   evidência e versão+1, reler, soltar).
+Trava órfã (executor caiu com a trava posta) não é removida no
+escuro: confere-se a superfície real, registra-se o achado e a linha
+fica INCERTO até decisão da pessoa ou evidência que resolva. Onde a
+plataforma/sistema de arquivos não garante a atomicidade da trava, a
+promessa reduz por escrito no índice: executor único designado,
+reivindicação paralela proibida — Markdown sozinho não garante
+exclusividade entre executores simultâneos.
 
-Estados possíveis: `PENDENTE` (registrado, ainda não executado) ·
-`EXECUTANDO` (reivindicado por um executor) · `CONFIRMADO` (evidência lida
-de volta) · `INCERTO` (não se sabe se aconteceu; decisão da pessoa).
+Efeito que cai numa exceção permanente aprovada não entra aqui sem
+decisão expressa da pessoa — exceções aprovadas:
+{{EXCECOES_APROVADAS}}. Adicionais: {{EXCECOES_ADICIONAIS}}. Pastas
+protegidas: {{PASTAS_PROTEGIDAS}}. O mesmo texto em todos os arquivos
+governantes, sem remissão no lugar do texto. O outbox impede
+duplicar; ele não autoriza.
+
+| Chave única (sha256) | Frente | Ação | Alvo | Estado | Executor | Versão | Evidência (link/recibo/leitura) | Criado em | Confirmado em |
+|---|---|---|---|---|---|---|---|---|---|
+| (exemplo fictício) 9f2c…(64 hex) | atendimento | responder comentário | perfil do estúdio | CONFIRMADO | agente-exemplo/chat-exemplo | 3 | link da resposta lido de volta | 2026-01-10 21:00 | 2026-01-10 21:02 |
+
+Estados possíveis (tokens técnicos do protocolo, iguais em qualquer
+idioma da instalação): `PENDENTE` (registrado, ainda não executado) ·
+`EXECUTANDO` (reivindicado por um executor, com executor e versão na
+linha) · `CONFIRMADO` (evidência lida de volta) · `INCERTO` (não se
+sabe se aconteceu; decisão da pessoa).
