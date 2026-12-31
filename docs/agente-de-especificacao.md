@@ -132,6 +132,9 @@ conta — a frente "rápida" pode bloquear a frente que estava conferindo.
 
 ### 4.2 Quem faz não verifica
 
+Sem o mecanismo (f) aprovado, esta trava é reescrita na instalação como autochecagem declarada do executor contra o campo "Pronto quando", sem verificador independente — o portão (b) continua inteiro no resto (gatilhos, ficha de 6 campos e demais travas), e o risco alto troca o verificador independente pela aprovação expressa da pessoa do ato exato. Mapa completo sem (f): sem (f), mapa completo: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio.
+
+
 Implementador e verificador independente são papéis diferentes, em sequência.
 Quem escreveu o texto, o código ou a publicação não declara sozinho que está
 pronto: um segundo olhar confere contra o campo "Pronto quando" lendo a fonte

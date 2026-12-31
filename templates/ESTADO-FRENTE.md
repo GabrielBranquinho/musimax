@@ -1,12 +1,18 @@
 <!--
 COMO USAR: copie para ~/workspace/musimax-estado/frentes/<slug-da-frente>/ESTADO.md
 uma vez por frente respondida no bloco único da instalação (e uma ficha
-"instalacao-musimax" sempre, mesmo se nenhuma frente for respondida).
-Preencha cada {{...}} com o dado respondido no item B8 do bloco único
+"instalacao-musimax" sempre, mesmo se nenhuma frente for respondida;
+instalacao-musimax é slug reservado alocado antes das frentes —
+frente ou automação que normaliza para ele, ou colide com frente,
+ganha sufixo -2, -3 com ficha separada).
+Preencha cada placeholder entre chaves duplas com o dado respondido no item B8 do bloco único
 (objetivo, estado, pendências, onde mora/fonte, superfícies com URL
 pública se houver e regras próprias da frente), com o que já existia
 nos arquivos da pessoa ou com o documento anexado. Destino de cada subcampo em branco: objetivo/estado "não informado"
-(sem data presumida); pendências/superfícies/regras "nenhuma
+(sem data presumida); pendência sub-subcampo a sub-subcampo ("o que" em branco =
+"pendência sem descrição informada"; aguardando quem em branco =
+"aguardando: não informado"; desde quando em branco = "desde:
+data não informada", sem presumir); superfícies/regras "nenhuma
 registrada" (regras: "nenhuma registrada além das regras gerais e
 das exceções aprovadas"); onde mora/fonte padrão A7 escrito como
 padrão. Preencha {{EXCECOES_APROVADAS}} (lista final A2/B18
@@ -33,7 +39,9 @@ bloco de instrução da cópia instalada.
 Antes de declarar qualquer entrega desta frente pronta, grave aqui um delta
 curto: o que foi criado/alterado e como; decisões e alternativas descartadas;
 números-fonte e onde conferir; erros e a regra que nasceu deles (sem o mecanismo (d) aprovado: erros e a correção aplicada no caso, sem regra nova); auditoria
-separada e resultado (ou "não auditado e pendente"); estado antes × depois;
+separada e resultado (ou "não auditado e pendente"; sem o mecanismo
+(f): evidência de autochecagem do executor, sem promessa de
+auditoria); estado antes × depois;
 pendências com dono e próxima ação; como desfazer. Item que não se aplica se
 marca "não se aplica" — nunca omissão silenciosa. Ao fim do ciclo,
 quem escreveu nesta ficha monitorada restabelece a linha de base da

@@ -12,7 +12,7 @@ ele, um agente recém-instalado confirma demais, pergunta o que já estava
 decidido, declara "pronto" sem conferir e repete o erro que já foi corrigido
 uma vez. Com ele, cada peça abaixo fecha uma dessas brechas.
 
-Tudo aqui é genérico e adaptável por placeholders `{{ASSIM}}`, cada um com
+Tudo aqui é genérico e adaptável por placeholders `‹ASSIM›` (notação de exemplo sem chaves duplas, para o zero de placeholder instalado ser literal), cada um com
 fonte ou padrão no bloco único da instalação (README, partes A/B): nenhum
 dado de nenhuma pessoa real entra no método, e placeholder sem fonte usa
 o destino escrito no item do bloco, subcampo a subcampo — nunca invenção.
@@ -130,7 +130,7 @@ significado é trabalho do agente. Misturar os dois gasta token e gera erro.
    decidir texto, avaliar contexto, triar com leitura completa — continua do
    **agente**.
 2. Script coleta e compara; **sem novidade, silêncio para a pessoa**.
-   Custo honesto, sem absoluto, sem hook genérico: o modo "executor conferido" só existe com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios — dispara no horário aprovado sem acordar o agente, roda o comando exato `python3 <local aprovado>/scripts/coleta_estado.py`, código 0 encerra sem acordar ninguém, código 2 entrega a saída integral do script ao agente como fato coletado (falha do próprio executor conta como código 2 com o erro) — e passando no teste de disparo manual registrado na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`): arquivo de teste temporário registrado em `superficies.json` só durante o teste, disparo sem mudança não acorda, arquivo alterado e novo disparo acorda com a saída, entrada e arquivo de teste removidos e base final restabelecida. Sem disparo manual na plataforma, o modo não é "conferido": é "executor instalado, conferência pendente até o primeiro horário", a rotina de despertar continua até a evidência do primeiro disparo agendado. Sem os 4 critérios ou sem teste, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. O modo vigente, com o motivo, e o canal aprovado (padrão: chat da instalação) ficam no índice. A decisão silêncio × reportar
+   Custo honesto, sem absoluto, sem hook genérico: o modo "executor conferido" só existe com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios — dispara no horário aprovado sem acordar o agente, roda o comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido), código 0 encerra sem acordar ninguém, código 2 entrega a saída integral do script ao agente como fato coletado (falha do próprio executor conta como código 2 com o erro) — e passando no teste de disparo manual registrado na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`): arquivo de teste temporário registrado em `superficies.json` só durante o teste, disparo sem mudança não acorda, arquivo alterado e novo disparo acorda com a saída, entrada e arquivo de teste removidos e base final restabelecida. Sem disparo manual na plataforma, o modo não é "conferido": é "executor instalado, conferência pendente até o primeiro horário", com log silencioso coleta-disparos.log na pasta de evidências aprovada (todo disparo grava data/hora, código e saída, inclusive código 0); em conferência pendente, a rotina de despertar musimax-monitoramento-diario roda 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registra a evidência de promoção, remove o agendamento de despertar e deixa musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script, reporta a falha do executor e mantém os dois nomeados com papéis distintos). Sem os 4 critérios ou sem teste, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. O modo vigente, com o motivo, e o canal aprovado (padrão: chat da instalação) ficam no índice. A decisão silêncio × reportar
    é pelo **código de saída** do script (0 = sem novidade; 2 = novidade
    ou falha), nunca pelo texto da saída.
 3. Script nunca decide significado: novidade, divergência ou falha **chega
@@ -270,6 +270,7 @@ antes de você ouvir "pronto".
   auditado e pendente de auditoria"** — nunca "pronto auditado". A profundidade
   da auditoria é proporcional ao risco e ao custo, mas a existência dela não é
   opcional: item pequeno audita pequeno; nenhum item audita zero.
+- Rejeitar (f) na calibração: esta seção é marcada "não instalado por rejeição na calibração" na cópia e vale o sem (f), mapa completo: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio; a pasta vira evidencias/.
 - Achou erro: corrige, **reaudita** o ponto corrigido e registra a regra nova
   no mesmo ciclo (seção 5, se (d) aprovado). O checklist do auditor é
   derivado das tabelas de aprovados: só cobra mecanismo aprovado;
@@ -326,9 +327,7 @@ executado, depois confirmado. Se cair no meio, ninguém repete no escuro.
    anterior +1, sem pular nem reusar), gravar a transição (estado, executor = nome do
    agente + chat/sessão, versão +1, horário) via
    arquivo temporário renomeado sobre o outbox, reler de volta, soltar
-   a trava e só então executar. Trava órfã não é removida no escuro:
-   confere-se a superfície real e a linha fica INCERTO até decisão da
-   pessoa ou evidência que resolva. Onde a plataforma não garante a
+   a trava e só então executar. Trava órfã não é removida no escuro: trava órfã reivindicada por renomeação atômica para outbox.lock.recuperacao-<data-hora>-<executor>/, dono lido, superfície real conferida, transição gravada (INCERTO se não der para saber, CONFIRMADO/PENDENTE pela evidência) com executor de recuperação e versão anterior +1, leitura de volta e só então remoção da trava renomeada; a linha INCERTO fica até decisão da pessoa ou evidência que resolva, sem travar as outras linhas. A trava normal grava dono.txt (executor, chave, versão esperada, data/hora). Onde a plataforma não garante a
    atomicidade da trava, a promessa reduz por escrito no índice:
    executor único designado, reivindicação paralela proibida —
    Markdown sozinho não garante exclusividade simultânea.
@@ -444,7 +443,8 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    seção 8, backup datado em
    `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/` com `INVENTARIO.md`
    listando os 4 arquivos como existente com tamanho ou "inexistente na
-   instalação" — arquivo que não existe não é copiado nem inventado).
+   instalação" — arquivo que não existe não é copiado nem inventado —
+   e o inventário/backup/fusão também do estado existente (local atual e aprovado, índice, fichas, outbox e trava, superficies.json, roteiro, metodo/, scripts e base, auditorias/evidencias com o log, CONFIGs, Detail Files e agendamentos de mesmo nome com definição registrada), preservando/mesclando sem sobrescrever nem duplicar agendamento (mesmo nome é atualizado após o backup; silêncio contra definição existente diferente preserva a existente)).
    A resposta única ("aprovado" + correções/dados pelos números) aprova
    padrões, dados e fusão juntos. Continuam exatamente 2 comandos.
 3. **Tabelas de aprovados, backup conferido, depois os 4 arquivos.**
@@ -458,7 +458,7 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    aprovados, aplicando a precedência da seção 8 (regra suspensa citada
    na ficha de instalação). Seção opcional sem dado é apagada; exemplo
    fictício sai dos arquivos governantes (em `metodo/`, fica rotulado);
-   nenhum `{{...}}` resta; nome/idade em branco resolvidos sem resíduo;
+   nenhum placeholder entre chaves duplas resta, sem exceção de notação; subcampo parcial com destino fechado (B7 prazo sem objetivo registrado sem inventar objetivo; B15 sem conta mantém a seção e as regras respondidas, sem superficies/roteiro; pendência B8/B9 sub-subcampo a sub-subcampo sem descrição/dono/data inventados; primeira linha da MEMORY sem vírgula resíduo; IDENTITY existente × B2 em branco preserva traço/emoji no silêncio e substitui na resposta);
    IDENTITY derivado só de A4/B2/A3/B7/B8; a lista final de exceções,
    as adicionais e as pastas protegidas entram com o mesmo texto em
    todos os arquivos governantes; a regra resumida completa do portão
@@ -475,9 +475,7 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    ajustados para destinos existentes e exemplos rotulados mantidos;
    uma ficha `frentes/<slug>/ESTADO.md` por frente respondida (subcampo
    a subcampo, com os destinos de branco do B8), mais a ficha
-   `instalacao-musimax`; Detail Files em `~/memory/topics/` só para
-   tema/frente com dado, abrindo com exceções aprovadas e pastas
-   protegidas, listados na MEMORY só os criados; outbox em
+   `instalacao-musimax`; Detail Files pela tabela fechada de Detail Files de slug fixo (trabalho B5, formacao B6, objetivos B7 objetivo ou prazo, projetos B8, como-aprende B10 respondido, estudos B11, financas B12, familia-saude-valores B13, equipamentos B14, conteudo-publico B15 qualquer subcampo mesmo sem conta, automacoes B17; ponteiro na seção da MEMORY e linha na lista final só onde o arquivo nasce; B1/B2/B3/B4/B9/B16/B18 não criam arquivo, por regra fechada), abrindo com exceções aprovadas e pastas protegidas; slug instalacao-musimax reservado antes das frentes; ordem fechada reservado → frentes B8 → automação B17 no mesmo espaço frentes/<slug>, colisão automação×frente ou com o reservado ganha sufixo -2, -3 com ficha separada; outbox em
    `~/workspace/musimax-estado/outbox.md` com executor, versão, chave
    por serialização exata e trava de reivindicação; superfícies em
    `superficies.json` no formato
@@ -489,17 +487,14 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    executor durante o teste); roteiro de coerência em
    `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, derivado das
    superfícies registradas, incluindo a revisão mensal dos scripts;
-   script `scripts/coleta_estado.py` copiado e rodado uma vez como
-   teste (primeira execução grava base **provisória**: "NOVIDADE novo
+   script `scripts/coleta_estado.py` copiado e rodado uma vez como teste pelo comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido) (primeira execução grava base **provisória**: "NOVIDADE novo
    item"/código 2 é o esperado, não falha; "FALHA" é leitura que não
    aconteceu); pasta de evidências: `auditorias/` com a regra do auditor separado se o mecanismo (f) foi aprovado; sem (f), `evidencias/` como destino alternativo nomeado da evidência de coleta/teste, sem promessa de auditoria. Sem (a), registro reduzido declarado (tabelas/regras suspensas na MEMORY, `metodo/` em `~/workspace/musimax-metodo/`, evidências em `~/workspace/musimax-auditorias/` ou `~/workspace/musimax-evidencias/`, automação com CONFIG.md + linha na MEMORY).
    Mecanismo citado sem destino criado não está instalado.
 5. **As rotinas aprovadas criadas e conferidas:** monitoramento diário
    `musimax-monitoramento-diario`, todo dia no horário aprovado
    (padrão 21h) no fuso da pessoa, rodando o script primeiro — sem
-   novidade e sem falha, silêncio para a pessoa (executor
-   `musimax-coleta-diaria` conferido: o agente nem acorda; sem ele:
-   despertar curto sem mensagem, modo e motivo registrados no índice);
+   novidade e sem falha, silêncio para a pessoa (executor `musimax-coleta-diaria` conferido: o agente nem acorda; em conferência pendente, log silencioso coleta-disparos.log na pasta de evidências aprovada (todo disparo grava data/hora, código e saída, inclusive código 0); em conferência pendente, a rotina de despertar musimax-monitoramento-diario roda 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registra a evidência de promoção, remove o agendamento de despertar e deixa musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script, reporta a falha do executor e mantém os dois nomeados com papéis distintos); sem executor: despertar curto sem mensagem, modo e motivo registrados no índice);
    com novidade ou falha (código 2), uma mensagem curta no canal
    aprovado (padrão: chat da instalação) com o fato e o resumo do dia
    junto, registro do delta próprio e linha de base restabelecida

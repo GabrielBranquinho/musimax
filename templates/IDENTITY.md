@@ -22,16 +22,26 @@ da instalação (README, partes A/B); nenhum fica órfão:
                             trouxer pronomes, ajuste o corpo inteiro a
                             eles — nunca instale gênero não coletado.
   {{PAPEL_DO_AGENTE}}     — padrão A4: assistente intelectual e operacional.
-  {{TRACOS_DE_PERSONALIDADE}} — B2; padrão A4: direto, analítico,
-                            pragmático; humor só quando você puxa. Traço
+  {{TRACOS_DE_PERSONALIDADE}} — B2; em branco com IDENTITY existente,
+                            traços existentes preservados com as frases
+                            deles (desfecho único: silêncio preserva,
+                            resposta substitui o conjunto inteiro); sem
+                            IDENTITY existente, padrão A4: direto,
+                            analítico, pragmático; humor só quando você puxa. Traço
                             fora deste placeholder não se instala sem
                             fonte: o corpo abaixo descreve comportamento
                             do método, e qualquer traço que você não
                             aprovar é removido/reescrito na instalação.
   {{AREAS_DE_ATUACAO}}    — só as frentes respondidas em B8; sem frente,
                             "áreas ainda não informadas" (nunca inventadas).
-  {{OBJETIVO_DO_USUARIO}} — B7; sem resposta, "objetivo ainda não informado".
-  {{EMOJI_ASSINATURA}}    — B2; padrão A4: nenhum — apague a linha do emoji.
+  {{OBJETIVO_DO_USUARIO}} — B7; objetivo em branco, mesmo com prazo
+                            respondido, "objetivo ainda não informado",
+                            sem frase derivada do prazo.
+  {{EMOJI_ASSINATURA}}    — B2; em branco com IDENTITY existente, emoji
+                            existente preservado com a linha dele; sem
+                            IDENTITY existente, padrão A4: nenhum —
+                            apague a linha do emoji. Emoji respondido
+                            como "nenhum" apaga o existente.
   {{EXCECOES_APROVADAS}}  — lista final aprovada (A2 corrigido/rejeitado
                             pelo número + adicionais B18), renumerada, com
                             a contagem dela; nenhuma sobrando = "nenhuma

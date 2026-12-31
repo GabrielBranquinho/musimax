@@ -309,7 +309,7 @@ mesmo tempo, script que decide significado erra sem entender o que errou.
 
 **Limite honesto.** Script é código que precisa de manutenção e pode quebrar
 em silêncio se ninguém auditar; por isso a falha ser tratada como novidade e a
-auditoria mensal (seção 9) fazem parte do mecanismo, não são extras. E a
+auditoria mensal (seção 9) fazem parte do mecanismo, não são extras. O script roda pelo comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido), com log silencioso coleta-disparos.log na pasta de evidências aprovada (todo disparo grava data/hora, código e saída, inclusive código 0); em conferência pendente, a rotina de despertar musimax-monitoramento-diario roda 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registra a evidência de promoção, remove o agendamento de despertar e deixa musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script, reporta a falha do executor e mantém os dois nomeados com papéis distintos). E a
 fronteira da coleta é declarada, não disfarçada: o script só vê o corpo que o
 servidor devolve sem login — comentário ou número atrás de login, ou conteúdo
 montado por JavaScript no navegador, ele **não** coleta; essa superfície fica
@@ -428,7 +428,7 @@ AGENTS (convenções) ─┘        │
                               ├─ registro na ficha antes de declarar entrega pronta
                               ├─ auditor separado (quem faz não se audita); produto
                               │  interativo testado fisicamente, cobertura declarada
-                              ├─ outbox: intenção com chave única e trava antes do efeito
+                              ├─ outbox: intenção com chave única e trava antes do efeito (trava órfã: trava órfã reivindicada por renomeação atômica para outbox.lock.recuperacao-<data-hora>-<executor>/, dono lido, superfície real conferida, transição gravada (INCERTO se não der para saber, CONFIRMADO/PENDENTE pela evidência) com executor de recuperação e versão anterior +1, leitura de volta e só então remoção da trava renomeada)
                               │  externo, confirmação depois, INCERTO visível
                               └─ monitoramento diário (script coleta arquivo +
                                  URL pública) + auditoria mensal de coerência
@@ -437,7 +437,7 @@ AGENTS (convenções) ─┘        │
 
 Nenhum mecanismo isolado faz o trabalho: arquivo sem verificação vira
 decoreba, delegação sem ficha vira aposta, autonomia sem exceção vira risco,
-script sem auditoria vira confiança falsa. O MusiMax é o conjunto — e cada
+script sem auditoria vira confiança falsa. Rejeitar o auditor na calibração não apaga o resto em silêncio: sem (f), mapa completo: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio. O MusiMax é o conjunto — e cada
 peça pode ser adotada, medida e, se não se pagar, simplificada ou aposentada
 com o motivo registrado. Sistema bom é o que continua merecendo existir.
 
@@ -449,7 +449,7 @@ completo com os 4 documentos em `metodo/` (método, portão, como funciona
 junto e guia de instalação/primeira semana, placeholders preenchidos e
 links íntegros), ficha por frente, outbox,
 superfícies, roteiro de coerência em `coerencia/ROTEIRO.md`, script de
-coleta, auditorias), Detail Files em `~/memory/topics/`, os dois
+coleta, auditorias), Detail Files pela tabela fechada de Detail Files de slug fixo (trabalho B5, formacao B6, objetivos B7 objetivo ou prazo, projetos B8, como-aprende B10 respondido, estudos B11, financas B12, familia-saude-valores B13, equipamentos B14, conteudo-publico B15 qualquer subcampo mesmo sem conta, automacoes B17; ponteiro na seção da MEMORY e linha na lista final só onde o arquivo nasce; B1/B2/B3/B4/B9/B16/B18 não criam arquivo, por regra fechada), os dois
 agendamentos no seu fuso e canal aprovado (diário e auditoria mensal nos
 horários aprovados — padrão 21h e dia 1º às 13h, canal padrão chat da
 instalação — conferidos na lista contra os valores aprovados; sem

@@ -44,7 +44,9 @@ recuperação, não executa de novo.
 
 **Reivindicação com exclusividade (um executor por linha).**
 1. Adquira a trava criando o diretório `outbox.lock/` ao lado deste
-   arquivo. Criação de diretório é atômica no mesmo sistema de
+   arquivo e grave dentro dele `dono.txt` com executor (nome do
+   agente + chat/sessão), chave da linha, versão esperada e
+   data/hora. Criação de diretório é atômica no mesmo sistema de
    arquivos: se já existe, outro executor está reivindicando — releia
    a tabela e espere; nunca prossiga sem a trava.
 2. Dentro da trava, releia a tabela e confira estado e versão
@@ -65,8 +67,33 @@ recuperação, não executa de novo.
 5. Confirme do mesmo jeito (trava, reler, gravar CONFIRMADO com
    evidência e versão+1, reler, soltar).
 Trava órfã (executor caiu com a trava posta) não é removida no
-escuro: confere-se a superfície real, registra-se o achado e a linha
-fica INCERTO até decisão da pessoa ou evidência que resolva. Onde a
+escuro — procedimento fechado de recuperação:
+a. Reivindique a trava órfã renomeando atomicamente `outbox.lock/`
+   para `outbox.lock.recuperacao-<data-hora>-<executor>/`. Renomear
+   é a reivindicação: só um executor de recuperação consegue; quem
+   falhar porque a trava sumiu/mudou relê a tabela e espera.
+b. Dentro da trava renomeada, leia `dono.txt` se existir (executor,
+   chave, versão esperada, data/hora do executor que caiu) e releia
+   a tabela: identifique a linha pela chave do dono ou, sem dono
+   legível, pela linha em EXECUTANDO/PENDENTE cuja versão bate com
+   o achado — sem linha identificável, registre o achado na ficha
+   da frente e no índice antes de seguir.
+c. Confira a superfície real: efeito presente = CONFIRMADO com a
+   evidência lida; efeito ausente = PENDENTE; não deu para saber =
+   INCERTO. Grave essa transição do mesmo jeito da reivindicação
+   normal (arquivo temporário renomeado sobre este outbox), com
+   **executor** = executor de recuperação identificado, **versão**
+   = versão anterior da linha +1 (sem pular nem reusar) e a
+   evidência citando a trava órfã (dono, data/hora, achado na
+   superfície). Releia de volta.
+d. Só depois da gravação conferida, remova a trava renomeada
+   `outbox.lock.recuperacao-.../`. A linha INCERTO continua visível
+   aguardando decisão da pessoa ou evidência que resolva — a trava
+   sai porque o estado já está gravado, não porque o caso fechou;
+   decisão/evidência posterior transiciona a linha de novo
+   (versão +1, executor de quem resolveu) pelo procedimento normal.
+Nunca remover trava órfã antes de gravar e reler o estado, nunca
+executar o efeito de novo a partir da recuperação. Onde a
 plataforma/sistema de arquivos não garante a atomicidade da trava, a
 promessa reduz por escrito no índice: executor único designado,
 reivindicação paralela proibida — Markdown sozinho não garante

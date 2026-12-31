@@ -45,11 +45,34 @@ Validação de entrada (tudo que não passa é FALHA código 2):
 Custo honesto, sem absoluto: este script sozinho não acorda nem deixa de
 acordar agente nenhum. O modo "executor conferido" só existe com o executor
 agendado musimax-coleta-diaria definido no método (disparo no horário
-aprovado, comando exato, código 2 entrega a saída integral ao agente,
-código 0 não acorda ninguém, teste registrado). Sem esse executor
+aprovado, comando exato com destinos por parâmetro/config, código 2
+entrega a saída integral ao agente, código 0 não acorda ninguém, teste
+registrado ou log silencioso coleta-disparos.log do primeiro disparo
+agendado promovendo o modo e removendo a rotina de despertar
+temporária, deixando musimax-coleta-diaria como agendamento vigente
+único do monitoramento diário). Sem esse executor
 conferido, a rotina diária acorda o agente no horário, ele roda este
 script primeiro e, com código 0, encerra sem mensagem para a pessoa —
 custo mínimo de um despertar curto, nunca "zero tokens" absoluto.
+
+Destinos configuráveis por parâmetro/config (nunca presos ao padrão):
+--superficies <superficies.json aprovado> --base <estado-coleta.json
+aprovado> --raiz-estado <local de estado aprovado> --log <pasta de
+evidências aprovada>/coleta-disparos.log, ou --config
+<coleta-config.json> com as chaves superficies/base/raiz_estado/log
+(parâmetro vence config; config ilegível ou chave desconhecida é
+FALHA código 2). Sem parâmetro/config, valem os padrões relativos à
+pasta do script. Corrigir só o superficies.json ou só o local de
+estado muda o parâmetro correspondente no comando aprovado — e a
+propagação se testa executando o script no destino corrigido.
+Caminhos relativos em "arquivos" resolvem contra --raiz-estado.
+Com --log, todo disparo acrescenta uma linha ao log silencioso
+(data/hora local ISO, código de saída e saída integral), inclusive
+no código 0 em que nenhum agente acorda: é esse log a evidência que
+promove o executor em conferência pendente a conferido. Falha ao
+gravar o log é FALHA código 2 (a evidência não pode sumir em
+silêncio). Argumento desconhecido/inválido também é FALHA código 2,
+sem traceback e sem outro código de saída.
 
 Como usar (instalação): copie para o scripts/ do local de estado
 aprovado (padrão ~/workspace/musimax-estado/scripts/coleta_estado.py;
@@ -92,6 +115,7 @@ Limites honestos (o que este script NÃO coleta):
   ou guardada; nenhum dado pessoal.
 """
 
+import datetime
 import hashlib
 import ipaddress
 import json
@@ -241,9 +265,54 @@ def validar_base(anterior):
     return anterior
 
 
-def executar():
+CHAVES_CONFIG_ARQUIVO = {"superficies", "base", "raiz_estado", "log"}
+PARAMETROS = {"--superficies": "superficies", "--base": "base",
+              "--raiz-estado": "raiz_estado", "--log": "log",
+              "--config": "config"}
+
+
+def resolver_destinos(argv):
+    """Parâmetros/config -> destinos. ValueError vira FALHA código 2."""
+    destinos = {"superficies": SUPERFICIES, "base": LINHA_DE_BASE,
+                "raiz_estado": ESTADO_DIR, "log": None}
+    valores = {}
+    i = 0
+    while i < len(argv):
+        nome = argv[i]
+        if nome not in PARAMETROS:
+            raise ValueError(f"argumento desconhecido: {nome}")
+        if i + 1 >= len(argv) or not argv[i + 1].strip():
+            raise ValueError(f"parâmetro {nome} sem valor")
+        valores[PARAMETROS[nome]] = argv[i + 1]
+        i += 2
+    if "config" in valores:
+        with open(valores["config"], encoding="utf-8") as f:
+            config = json.load(f)
+        if not isinstance(config, dict):
+            raise ValueError("config de coleta precisa ser um objeto JSON")
+        desconhecidas = sorted(set(config) - CHAVES_CONFIG_ARQUIVO)
+        if desconhecidas:
+            raise ValueError("config de coleta com chave desconhecida: "
+                             + ", ".join(desconhecidas))
+        for chave, valor in config.items():
+            if not isinstance(valor, str) or not valor.strip():
+                raise ValueError(f"config de coleta: '{chave}' precisa ser texto não vazio")
+            destinos[chave] = valor
+    for chave in ("superficies", "base", "raiz_estado", "log"):
+        if chave in valores:  # parâmetro vence config
+            destinos[chave] = valores[chave]
+    return destinos
+
+
+def executar(destinos=None):
+    if destinos is None:
+        destinos = {"superficies": SUPERFICIES, "base": LINHA_DE_BASE,
+                    "raiz_estado": ESTADO_DIR, "log": None}
+    superficies = destinos["superficies"]
+    linha_de_base = destinos["base"]
+    raiz_estado = destinos["raiz_estado"]
     try:
-        with open(SUPERFICIES, encoding="utf-8") as f:
+        with open(superficies, encoding="utf-8") as f:
             config = json.load(f)
         arquivos, urls = validar_config(config)
     except Exception as exc:  # falha de leitura/estrutura é novidade
@@ -251,9 +320,9 @@ def executar():
         return 2
 
     anterior = {}
-    if os.path.exists(LINHA_DE_BASE):
+    if os.path.exists(linha_de_base):
         try:
-            with open(LINHA_DE_BASE, encoding="utf-8") as f:
+            with open(linha_de_base, encoding="utf-8") as f:
                 anterior = validar_base(json.load(f))
         except Exception as exc:
             # Base ilegível não é sobrescrita: a evidência fica para o agente.
@@ -264,7 +333,7 @@ def executar():
     problemas = []
     for item in arquivos:
         chave = f"arquivo:{item}"
-        caminho = item if os.path.isabs(item) else os.path.join(ESTADO_DIR, item)
+        caminho = item if os.path.isabs(item) else os.path.join(raiz_estado, item)
         try:
             atual[chave] = assinatura_arquivo(caminho)
         except Exception as exc:
@@ -291,10 +360,10 @@ def executar():
             novidades.append(f"NOVIDADE item removido da lista: {chave}")
 
     try:
-        temporario = LINHA_DE_BASE + ".tmp"
+        temporario = linha_de_base + ".tmp"
         with open(temporario, "w", encoding="utf-8") as f:
             json.dump(atual, f, ensure_ascii=False, indent=1, sort_keys=True)
-        os.replace(temporario, LINHA_DE_BASE)
+        os.replace(temporario, linha_de_base)
     except Exception as exc:
         print(f"FALHA não foi possível gravar a linha de base: {exc}")
         for linha in problemas + novidades:
@@ -309,15 +378,37 @@ def executar():
     return 0
 
 
-def main():
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
     try:
-        return executar()
-    except Exception as exc:  # nenhum caminho sai com código fora de 0/2
-        try:
-            print(f"FALHA erro inesperado da coleta: {exc}")
-        except Exception:
-            pass
+        destinos = resolver_destinos(argv)
+    except Exception as exc:  # parâmetro/config inválido é FALHA, código 2
+        print(f"FALHA destinos da coleta ilegíveis ou inválidos: {exc}")
         return 2
+    import contextlib
+    import io
+    saida = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(saida):
+            codigo = executar(destinos)
+    except Exception as exc:  # nenhum caminho sai com código fora de 0/2
+        codigo = 2
+        saida.write(f"FALHA erro inesperado da coleta: {exc}\n")
+    texto = saida.getvalue()
+    if destinos.get("log"):
+        try:
+            carimbo = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+            with open(destinos["log"], "a", encoding="utf-8") as f:
+                f.write(f"{carimbo} codigo={codigo} saida={texto.strip()!r}\n")
+        except Exception as exc:
+            # Sem evidência do disparo silencioso, a falha acorda o agente.
+            print(f"FALHA não foi possível gravar o log do disparo: {exc}")
+            if texto.strip():
+                print(texto, end="" if texto.endswith("\n") else "\n")
+            return 2
+    print(texto, end="" if texto.endswith("\n") or not texto else "\n")
+    return codigo
 
 
 if __name__ == "__main__":
