@@ -1,5 +1,7 @@
 # Instalação e primeira semana
 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<data-hora>-<executor>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-1/frente-2, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado" — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+
 > **Rótulo:** este é o guia da instalação **manual (alternativa)** e da
 > primeira semana. O caminho principal é o prompt único do
 > [README](https://github.com/GabrielBranquinho/musimax) — colar, responder uma vez, pronto. Use este
@@ -114,7 +116,7 @@ O que esperar — e o que cobrar:
   auditoria".
 - **Exceções e pastas protegidas em voz alta no relatório:** a lista final aprovada (padrão: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico), mais as adicionais respondidas ou "nenhuma adicional", e as pastas protegidas ou "nenhuma declarada" — mesmo texto em todos os arquivos governantes, sem remissão. Se divergir entre arquivos, é defeito a corrigir no mesmo ciclo.
 
-Guarde o bloco respondido ou um resumo dele na ficha
+Aprovação só de B ("só B", "só B1–B8" ou B/C sem A) não instala nada deste guia: nenhum template, mecanismo, exceção, tabela, rotina, automação ou fusão; o único arquivo escrevível é ~/workspace/musimax-dados-aprovados.md com os dados B aprovados em prosa e os não aprovados como pendência (dentro de pasta protegida do B16 aprovado ou sem escrita possível, nenhum arquivo e bloqueio declarado no chat), e o relatório sai no chat da instalação. Idioma corrigido no bloco traduz a prosa instalada; as exceções técnicas da lista única do cabeçalho deste guia ficam exatamente como escritas, item a item, e o auditor confere por essa mesma lista. Guarde o bloco respondido ou um resumo dele na ficha
 `frentes/instalacao-musimax/ESTADO.md`: é a evidência do que foi combinado.
 
 ## 3. Copiar cada template para onde (depois do bloco aprovado)
@@ -184,10 +186,14 @@ Passo a passo:
    `coerencia/ROTEIRO.md` (leitura letra por letra das superfícies
    registradas, revisão dos scripts, registro na pasta de evidências). Liste os
    agendamentos e confira nome/horário/fuso dos dois. Sem suporte a
-   agendamento ou sem fuso informado, grave as instruções em
-   `rotina-monitoramento.md` e `coerencia/rotina-auditoria-mensal.md` e
-   declare a pendência — nunca afirme que as rotinas estão de pé sem essa
-   evidência.
+   agendamento, grave as instruções em `rotina-monitoramento.md` e
+   `coerencia/rotina-auditoria-mensal.md` e declare a pendência. Sem fuso
+   governante, não agende nenhuma das duas (nem executor/despertar), não
+   crie instrução rotina-*.md só por esse ramo, grave config
+   fuso="não informado", rode base provisória/final e teste de silêncio e
+   declare "script executável, rotina pendente de fuso" / "roteiro
+   criado, agendamento pendente de fuso" — nunca afirme que as rotinas
+   estão de pé sem essa evidência, nunca invente UTC nem fuso.
 6. **Automação só depois do ambiente** (passos 1–5), com registro
    completo no mesmo ciclo: ficha `frentes/<slug>/ESTADO.md`,
    configuração nomeada `automacoes/<slug>/CONFIG.md` (fonte, cadência,
@@ -219,8 +225,7 @@ Passo a passo:
 
 ## 4. Preencher os placeholders: cada um tem fonte ou padrão
 
-Os templates usam espaços marcados no formato `{{ASSIM}}` (chaves duplas); `‹ASSIM›` é só a notação de exemplo usada nos documentos, nunca o placeholder do template. **Nenhum placeholder é órfão** e o zero de placeholder instalado é literal, sem exceção de notação: nenhum placeholder entre chaves duplas resta em arquivo instalado.
-placeholder é órfão:** no caminho principal, cada um é preenchido por uma
+Os templates usam espaços marcados no formato `{{ASSIM}}` (chaves duplas); `‹ASSIM›` é só a notação de exemplo usada nos documentos, nunca o placeholder do template. **Nenhum placeholder é órfão** e o zero de placeholder instalado é literal, sem exceção de notação: nenhum placeholder entre chaves duplas resta em arquivo instalado. **Fonte de cada placeholder:** no caminho principal, cada um é preenchido por uma
 destas fontes, nesta ordem — sua resposta no bloco único (partes A/B do
 prompt do README), o que já existia nos seus arquivos (lidos antes de
 qualquer proposta), o documento anexado, ou o padrão escrito no bloco.
@@ -234,7 +239,7 @@ arquivo governante é apagado na instalação.
 |---|---|---|
 | Nome, como ser chamado, pronomes, idade | B1 (ou arquivo atual/documento) | Subcampo a subcampo: nome em branco = título da MEMORY só "# MEMORY.md"; chamado em branco = nome respondido ou "você"; pronomes em branco = neutro "você", sem gênero atribuído; idade em branco = segmento omitido, sem resíduo. Com pronomes respondidos, o corpo dos templates é ajustado a eles; IDENTITY derivado só de A4/B2/A3/B7/B8, frase de traço não aprovado sai |
 | Nome/tom/emoji do agente, papel, traços | B2; padrões A3/A4 | Nome existente ou "Muse", direto/analítico/pragmático, sem emoji, assistente intelectual e operacional |
-| Cidade/UF e fuso horário | B3 (fuso da conta/sistema mostrado no bloco para corrigir) | Silêncio aceita o fuso mostrado; sem fuso legível nem resposta, "não informado" e as rotinas (21h diária e mensal dia 1º 13h) **não** são agendadas |
+| Cidade/UF e fuso horário | B3 (fuso da conta/sistema mostrado no bloco para corrigir) | Silêncio aceita o fuso mostrado; sem fuso legível nem resposta, "não informado" e as rotinas (21h diária e mensal dia 1º 13h) **não** são agendadas. Script/base/teste de silêncio executáveis com config fuso="não informado" e log sem deslocamento; pendência de fuso declarada. |
 | Idiomas e nível real | B4; padrão A3 | Português brasileiro, nenhum outro registrado |
 | Situação atual e o que o agente pode/não pode fazer no tema; formação; objetivo | B5 (pode/não pode em branco: só leitura e rascunho, nenhuma ação externa sem aprovação do texto exato), B6, B7 | "Não informado"; diploma/experiência nunca atribuídos sem declaração |
 | **Frentes/projetos, objetivo, estado, pendências, onde mora, superfícies e regras próprias** | **B8**, frente a frente e subcampo a subcampo | Nome em branco com dados = "frente sem nome informado" (slug frente-1...); objetivo/estado em branco = "não informado" sem data presumida; pendências/superfícies/regras em branco = "nenhuma registrada"; onde mora em branco = padrão A7 `~/workspace/<slug>/` escrito como padrão. B8 em branco por inteiro: nenhuma frente inventada; só a ficha `instalacao-musimax`; "Projetos" = "não informado". Situação/pendências/áreas **nunca** são derivadas de frente não respondida |
@@ -247,7 +252,7 @@ arquivo governante é apagado na instalação.
 | Automação desejada: objetivo, fonte, cadência, canal, limites, nunca fazer | B17 ou prompt colado; padrão A11 | Objetivo em branco = nenhuma construída; fonte em branco = só arquivos/acessos já conectados indicados; cadência em branco = manual, sem agendamento; canal em branco = chat da instalação; limites em branco = só leitura e rascunho; nunca fazer em branco = exceções aprovadas, pastas protegidas e nenhum efeito externo sem aprovação. Em branco por inteiro: nenhuma além das rotinas A8 |
 | Exceções permanentes | Padrão A2 (cada uma corrigível/rejeitável pelo número) + adicionais B18 | Lista final aprovada renumerada, com a contagem dela, mesmo texto em todos os arquivos governantes (SOUL/IDENTITY/MEMORY/AGENTS/índice/fichas/outbox/Detail Files/metodo), sem remissão. Padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico; nenhuma adicional, escrito assim |
 | Autonomia, frase de parada, rotinas, canal | Padrões A5/A8 | Leitura livre + reversível dentro do aprovado; "PARAR TUDO"; monitoramento diário 21h (coleta arquivo monitorado + URL pública, silêncio sem novidade) e auditoria mensal de coerência dia 1º 13h com roteiro — horários padrão aprovados e corrigíveis; canal padrão: chat da instalação |
-| Detail Files (`~/memory/topics/`) || Preservação e subcampos parciais | Parte C + B2/A3/A8 | Traço/emoji existentes preservados no silêncio e substituídos na resposta, um desfecho por subcampo; correção parcial de A1/A3/A7/A8 muda só o subcampo corrigido; canal fora do chat sem destino/acesso = pendência declarada, resumo no chat; sexta frente em diante ganha ficha sem truncar; mais de uma automação na ordem listada/colada; estado corrompido preservado em backup e mesclado só no válido; backup no mesmo dia ganha sufixo -2/-3; pasta protegida igual a destino = pendência, nada escrito dentro; credencial existente sai redigida no backup e nunca é copiada |
+| Preservação e subcampos parciais | Parte C + B2/A3/A8 | Traço/emoji existentes preservados no silêncio e substituídos na resposta, um desfecho por subcampo; correção parcial de A1/A3/A7/A8 muda só o subcampo corrigido; canal fora do chat sem destino/acesso = pendência declarada, resumo no chat; sexta frente em diante ganha ficha sem truncar; mais de uma automação na ordem listada/colada; estado corrompido preservado em backup e mesclado só no válido; backup no mesmo dia ganha sufixo -2/-3; pasta protegida igual a destino = pendência, nada escrito dentro; credencial existente sai redigida no backup e nunca é copiada |
 | Detail Files (`~/memory/topics/`) | tabela fechada de Detail Files de slug fixo (trabalho B5, formacao B6, objetivos B7 objetivo ou prazo, projetos B8, como-aprende B10 respondido, estudos B11, financas B12, familia-saude-valores B13, equipamentos B14, conteudo-publico B15 qualquer subcampo mesmo sem conta, automacoes B17; ponteiro na seção da MEMORY e linha na lista final só onde o arquivo nasce; B1/B2/B3/B4/B9/B16/B18 não criam arquivo, por regra fechada) | Arquivo só é criado e listado na MEMORY se o tema tiver dado; ponteiro para arquivo inexistente e arquivo sem ponteiro são defeito |
 
 Na instalação manual, use esta mesma tabela como roteiro de preenchimento:

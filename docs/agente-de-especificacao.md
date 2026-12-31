@@ -1,5 +1,7 @@
 # Agente de Especificação — o portão antes de executar
 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<data-hora>-<executor>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-1/frente-2, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado" — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+
 > **Em uma frase:** antes de delegar, publicar, escrever fora do chat ou abrir
 > várias frentes ao mesmo tempo, o agente transforma a sua ordem curta numa
 > ficha curta e conferível — o que vai mudar, o que não vai ser tocado, como
@@ -262,7 +264,10 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
 - **Ele não garante o resultado, garante o processo.** Plataforma sem
   permissão/acesso, aprovação parcial e conexão faltante são parada
   declarada daquele item, sem rota improvisada e sem prometer o todo
-  instalado; resposta a terceiro sem texto aprovado fica rascunho
+  instalado; aprovação sem A ("só B") não instala mecanismo nenhum e
+  só escreve ~/workspace/musimax-dados-aprovados.md; sem fuso
+  governante, script/base executáveis com config fuso="não informado"
+  e rotinas pendentes de fuso, sem UTC inventado; resposta a terceiro sem texto aprovado fica rascunho
   pendente. Critério conferível + verificação independente + parada
   declarada reduzem o erro silencioso; não eliminam erro de julgamento
   sobre o que vale a pena fazer.

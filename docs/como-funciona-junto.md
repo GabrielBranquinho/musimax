@@ -1,5 +1,7 @@
 # Como funciona junto — o mecanismo completo do MusiMax
 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<data-hora>-<executor>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-1/frente-2, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado" — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+
 > **Em uma frase:** o MusiMax não é um prompt esperto; é um conjunto pequeno de
 > arquivos e regras que fazem o agente lembrar, conferir, delegar e parar na
 > hora certa — para que a qualidade não dependa da sorte de cada conversa.
@@ -300,8 +302,7 @@ mesmo tempo, script que decide significado erra sem entender o que errou.
 - **Superfície nova entra na coleta e no roteiro de coerência**
   (`~/workspace/musimax-estado/coerencia/ROTEIRO.md`) **no mesmo ciclo** em
   que é criada (seção 9): arquivo local dela em `"arquivos"` do
-  `superficies.json` (junto das fichas; registros governantes nunca
-  entram), URL pública em `"urls"`, só-login só no roteiro — o que o script
+  `superficies.json` (cobertura exata do passo 4f em `"arquivos"`: governantes, índice, fichas, outbox, roteiro, metodo/, Detail Files, CONFIGs, script, config, superficies.json e arquivo local de superfície registrada), URL pública em `"urls"`, só-login só no roteiro — o que o script
   não observa e o roteiro não lista, ninguém monitora.
 - **O agente audita os scripts** na revisão periódica: formato da fonte mudou,
   o script é corrigido — script desatualizado que cala é pior que nenhum
@@ -310,7 +311,7 @@ mesmo tempo, script que decide significado erra sem entender o que errou.
 **Limite honesto.** Script é código que precisa de manutenção e pode quebrar
 em silêncio se ninguém auditar; por isso a falha ser tratada como novidade e a
 auditoria mensal (seção 9) fazem parte do mecanismo, não são extras. O script roda pelo comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido), com log silencioso coleta-disparos.log na pasta de evidências aprovada (todo disparo grava data/hora, código e saída, inclusive código 0); em conferência pendente, a rotina de despertar musimax-monitoramento-diario roda 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registra a evidência de promoção, remove o agendamento de despertar e deixa musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script, reporta a falha do executor e mantém os dois nomeados com papéis distintos). E a
-fronteira da coleta é declarada, não disfarçada: o script só vê o corpo que o
+Sem fuso governante, a coleta continua executável com config fuso="não informado" e log sem deslocamento rotulado fuso=não-informado; só as rotinas agendadas ficam pendentes. A fronteira da coleta é declarada, não disfarçada: o script só vê o corpo que o
 servidor devolve sem login — comentário ou número atrás de login, ou conteúdo
 montado por JavaScript no navegador, ele **não** coleta; essa superfície fica
 no roteiro de coerência como não coletável automaticamente e é lida pelo
@@ -353,11 +354,14 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
   resultado — **e a revisão dos scripts de coleta** (formato da fonte mudou,
   o script é corrigido e testado: mudança detectada, sem mudança silêncio,
   falha vira novidade). Registro na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`, sem promessa de auditoria).
-  Amostragem, se houver, é **declarada**, com o que ficou fora nomeado —
-  nunca declarar perfeito o que não foi lido. Amostragem só com método, tamanho e excluídos declarados, veredito escopado ao lido — nunca declarar perfeito/coerente o que não foi lido, nem absoluto sobre o conjunto. Cobertura exata e fechada do monitoramento, a mesma do passo 4f, do índice e do método: em "arquivos", os 4 governantes da raiz (absoluto), INDICE.md, cada ficha criada, outbox.md, coerencia/ROTEIRO.md, os 4 docs de metodo/, cada Detail File criado (absoluto), cada automacoes/<slug>/CONFIG.md, scripts/coleta_estado.py, scripts/coleta-config.json, o próprio superficies.json e o arquivo local de cada superfície registrada (item de mecanismo rejeitado/caído sai da lista); em "urls", só URL pública registrada, sem credencial/token e com host público; fora sempre: auditorias/, evidencias/, base, pendente, trava, log e backup (única exceção temporária: arquivo de teste do executor, só durante o teste, removido ao fim); login/JavaScript e agendamentos não são coletados pelo script — agendamento é conferido na mensal (e na rodada diária no modo despertar); superfície nunca registrada não é monitorada. Sem suporte a agendamento ou
-  sem fuso informado, a instrução fica gravada em
-  `coerencia/rotina-auditoria-mensal.md` e a pendência é declarada — nunca
-  "de pé" sem evidência na lista de agendamentos.
+  Amostragem, se houver, é **declarada** com método, tamanho e
+  excluídos nomeados, veredito escopado ao lido — nunca declarar
+  perfeito/coerente o que não foi lido, nem absoluto sobre o conjunto. Cobertura exata e fechada do monitoramento, a mesma do passo 4f, do índice e do método: em "arquivos", os 4 governantes da raiz (absoluto), INDICE.md, cada ficha criada, outbox.md, coerencia/ROTEIRO.md, os 4 docs de metodo/, cada Detail File criado (absoluto), cada automacoes/<slug>/CONFIG.md, scripts/coleta_estado.py, scripts/coleta-config.json, o próprio superficies.json e o arquivo local de cada superfície registrada (item de mecanismo rejeitado/caído sai da lista); em "urls", só URL pública registrada, sem credencial/token e com host público; fora sempre: auditorias/, evidencias/, base, pendente, trava, log e backup (única exceção temporária: arquivo de teste do executor, só durante o teste, removido ao fim); login/JavaScript e agendamentos não são coletados pelo script — agendamento é conferido na mensal (e na rodada diária no modo despertar); superfície nunca registrada não é monitorada. Sem suporte a agendamento, a instrução fica gravada em
+  `coerencia/rotina-auditoria-mensal.md` e a pendência é declarada. Sem
+  fuso governante, nenhum agendamento diário/mensal é criado: config
+  fuso="não informado", script/base/teste de silêncio executáveis e
+  pendência de fuso declarada no índice e na ficha de instalação —
+  nunca "de pé" sem evidência na lista de agendamentos, nunca UTC.
 
 E a regra que impede o buraco nascer: **superfície nova entra no roteiro de
 coerência e no monitoramento (`superficies.json`: arquivo local em
@@ -453,7 +457,7 @@ coleta, auditorias), Detail Files pela tabela fechada de Detail Files de slug fi
 agendamentos no seu fuso e canal aprovado (diário e auditoria mensal nos
 horários aprovados — padrão 21h e dia 1º às 13h, canal padrão chat da
 instalação — conferidos na lista contra os valores aprovados; sem
-suporte ou sem fuso, pendência declarada), a automação pedida com
+suporte, pendência declarada; sem fuso governante, script executável e rotinas pendentes de fuso, sem agendamento), a automação pedida com
 registro completo (ficha, `automacoes/<slug>/CONFIG.md`, agendamento
 `musimax-automacao-<slug>`, superficies.json, roteiro, índice, memória)
 e a linha de base final com teste de silêncio depois da última escrita

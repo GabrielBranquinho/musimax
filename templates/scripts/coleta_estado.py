@@ -15,6 +15,8 @@ public host): fetches the body with no login and signs success HTTP
 status + bytes read + body sha256 + masked final URL after validated
 redirects + truncated yes/no.
 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<data-hora>-<executor>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-1/frente-2, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado" — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+
 Protocolo de saída (tokens técnicos, iguais em qualquer idioma da
 instalação — a decisão é pelo CÓDIGO, nunca pelo texto):
 - código 0, "SEM_NOVIDADE": conferiu e nada mudou contra a base.
@@ -46,7 +48,7 @@ A base NUNCA absorve novidade antes do relatório (três modos):
   restabelecimento é imediato após a escrita e a leitura de volta.
 
 Destinos configuráveis por parâmetro/config (nunca presos ao padrão):
---superficies, --base, --raiz-estado, --log, --fuso <IANA>, ou
+--superficies, --base, --raiz-estado, --log, --fuso <IANA ou o literal "não informado">, ou
 --config <coleta-config.json> com as chaves superficies/base/
 raiz_estado/log/fuso (parâmetro vence config). A instalação CRIA o
 coleta-config.json aprovado e o comando exato aprovado usa caminhos
@@ -60,7 +62,9 @@ parâmetro/config correspondente em comando, agendamento, índice,
 regras e docs, e a propagação se testa executando no destino novo.
 
 Log de todo disparo: com --log ou log na config, TODO disparo
-acrescenta uma linha ao log (data/hora no --fuso aprovado, modo,
+acrescenta uma linha ao log (data/hora no --fuso aprovado — ou, no ramo
+sem fuso governante, leitura do relógio local sem deslocamento rotulada
+fuso=não-informado —, modo,
 código, saída integral mascarada), inclusive código 0, erro de
 argumento e erro de config — o destino do log é extraído dos
 argumentos/config mesmo quando outro argumento é inválido, e a pasta
@@ -69,8 +73,15 @@ existir, declarados: (1) nenhum destino de log foi dado nem é
 extraível (sem --log e config ausente/ilegível sem log); (2) --log sem
 valor; (3) log em destino sem permissão de escrita. Nesses casos a
 saída é "FALHA ..." código 2 (a falha acorda o agente; silêncio falso
-nunca) e é ela a evidência. Fuso inválido também é FALHA código 2,
-com a linha de log carimbada em UTC e o fuso inválido nomeado.
+nunca) e é ela a evidência. Fuso ausente ou inválido (qualquer valor
+que não seja IANA válido nem o literal "não informado") também é FALHA
+código 2, com a linha de log carimbada sem deslocamento, rotulada
+sem-fuso ou com o fuso inválido nomeado — nunca em UTC inventado. O
+literal "não informado" não é falha: é o ramo fechado sem fuso
+governante (B3 não legível e sem resposta, B3 não aprovado, ou fuso
+respondido não-IANA citado como pendente na instalação); com ele a
+coleta, a confirmação e o restabelecimento da base funcionam
+normalmente, e só as rotinas agendadas ficam pendentes de fuso.
 
 Concorrência: a trava é o diretório <base>.lock/ ao lado da base
 (criação atômica, dono.txt com pid/modo/data-hora). Disparo que
@@ -103,8 +114,9 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   vence config). Config vazia/incompleta, destino ausente, destinos de
   arquivo coincidentes ou raiz inexistente são FALHA código 2 — nenhum
   destino padrão silencioso, nenhum log omitido por omissão, nenhum
-  fuso local presumido (sem fuso aprovado, o carimbo do log é UTC e a
-  saída é FALHA).
+  fuso local presumido: fuso ausente/inválido é FALHA com carimbo sem
+  deslocamento (nunca UTC inventado); o literal "não informado" é
+  valor explícito válido desse ramo e coleta normalmente.
 - linha de base/pendente, se existir: objeto JSON texto->texto
   (pendente: {"atual": {...}, "removidos": [...]}). Ilegível ou
   estruturalmente errado: FALHA e o arquivo NÃO é sobrescrito.
@@ -532,19 +544,31 @@ def extrair_log(argv):
     return None
 
 
+FUSO_NAO_INFORMADO = "não informado"
+
+
 def carimbo(destinos):
-    """(iso, rótulo do fuso, erro) no fuso aprovado; inválido = UTC+erro."""
+    """(iso, rótulo do fuso, erro) no fuso aprovado.
+
+    O literal "não informado" é o ramo fechado sem fuso governante:
+    leitura do relógio local sem deslocamento, rótulo não-informado,
+    sem erro — nunca UTC nem IANA presumido. Ausente/inválido é erro
+    com carimbo sem deslocamento, também nunca UTC inventado.
+    """
     fuso = destinos.get("fuso") if destinos else None
+    if fuso == FUSO_NAO_INFORMADO:
+        return (datetime.datetime.now().isoformat(timespec="seconds"),
+                "não-informado", None)
     if not fuso:
-        return (datetime.datetime.now(datetime.timezone.utc)
-                .isoformat(timespec="seconds"), "sem-fuso",
+        return (datetime.datetime.now().isoformat(timespec="seconds"),
+                "sem-fuso",
                 "fuso aprovado ausente; nenhum fuso local é presumido")
     try:
         from zoneinfo import ZoneInfo
         zona = ZoneInfo(fuso)
     except Exception:
-        return (datetime.datetime.now(datetime.timezone.utc)
-                .isoformat(timespec="seconds"), fuso,
+        return (datetime.datetime.now().isoformat(timespec="seconds"),
+                sanitizar(fuso),
                 f"fuso aprovado inválido: {sanitizar(fuso)}")
     return (datetime.datetime.now(zona).isoformat(timespec="seconds"),
             fuso, None)
@@ -573,9 +597,10 @@ def gravar_atomico(caminho, objeto):
 class Trava:
     """Trava de diretório ao lado da base; nunca roubada pelo script."""
 
-    def __init__(self, base, modo):
+    def __init__(self, base, modo, destinos=None):
         self.caminho = base + ".lock"
         self.modo = modo
+        self.destinos = destinos or {}
         self.adquirida = False
 
     def adquirir(self):
@@ -601,8 +626,9 @@ class Trava:
         try:
             with open(os.path.join(self.caminho, "dono.txt"), "w",
                       encoding="utf-8") as f:
+                iso, rotulo, _erro = carimbo(self.destinos)
                 f.write(f"pid={os.getpid()} modo={self.modo} "
-                        f"inicio={datetime.datetime.now().astimezone().isoformat(timespec='seconds')}\n")
+                        f"inicio={iso} fuso={rotulo}\n")
         except OSError:
             pass
 
@@ -678,7 +704,7 @@ def executar(destinos):
             else "restabelecer" if destinos["restabelecer"] else "coleta")
     base = destinos["base"]
     pendente_caminho = base + ".pendente.json"
-    trava = Trava(base, modo)
+    trava = Trava(base, modo, destinos)
     try:
         trava.adquirir()
     except Exception as exc:
