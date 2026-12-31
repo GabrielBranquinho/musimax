@@ -6,8 +6,8 @@ instalação (padrão ~/workspace/musimax-estado/outbox.md; caminho
 corrigido no bloco substitui o padrão). É o registro de intenções de
 efeito externo que não pode duplicar nem sumir (publicar, responder,
 candidatar, enviar). Preencha {{EXCECOES_APROVADAS}} (lista final
-aprovada A2/B18, renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma
-adicional") e {{PASTAS_PROTEGIDAS}} ("nenhuma declarada" só com A6/B16 aprovado em branco (não aprovado: seção pendente nomeada, nunca essa frase)) com
+aprovada A2/B18, renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma adicional" só com B18 aprovado em
+branco (não aprovado: seção pendente nomeada, nunca essa frase)) e {{PASTAS_PROTEGIDAS}} ("nenhuma declarada" só com A6/B16 aprovado em branco (não aprovado: seção pendente nomeada, nunca essa frase)) com
 o mesmo texto de todos os arquivos governantes. Arquivo GOVERNANTE:
 a linha de exemplo fictício abaixo é apagada na instalação, sempre.
 Apague este bloco da cópia.

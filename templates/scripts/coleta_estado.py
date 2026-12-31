@@ -66,7 +66,10 @@ A base NUNCA absorve novidade antes do relatório (três modos):
 - --confirmar-base: depois de reportar, o agente roda este modo; ele
   recoleta e só promove a base se a assinatura atual ainda for igual
   à pendente e não houver falha. Mudou de novo no meio: código 2,
-  pendente atualizado, base intacta. Sucesso: "BASE_CONFIRMADA" 0.
+  pendente atualizado, base intacta. Falha ao gravar o pendente
+  na confirmação ou no restabelecimento nunca é engolida: sai
+  FALHA reason=pending_write_failed na saída, junto do resto.
+  Sucesso: "BASE_CONFIRMADA" 0.
   Sem arquivo pendente, retorno fechado: sem novidade nem falha,
   "SEM_NOVIDADE" código 0, base intacta e nada confirmado (confirmar
   de novo é idempotente, não é BASE_CONFIRMADA); com novidade,
@@ -141,7 +144,10 @@ saída é "FALHA ..." código 2 (a falha acorda o agente; silêncio falso
 nunca) e é ela a evidência. Fuso ausente ou inválido (qualquer valor
 que não seja IANA válido nem o literal "não informado") também é FALHA
 código 2, com a linha de log carimbada sem deslocamento, rotulada
-tz=missing ou com o fuso inválido nomeado em tz= — nunca em UTC inventado.
+tz=missing ou com o fuso inválido nomeado em tz=, com todo
+caractere fora de [A-Za-z0-9_+./-] escapado em %XX (o delimitador
+= do formato de log nunca aparece cru dentro do rótulo, nem
+espaço, aspas ou quebra de linha) — nunca em UTC inventado.
 Exceção nomeada, ramo sem-tzdata: fuso com forma IANA válida num
 sistema sem base de fusos local (ZoneInfo sem tzdata — comum em
 Windows sem o pacote tzdata) NÃO é FALHA permanente: coleta, base e
@@ -250,7 +256,18 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   para item relativo), NENHUMA linha de log é escrita nessa
   rodada — sai FALHA reason=log_protected_unenumerable código 2
   e a saída é a evidência. Enumerar o protegido falhou = não
-  escrever, nunca escrever sem conferir.
+  escrever, nunca escrever sem conferir. Ambiguidade de
+  invocação é o mesmo fail-closed: parâmetro repetido qualquer
+  (única exceção --proprio, que acumula), flag repetida, chave
+  JSON duplicada qualquer na config, argumento desconhecido ou
+  valor ausente tornam a enumeração impossível (a segunda
+  ocorrência poderia apontar para um protegido que a primeira
+  não mostra) — nenhuma linha é escrita em destino nenhum, nem
+  na primeira ocorrência de --log/config, e a saída traz
+  FALHA reason=log_protected_unenumerable junto da falha
+  original (repeated_parameter, duplicate_json_key,
+  unknown_argument ou missing_value). --log sem valor é valor
+  ausente: nunca cai para o log da config nem escreve linha.
   nem quando outro argumento é inválido e é essa FALHA que seria
   logada: sai FALHA reason=log_self_referential código 2 e o
   destino protegido fica intacto. Gravação de base/pendente não
@@ -1010,8 +1027,11 @@ def extrair_fuso(argv):
 def extrair_log(argv):
     """Destino do log mesmo com argumento/config inválido (best-effort).
 
-    Parâmetro repetido é FALHA; o log dessa falha vai para a primeira
-    ocorrência de --log (ou a primeira chave log da config).
+    Só extrai o destino candidato; quem decide se pode escrever é
+    main: ambiguidade de invocação (repetido, duplicada,
+    desconhecido, valor ausente) é fail-closed e nenhuma linha é
+    escrita, nem neste destino. --log sem valor nunca cai para o
+    log da config: main trata como valor ausente antes daqui.
     """
     valor = _primeiro_valor(argv, "--log")
     if valor:
@@ -1037,7 +1057,14 @@ FUSO_NAO_INFORMADO = "não informado"
 
 
 def _rotulo(valor):
-    return re.sub(r"\s+", "_", sanitizar(str(valor)))
+    # Rótulo de tz= no log/dono: nenhum delimitador do formato
+    # (espaço, =, aspas, quebra) aparece cru — fora de
+    # [A-Za-z0-9_+./-], cada caractere vira %XX (UTF-8).
+    texto = re.sub(r"\s+", "_", sanitizar(str(valor)))
+    return "".join(
+        c if re.fullmatch(r"[A-Za-z0-9_+./-]", c)
+        else "".join(f"%{b:02X}" for b in c.encode("utf-8"))
+        for c in texto)
 
 
 def carimbo(destinos):
@@ -1373,8 +1400,9 @@ def executar(destinos):
                 try:
                     gravar_atomico(pendente_caminho,
                                    {"atual": atual, "removidos": removidos})
-                except Exception:
-                    pass
+                except Exception as exc:
+                    print(f"FALHA reason=pending_write_failed "
+                          f"detail={_q(_detalhe_excecao(exc))}")
                 for linha in problemas + linhas_texto:
                     print(linha)
                 print("FALHA reason=confirm_blocked_by_failure")
@@ -1407,8 +1435,9 @@ def executar(destinos):
                 try:
                     gravar_atomico(pendente_caminho,
                                    {"atual": atual, "removidos": removidos})
-                except Exception:
-                    pass
+                except Exception as exc:
+                    print(f"FALHA reason=pending_write_failed "
+                          f"detail={_q(_detalhe_excecao(exc))}")
                 for linha in linhas_texto:
                     print(linha)
                 print(_linha_novidade("changed_since_pending"))
@@ -1460,8 +1489,9 @@ def executar(destinos):
                     {"atual": restantes,
                      "removidos": [r for r in removidos
                                    if r not in proprios]})
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"FALHA reason=pending_write_failed "
+                      f"detail={_q(_detalhe_excecao(exc))}")
             for linha in problemas + externas:
                 print(linha)
             print(_linha_novidade("external_not_absorbed"))
@@ -1544,6 +1574,75 @@ def _protegidos_do_log(argv, destinos):
             return None
     return protegidos
 
+def _config_com_duplicada(argv):
+    """True se a config declarada tem chave JSON duplicada qualquer
+    (em qualquer nível). Config ilegível/quebrada não é duplicada:
+    destino que só ela traria já falha na enumeração."""
+    caminho_config = _primeiro_valor(argv, "--config")
+    if not caminho_config:
+        return False
+    try:
+        caminho = _absoluto(caminho_config, os.getcwd())
+        if _regular(caminho) is not True or \
+                os.path.getsize(caminho) > LIMITE_BYTES_JSON:
+            return False
+        with open(caminho, "rb") as f:
+            bruto = f.read(LIMITE_BYTES_JSON + 1)
+        if len(bruto) > LIMITE_BYTES_JSON:
+            return False
+        duplicada = []
+
+        def _pares(pares):
+            vistos = set()
+            objeto = {}
+            for chave, valor in pares:
+                if chave in vistos:
+                    duplicada.append(chave)
+                vistos.add(chave)
+                objeto[chave] = valor
+            return objeto
+
+        json.loads(bruto.decode("utf-8"), object_pairs_hook=_pares)
+        return bool(duplicada)
+    except Exception:
+        return False
+
+
+def _invocacao_ambigua(argv):
+    """Ambiguidade que impede enumerar os protegidos do log:
+    parâmetro repetido qualquer (exceto --proprio, que acumula),
+    flag repetida, argumento desconhecido, valor ausente/vazio ou
+    chave duplicada na config. A segunda ocorrência poderia
+    apontar para um protegido invisível na primeira — fail-closed:
+    nenhuma linha de log em destino nenhum nessa rodada."""
+    vistos = set()
+    i = 0
+    while i < len(argv):
+        bruto = argv[i]
+        nome, igual, valor_igual = bruto.partition("=")
+        if nome in PARAMETROS_FLAG and not igual:
+            if nome in vistos:
+                return True
+            vistos.add(nome)
+            i += 1
+            continue
+        if nome not in PARAMETROS_VALOR:
+            return True
+        if nome != "--proprio" and nome in vistos:
+            return True
+        vistos.add(nome)
+        if igual:
+            if valor_igual == "":
+                return True
+            i += 1
+        else:
+            if i + 1 >= len(argv) or argv[i + 1] == "" or \
+                    _reservado(argv[i + 1]):
+                return True
+            i += 2
+    return _config_com_duplicada(argv)
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
@@ -1575,6 +1674,14 @@ def main(argv=None):
                             f"detail={_q(_detalhe_excecao(exc))}\n")
     texto = sanitizar(saida.getvalue())
     log = (destinos.get("log") if destinos else None) or extrair_log(argv)
+    if log and _invocacao_ambigua(argv):
+        # Ambiguidade de invocação: enumeração de protegidos
+        # impossível — nenhuma linha em destino nenhum, nem na
+        # primeira ocorrência; a saída é a evidência.
+        print("FALHA reason=log_protected_unenumerable")
+        if texto.strip():
+            print(texto, end="" if texto.endswith("\n") else "\n")
+        return 2
     if log:
         # Log nunca corrompe superfície/config/monitorado/base/
         # pendente/trava/script, por symlink, hardlink ou caixa —

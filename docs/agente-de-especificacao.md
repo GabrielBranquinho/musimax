@@ -257,8 +257,9 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
   remissão no lugar do texto:
   {{EXCECOES_APROVADAS}} (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico).
   Adicionais: {{EXCECOES_ADICIONAIS}} ("nenhuma adicional" só com B18 aprovado em branco (não aprovado: seção pendente nomeada), escrito
-  assim). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma
-  declarada, escrito assim). Na precedência, exceção aprovada e pasta
+  assim). Pastas protegidas: {{PASTAS_PROTEGIDAS}} ("nenhuma declarada" só
+  com A6/B16 aprovado em branco (não aprovado: seção pendente
+  nomeada, nunca essa frase), escrito assim). Na precedência, exceção aprovada e pasta
   protegida governam sobre regra existente contrária, que fica suspensa
   e citada, nunca aplicada.
 - **Ele não garante o resultado, garante o processo.** Plataforma sem
