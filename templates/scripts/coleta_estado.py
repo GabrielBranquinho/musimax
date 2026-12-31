@@ -43,7 +43,10 @@ A base NUNCA absorve novidade antes do relatório (três modos):
   escrito (o item exatamente como está em "arquivos"). Mudança
   externa em qualquer outro item continua NOVIDADE código 2 e NÃO é
   absorvida. Sucesso só com itens próprios: "BASE_RESTABELECIDA" 0.
-  Limite declarado: dentro de um item declarado próprio, o script não
+  Sucesso sem problema nem novidade externa apaga o arquivo pendente
+  antigo, se existir — pendente de relatório já absorvido não sobra
+  para uma confirmação posterior. Limite declarado: dentro de um item
+  declarado próprio, o script não
   distingue byte do agente de byte externo simultâneo — por isso o
   restabelecimento é imediato após a escrita e a leitura de volta.
 
@@ -57,7 +60,8 @@ config resolve contra a pasta do arquivo de config; parâmetro
 relativo resolve contra a pasta de trabalho do executor (por isso o
 comando aprovado é absoluto); caminho relativo em "arquivos" resolve
 contra --raiz-estado. Corrigir no bloco qualquer destino — script,
-superficies, base, log, config, pasta de evidências, raiz — muda o
+superficies, base, raiz_estado, log, fuso, config, pasta de
+evidências, raiz — muda o
 parâmetro/config correspondente em comando, agendamento, índice,
 regras e docs, e a propagação se testa executando no destino novo.
 
@@ -122,7 +126,11 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   estruturalmente errado: FALHA e o arquivo NÃO é sobrescrito.
 - host privado/local rejeitado: localhost, *.localhost, *.local, IP
   privado/loopback/link-local/reservado/multicast/não especificado,
-  inclusive resolvido por DNS e em cada redirecionamento.
+  inclusive resolvido por DNS e em cada redirecionamento. Limite
+  declarado: a validação resolve o nome e a abertura da conexão
+  resolve de novo — não é garantia contra DNS rebinding com TTL zero
+  entre a checagem e a conexão; por isso a coleta é só de URL que a
+  pessoa registrou como superfície pública (ver Limites honestos).
 - erro HTTP (4xx/5xx), DNS, timeout e esquema não-http são FALHA do
   item, com a base anterior do item preservada.
 
@@ -837,6 +845,11 @@ def executar(destinos):
             print("NOVIDADE externa não absorvida pelo "
                   "restabelecimento; reporte e confirme depois")
             return 2
+        if pendente is not None:
+            try:
+                os.unlink(pendente_caminho)
+            except OSError:
+                pass
         print("BASE_RESTABELECIDA")
         return 0
     finally:
