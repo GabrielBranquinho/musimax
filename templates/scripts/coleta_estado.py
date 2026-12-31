@@ -16,7 +16,7 @@ public host): fetches the body with no login and signs success HTTP
 status + bytes read + body sha256 + masked final URL after validated
 redirects + truncated yes/no.
 
-IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-<n>, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores definidos abaixo para esse campo, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado", .corrompido-<data>, unico, "atual", "removidos", chave, versao_esperada, criado_em, heartbeat, executor, pid=, start=, heartbeat= — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os comentários e as docstrings internas em português do script copiado verbatim (scripts/coleta_estado.py não se traduz na instalação em outro idioma: traduzir o código quebraria a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-<n>, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores do script para esse campo (glosa traduzível, fora dos tokens), PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado", .corrompido-<data>, unico, "atual", "removidos", chave, versao_esperada, criado_em, heartbeat, executor, pid=, start=, heartbeat= — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os comentários e as docstrings internas em português do script copiado verbatim (scripts/coleta_estado.py não se traduz na instalação em outro idioma: traduzir o código quebraria a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
 
 Protocolo de saída (tokens neutros, iguais em qualquer idioma da
 instalação — a decisão é pelo CÓDIGO, nunca pelo texto; nenhuma
@@ -132,7 +132,7 @@ regras e docs, e a propagação se testa executando no destino novo.
 Log de todo disparo: com --log ou log na config, TODO disparo
 acrescenta uma linha ao log (data/hora no --fuso aprovado — ou, no ramo
 sem fuso governante, leitura do relógio local sem deslocamento rotulada
-tz=not-informed —, mode=collect|confirm|restore, exit= e output= com a
+tz=not-informed —, mode=collect|confirm|restore (modos exclusivos juntos: mode=invalid, nunca confirm), exit= e output= com a
 saída integral mascarada e escapada numa linha só), inclusive código 0, erro de
 argumento e erro de config — o destino do log é extraído dos
 argumentos/config mesmo quando outro argumento é inválido, e a pasta
@@ -203,7 +203,7 @@ atômico, nunca um .tmp fixo compartilhado.
 Credencial/token nunca em texto puro: URL com usuário:senha@, com
 parâmetro sensível na query ou no fragmento, ou com token/segredo no
 caminho (path) — segmento forte (token, secret, password, credential,
-session, jwt, bearer, auth, authorization, api_key, access_token e compostos) seguido do
+session, jwt, bearer, auth, authorization, oauth, api_key, access_token e compostos) seguido do
 valor (/token/<valor>), nome=valor ou nome:valor num segmento, ou
 valor em formato JWT — é rejeitada como FALHA sem baixar nada, em
 cada redirecionamento também; qualquer nome cujo
@@ -211,10 +211,12 @@ segmento (separado por não-alfanumérico ou camelCase, decodificado)
 seja token, secret, password, passwd, pwd, auth, authorization,
 credential, session, cookie, key, sig, signature, jwt, bearer, otp,
 code ou private, ou composto como api_key/access_token/client_secret
-(query/fragmento; no caminho valem os nomes fortes acima — auth e
-authorization incluídos: /auth/<valor> é rejeitado e mascarado como
-token, mesmo que uma página pública /auth/login também caia na regra;
-/code/<id> não é token)
+(query/fragmento; no caminho valem os nomes fortes acima — auth,
+authorization e oauth incluídos: /auth/<valor> e /oauth/<valor> são
+rejeitados e mascarados como token, mesmo que uma página pública
+/auth/login também caia na regra; /code/<id> não é token; em texto,
+Authorization: Bearer <valor> mascara o valor inteiro, nunca só a
+palavra Bearer)
 — é rejeitada como FALHA sem baixar nada, e o valor nunca é gravado
 em base, pendente, log nem saída: saída, log, chave da base e URL
 final são mascarados antes de qualquer gravação, inclusive o valor
@@ -245,10 +247,13 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   coincidentes por symlink, log symlink para base/pendente/trava e
   raiz symlink para a trava são FALHA, nunca escrita pelo apelido.
   Arquivo monitorado que resolve (realpath, symlink incluído) para
-  base, pendente, log ou para dentro da trava é autorreferência e
-  sai FALHA código 2 nomeando o item; dois itens que resolvem para o
-  mesmo arquivo real, symlink incluído, são duplicado FALHA — base,
-  pendente, log e trava nunca entram em "arquivos" (mudam a cada
+  base, pendente, log, trava ou dono.txt dentro dela — ou que é o
+  mesmo arquivo que qualquer derivado (pendente, base, log, trava,
+  dono.txt) por hardlink (mesmo dev+inode), symlink ou caixa — é
+  autorreferência e sai FALHA código 2 nomeando o item; dois itens que resolvem para o
+  mesmo arquivo real, symlink/hardlink incluídos, são duplicado
+  FALHA — base, pendente, log, trava e dono.txt nunca entram em
+  "arquivos" (mudam a cada
   disparo e gerariam novidade perpétua); superficies.json, a config e
   o próprio script podem ser monitorados. Nenhum
   destino padrão silencioso, nenhum log omitido por omissão, nenhum
@@ -262,14 +267,22 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   mount que não distingue caixa — exFAT/vfat em /media ou /mnt —,
   pasta vazia, pasta só de dígitos/símbolos e raiz), inclusive
   destino ainda inexistente diferindo só na caixa de um protegido.
-  A única exceção é prova de que a pasta distingue caixa: entrada
-  existente com letras DENTRO da pasta cuja grafia de caixa trocada
-  não é o mesmo arquivo (sondagem somente leitura das entradas da
-  pasta, nunca do nome da pasta no pai), ou os dois arquivos
-  existindo como inodes distintos — aí são arquivos distintos.
-  Sem prova (pasta vazia, sem entrada com letras, indeterminável),
-  diferir só na caixa é o mesmo destino: falso positivo vira
-  pendência/FALHA declarada, falso negativo corromperia protegido. Log que resolve
+  A única exceção é prova de que a pasta distingue caixa, e a prova
+  é estreita: entrada existente DENTRO da pasta que contém o nome
+  cuja grafia trocada é involução ASCII de mesmo comprimento e
+  mesmo casefold (só letras ASCII trocam; straße com ß, ligatura ﬀ,
+  İ, ı, K e qualquer nome não-ASCII NÃO provam nada, porque a troca
+  deles não é a distinção A/a) e cujo lstat (dev+inode, sem seguir
+  symlink — symlink quebrado Link.md não prova) difere do lstat da
+  grafia trocada ou a grafia trocada não existe; ou os dois arquivos
+  existindo como inodes distintos — aí são arquivos distintos. A
+  contenção na trava usa a prova da pasta pai do componente que
+  difere só na caixa, para irmã legítima em pasta que distingue não
+  virar falso positivo por a trava estar vazia/inexistente.
+  Sem prova (pasta vazia, sem entrada ASCII que prove,
+  indeterminável), diferir só na caixa é o mesmo destino: falso
+  positivo vira pendência/FALHA declarada, falso negativo
+  corromperia protegido. Log que resolve
   para superficies, config, qualquer arquivo monitorado, base,
   pendente, trava/dono ou o próprio script NUNCA recebe a linha —
   e nenhum destino de escrita (superficies, base, pendente, trava,
@@ -422,6 +435,7 @@ _SEGMENTOS_SENSIVEIS = {
     "authorization", "credential", "credentials", "session", "cookie",
     "key", "sig", "signature", "jwt", "bearer", "otp", "code",
     "private", "apikey", "accesskey", "clientsecret", "accesstoken",
+    "oauth",
     "refreshtoken", "idtoken", "privatekey", "sessionid", "authkey",
 }
 _PADRAO_SEGREDO = re.compile(
@@ -430,14 +444,15 @@ _PADRAO_SEGREDO = re.compile(
     r"password|passwd|pwd|signature|sig|auth|authorization|credential|"
     r"session|cookie|jwt|bearer|otp|code|key)"
     r"\s*[=:]\s*)[^\s&;\"']+", re.IGNORECASE)
-# Nomes fortes para token no caminho (path): /token/<valor> e
-# /auth/<valor> rejeitam e mascaram (auth/authorization são fortes,
-# mesmo que /auth/login também caia); /code/<id> não é token.
+# Nomes fortes para token no caminho (path): /token/<valor>,
+# /auth/<valor> e /oauth/<valor> rejeitam e mascaram
+# (auth/authorization/oauth são fortes, mesmo que /auth/login
+# também caia); /code/<id> não é token.
 _SEGMENTOS_FORTES = {
     "token", "secret", "password", "passwd", "pwd", "credential",
     "credentials", "session", "cookie", "jwt", "bearer", "otp",
     "private", "signature", "sig", "apikey", "accesskey", "authkey",
-    "auth", "authorization",
+    "auth", "authorization", "oauth",
     "privatekey", "clientsecret", "accesstoken", "refreshtoken",
     "idtoken", "sessionid",
 }
@@ -480,40 +495,48 @@ def _real(caminho):
     return os.path.realpath(caminho)
 
 
-def _dentro(caminho_real, pasta_real):
-    if caminho_real == pasta_real or caminho_real.startswith(
-            pasta_real + os.sep):
-        return True
-    # Contenção diferindo só na caixa: fail-closed, salvo prova de
-    # que a pasta distingue caixa (ver _pasta_distinque_caixa).
-    dobrado = caminho_real.casefold()
-    pasta_dobrada = pasta_real.casefold()
-    if dobrado == pasta_dobrada or dobrado.startswith(
-            pasta_dobrada + os.sep):
-        return not _pasta_distinque_caixa(pasta_real)
-    return False
+def _identidade(caminho, seguir=True):
+    """(dev, inode) por stat (segue symlink) ou lstat, ou None."""
+    try:
+        info = os.stat(caminho) if seguir else os.lstat(caminho)
+    except OSError:
+        return None
+    return (info.st_dev, info.st_ino)
+
+
+def _mesmo_arquivo(a, b):
+    """Mesmo arquivo por identidade, nunca samefile: stat dev+inode
+    (hardlink e symlink para o mesmo alvo) ou, se o alvo não existe
+    (symlink quebrado), lstat dev+inode do próprio link."""
+    ida, idb = _identidade(a), _identidade(b)
+    if ida is not None and idb is not None:
+        return ida == idb
+    ida, idb = _identidade(a, seguir=False), _identidade(b, seguir=False)
+    return ida is not None and ida == idb
 
 
 _CACHE_PASTA_DISTINQUE_CAIXA = {}
 
 
-def _pasta_distinque_caixa(caminho):
-    """True só com PROVA de que a pasta existente mais próxima de
-    caminho distingue caixa. Sondagem somente leitura das entradas
-    DENTRO da pasta (nunca do nome da pasta no pai, que falha em
-    mount que não distingue caixa, pasta só de dígitos/símbolos e
-    raiz): entrada existente com letras cuja grafia de caixa
-    trocada não existe ou é outro arquivo prova distinção; se a
-    grafia trocada é o mesmo arquivo, a pasta não distingue. Sem
-    entrada com letras (pasta vazia ou só dígitos/símbolos) é
-    indeterminável e devolve False — quem chama trata diferir só
-    na caixa como o mesmo destino (fail-closed: falso positivo
-    vira pendência, falso negativo corrompe protegido)."""
+def _pasta_distinque_caixa(pasta):
+    """True só com PROVA estreita de que a pasta distingue caixa.
+
+    Sondagem somente leitura das entradas DENTRO de pasta (a pasta
+    que contém o nome em questão; quem chama passa a pasta pai do
+    componente que difere só na caixa). Só prova entrada cuja troca
+    de caixa é involução ASCII de mesmo comprimento e mesmo
+    casefold: straße (ß), ligatura ﬀ, İ, ı, K e qualquer nome
+    não-ASCII não provam distinção A/a. A comparação é por lstat
+    dev+inode, sem seguir symlink: symlink quebrado Link.md cuja
+    grafia trocada resolve para o mesmo link em mount que não
+    distingue caixa não prova nada. Grafia trocada inexistente ou
+    com lstat distinto prova; mesmo lstat não prova. Sem entrada
+    que prove (pasta vazia, só dígitos/símbolos/não-ASCII) é
+    indeterminável: False, e quem chama trata diferir só na caixa
+    como o mesmo destino (fail-closed)."""
     if sys.platform in ("darwin", "win32"):
         return False
-    pasta = os.path.abspath(caminho)
-    if not os.path.isdir(pasta):
-        pasta = os.path.dirname(pasta)
+    pasta = os.path.abspath(pasta)
     while pasta and not os.path.isdir(pasta):
         pai = os.path.dirname(pasta)
         if pai == pasta:
@@ -527,19 +550,50 @@ def _pasta_distinque_caixa(caminho):
     except OSError:
         entradas = []
     for nome in entradas:
-        trocado = nome.swapcase()
-        if trocado == nome:
+        if not nome.isascii():
             continue
-        try:
-            mesmo = os.path.samefile(os.path.join(pasta, nome),
-                                     os.path.join(pasta, trocado))
-        except OSError:
-            mesmo = False
-        if not mesmo:
+        trocado = nome.swapcase()
+        if trocado == nome or len(trocado) != len(nome) \
+                or trocado.casefold() != nome.casefold() \
+                or trocado.swapcase() != nome:
+            continue
+        id_nome = _identidade(os.path.join(pasta, nome), seguir=False)
+        if id_nome is None:
+            continue
+        id_trocado = _identidade(os.path.join(pasta, trocado),
+                                 seguir=False)
+        if id_trocado is None or id_trocado != id_nome:
             resultado = True
             break
     _CACHE_PASTA_DISTINQUE_CAIXA[pasta] = resultado
     return resultado
+
+
+def _prova_distincao_entre(a_real, b_real):
+    """Prova da pasta pai do primeiro componente que difere só na
+    caixa entre dois caminhos reais de mesmo casefold."""
+    comp_a = a_real.split(os.sep)
+    comp_b = b_real.split(os.sep)
+    for i, (ca, cb) in enumerate(zip(comp_a, comp_b)):
+        if ca != cb and ca.casefold() == cb.casefold():
+            pai = os.sep.join(comp_a[:i]) or os.sep
+            return _pasta_distinque_caixa(pai)
+    return False
+
+
+def _dentro(caminho_real, pasta_real):
+    if caminho_real == pasta_real or caminho_real.startswith(
+            pasta_real + os.sep):
+        return True
+    # Contenção diferindo só na caixa: fail-closed, salvo prova da
+    # pasta pai do componente que difere (irmã legítima em pasta
+    # que distingue não é falso positivo por a trava estar vazia).
+    dobrado = caminho_real.casefold()
+    pasta_dobrada = pasta_real.casefold()
+    if dobrado == pasta_dobrada or dobrado.startswith(
+            pasta_dobrada + os.sep):
+        return not _prova_distincao_entre(caminho_real, pasta_real)
+    return False
 
 
 def _mesmo_destino(a, b):
@@ -549,26 +603,20 @@ def _mesmo_destino(a, b):
     e Linux, inclusive mount que não distingue caixa, pasta
     vazia, pasta só de dígitos/símbolos e raiz), inclusive
     destino ainda inexistente diferindo só na caixa de um
-    protegido. Só não é o mesmo destino com prova de distinção:
-    os dois existindo como inodes distintos (A.md e a.md
-    coexistindo), ou pasta que comprovadamente distingue caixa
-    pela sondagem das entradas internas. Sem prova, diferir só
-    na caixa é o mesmo destino."""
+    protegido. Só não é o mesmo destino com prova estreita de
+    distinção (involução ASCII, lstat dev+inode): os dois
+    existindo como inodes distintos, ou pasta pai do componente
+    que difere comprovadamente distinguindo caixa. Sem prova,
+    diferir só na caixa é o mesmo destino."""
     if _real(a) == _real(b):
         return True
+    if _mesmo_arquivo(a, b):
+        return True
     if _real(a).casefold() == _real(b).casefold():
-        try:
-            return os.path.samefile(a, b)
-        except OSError:
-            pass
         if os.path.lexists(a) and os.path.lexists(b):
             return False
-        return not (_pasta_distinque_caixa(a)
-                    or _pasta_distinque_caixa(b))
-    try:
-        return os.path.samefile(a, b)
-    except OSError:
-        return False
+        return not _prova_distincao_entre(_real(a), _real(b))
+    return False
 
 
 def _algum_mesmo(caminho, outros):
@@ -754,11 +802,15 @@ def sanitizar(texto):
     texto = str(texto)
     texto = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^/@\s]+@",
                    r"\1***@", texto)
+    # Authorization: Bearer <valor> — mascara o valor, não só Bearer.
+    texto = re.sub(r"(?i)(authorization\s*:\s*)(?:bearer\s+)?[^\s\"',;]+",
+                   r"\1***", texto)
+    texto = re.sub(r"(?i)\b(bearer)\s+[^\s\"',;]+", r"\1 ***", texto)
     texto = _PADRAO_SEGREDO.sub(r"\1***", texto)
     # token no caminho em texto solto: nome forte/<valor>
     texto = re.sub(
         r"((?:token|secret|password|passwd|pwd|credential|session|"
-        r"cookie|jwt|bearer|otp|auth|authorization|api[_-]?key|"
+        r"cookie|jwt|bearer|otp|auth|authorization|oauth|api[_-]?key|"
         r"access[_-]?token|"
         r"refresh[_-]?token|client[_-]?secret|private[_-]?key)/)"
         r"[^/\s&;\"']+",
@@ -1360,12 +1412,16 @@ def coletar(destinos):
     arquivos, urls = validar_superficies(
         _ler_json_limitado(destinos["superficies"]))
     atual, falhados, problemas = {}, set(), []
-    # Autorreferência: base, pendente, log e trava mudam a cada disparo;
-    # monitorá-los geraria novidade perpétua. FALHA nomeando o item.
-    # Comparação pelo caminho real (symlink conta como o destino).
+    # Autorreferência: base, pendente, log, trava e dono.txt mudam a
+    # cada disparo; monitorá-los geraria novidade perpétua. FALHA
+    # nomeando o item. Comparação por identidade (dev+inode):
+    # hardlink para dono.txt/trava/base/pendente/log, symlink e
+    # caixa contam como o derivado, não só contenção de caminho.
     proibidos = [destinos["base"],
                  destinos["base"] + ".pendente.json",
-                 destinos["log"]]
+                 destinos["log"],
+                 destinos["base"] + ".lock",
+                 os.path.join(destinos["base"] + ".lock", "dono.txt")]
     trava_real = _real(destinos["base"] + ".lock")
     resolvidos = []
     for item in arquivos:
@@ -1750,7 +1806,8 @@ def _invocacao_ambigua(argv):
 
 
 def _modo(argv):
-    """Modo pelo parser de verdade: --confirmar-base/--restabelecer
+    """Modo pelo parser de verdade: modos exclusivos juntos são
+    mode=invalid no log, nunca confirm. --confirmar-base/--restabelecer
     só contam em posição de flag; como valor de --proprio (forma
     com igual, ex.: --proprio=--confirmar-base) ou de outro
     parâmetro, são item/valor, nunca o modo da rodada."""
@@ -1770,6 +1827,8 @@ def _modo(argv):
             i += 2  # pula o valor, mesmo se ele for "--confirmar-base"
             continue
         i += 1
+    if confirmar and restabelecer:
+        return "invalid"
     return ("confirm" if confirmar
             else "restore" if restabelecer else "collect")
 
