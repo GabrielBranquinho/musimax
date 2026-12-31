@@ -16,7 +16,7 @@ public host): fetches the body with no login and signs success HTTP
 status + bytes read + body sha256 + masked final URL after validated
 redirects + truncated yes/no.
 
-IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-<n>, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores de reason= definidos abaixo, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado", .corrompido-<data>, unico, "atual", "removidos", frente-<n>, chave, versao_esperada, criado_em, heartbeat, executor, pid=, start=, heartbeat= — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-<n>, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores de reason= definidos abaixo, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado", .corrompido-<data>, unico, "atual", "removidos", chave, versao_esperada, criado_em, heartbeat, executor, pid=, start=, heartbeat= — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
 
 Protocolo de saída (tokens neutros, iguais em qualquer idioma da
 instalação — a decisão é pelo CÓDIGO, nunca pelo texto; nenhuma
@@ -47,7 +47,8 @@ campo, mascarado se for credencial/token):
   url_missing_host, url_invalid_port, url_private_host, lock_held,
   lock_stale, pending_write_failed, baseline_write_failed,
   confirm_blocked_by_failure, confirm_no_pending,
-  own_item_not_monitored, log_self_referential, log_write_failed,
+  own_item_not_monitored, log_self_referential,
+  log_protected_unenumerable, log_write_failed,
   not_regular_file, file_too_large, unexpected_error. Chave de item na base: file:<item> / url:<url
   mascarada> (base antiga com arquivo: aparece uma vez como item
   removido+novo e se confirma depois do relatório).
@@ -71,7 +72,7 @@ A base NUNCA absorve novidade antes do relatório (três modos):
   de novo é idempotente, não é BASE_CONFIRMADA); com novidade,
   "FALHA reason=confirm_no_pending" código 2 — rode a coleta, reporte
   e só então confirme.
-- --restabelecer --proprio <item> [--proprio <item> ...]: quem escreveu
+- --restabelecer --proprio '<item>' [--proprio '<item>' ...]: quem escreveu
   num arquivo monitorado restabelece SÓ os itens que declara ter
   escrito (o item exatamente como está em "arquivos"). Mudança
   externa em qualquer outro item continua NOVIDADE código 2 e NÃO é
@@ -93,13 +94,16 @@ também é FALHA. Chave JSON duplicada em config/superficies/base/
 pendente é "FALHA reason=duplicate_json_key", nunca o último valor em
 silêncio. Valor também pode ir na forma --parâmetro=<valor> (um
 argumento só, aceita valor começando com --); na forma com espaço,
-valor que começa com -- é tratado como valor ausente
-(reason=missing_value), nunca como caminho. Comando literal aprovado:
+valor que começa com -- é aceito (ex.: --proprio '--algo' e
+--proprio '--confirmar-base=<valor>'), e só token EXATAMENTE igual a
+parâmetro/flag conhecido (--fuso, --confirmar-base e os demais nomes
+reservados, sem "=valor") conta como valor ausente
+(reason=missing_value) nessa forma. Comando literal aprovado:
 cada valor substituído é UM argumento — em shell POSIX, aspas
 simples em volta de cada valor, com cada aspas simples interna
 trocada por '\'' (espaço, aspas duplas, $, ;, &, |, <, >, crase e
 quebra de linha dentro das aspas simples são literais, sem expansão
-nem comando novo; o mesmo vale para --proprio <item> e para
+nem comando novo; o mesmo vale para --proprio '<item>' e para
 --fuso 'não informado'); executor sem shell POSIX recebe a lista de
 argumentos (argv) ou o --config, nunca o texto colado sem aspas. Valor começando
 com -- na forma com espaço (--proprio '--algo') é aceito pelo parser; só token
@@ -125,10 +129,14 @@ tz=not-informed —, mode=collect|confirm|restore, exit= e output= com a
 saída integral mascarada e escapada numa linha só), inclusive código 0, erro de
 argumento e erro de config — o destino do log é extraído dos
 argumentos/config mesmo quando outro argumento é inválido, e a pasta
-do log é criada se não existir. Três casos em que nenhuma linha pode
+do log é criada se não existir. Casos em que nenhuma linha pode
 existir, declarados: (1) nenhum destino de log foi dado nem é
 extraível (sem --log e config ausente/ilegível sem log); (2) --log sem
-valor; (3) log em destino sem permissão de escrita. Nesses casos a
+valor; (3) log em destino sem permissão de escrita; (4) log em
+destino protegido (log_self_referential); (5) lista de protegidos
+não enumerável por completo (log_protected_unenumerable) — nos
+casos (4) e (5) o destino protegido fica intacto e nenhuma linha
+é escrita em lugar nenhum nessa rodada. Nesses casos a
 saída é "FALHA ..." código 2 (a falha acorda o agente; silêncio falso
 nunca) e é ela a evidência. Fuso ausente ou inválido (qualquer valor
 que não seja IANA válido nem o literal "não informado") também é FALHA
@@ -197,8 +205,12 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   um item no total. Vazio, incompleto ou outro formato é FALHA código
   2, nunca silêncio, sem gravar base nova.
 - config/destinos: superficies, base, raiz_estado, log e fuso são
-  obrigatórios e explícitos (config completa e/ou parâmetros; parâmetro
-  vence config). Config vazia/incompleta, destino ausente, destinos de
+  obrigatórios e explícitos. Sem --config, os cinco parâmetros são
+  obrigatórios. Com --config, a config tem de trazer as cinco chaves
+  ela mesma: config vazia/incompleta é FALHA código 2 MESMO que
+  parâmetros completassem os destinos (parâmetro só vence o valor de
+  chave presente na config completa, nunca completa config
+  incompleta). Destino ausente, destinos de
   arquivo coincidentes ou raiz inexistente são FALHA código 2. Os
   destinos derivados da base — pendente (<base>.pendente.json), trava
   (<base>.lock/) e dono.txt dentro dela — também são destinos: precisam
@@ -226,6 +238,19 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   mesmo arquivo (samefile/inode quando existe). Log que resolve
   para superficies, config, qualquer arquivo monitorado, base,
   pendente, trava/dono ou o próprio script NUNCA recebe a linha —
+  e nenhum destino de escrita (superficies, base, pendente, trava,
+  dono, log, config) pode ser o próprio script, por caminho,
+  symlink, hardlink ou caixa: base apontando para o script é
+  FALHA coincident_destinations, nunca destruição do script pela
+  gravação da base; o script só pode ser MONITORADO (leitura).
+  Fail-closed do log: se a lista de protegidos não puder ser
+  enumerada por completo (superficies ilegível, JSON quebrado,
+  FIFO, acima do limite, "arquivos" não-lista ou item não-texto,
+  destino de base/superficies não extraível, raiz desconhecida
+  para item relativo), NENHUMA linha de log é escrita nessa
+  rodada — sai FALHA reason=log_protected_unenumerable código 2
+  e a saída é a evidência. Enumerar o protegido falhou = não
+  escrever, nunca escrever sem conferir.
   nem quando outro argumento é inválido e é essa FALHA que seria
   logada: sai FALHA reason=log_self_referential código 2 e o
   destino protegido fica intacto. Gravação de base/pendente não
@@ -803,8 +828,10 @@ def _absoluto(valor, base_relativa):
 
 
 def _reservado(token):
-    nome, igual, _valor = token.partition("=")
-    return nome in PARAMETROS_VALOR or nome in PARAMETROS_FLAG
+    # Só token EXATAMENTE igual a parâmetro/flag conhecido conta
+    # como valor ausente na forma com espaço; "--confirmar-base=<v>"
+    # como valor de --proprio é item aceito, não reservado.
+    return token in PARAMETROS_VALOR or token in PARAMETROS_FLAG
 
 
 def resolver_destinos(argv):
@@ -869,6 +896,12 @@ def resolver_destinos(argv):
         if desconhecidas:
             raise ErroColeta("unknown_config_key",
                              ",".join(desconhecidas))
+        # Config declarada incompleta é FALHA mesmo com parâmetros
+        # completando: parâmetro vence valor, nunca completa config.
+        faltam_na_config = sorted(CHAVES_CONFIG - set(config))
+        if faltam_na_config:
+            raise ErroColeta("incomplete_destinations",
+                             ",".join(faltam_na_config))
         pasta_config = os.path.dirname(caminho_config)
         for chave, valor in config.items():
             if not isinstance(valor, str) or valor == "":
@@ -895,7 +928,8 @@ def resolver_destinos(argv):
     arquivos_destino = [destinos[c] for c in ("superficies", "base", "log")]
     if destinos["config"]:
         arquivos_destino.append(destinos["config"])
-    arquivos_destino += [pendente, dono]
+    arquivos_destino += [pendente, dono, trava,
+                         os.path.abspath(__file__)]
     # Comparação pelo caminho real: symlink/.. /pai symlinkado que
     # resolve para o mesmo destino conta como o mesmo destino.
     reais = [_real(c) for c in arquivos_destino]
@@ -907,7 +941,8 @@ def resolver_destinos(argv):
     trava_real = _real(trava)
     dono_real = _real(dono)
     for caminho in reais:
-        if _dentro(caminho, trava_real) and caminho != dono_real:
+        if _dentro(caminho, trava_real) and caminho != dono_real \
+                and caminho != trava_real:
             raise ErroColeta("destination_inside_lock", caminho)
     if _dentro(_real(destinos["raiz_estado"]), trava_real) or \
             _mesmo_destino(destinos["raiz_estado"], trava):
@@ -1167,6 +1202,14 @@ class Trava:
             return
         self.adquirida = False
         self._parar_heartbeat.set()
+        # Corrida fechada: esperar o fio de heartbeat terminar
+        # ANTES de remover dono.txt/trava — sem o join, o fio podia
+        # regravar dono.txt depois do unlink e deixar trava órfã
+        # com dono fresco de processo já encerrado.
+        fio = self._fio_heartbeat
+        if fio is not None and fio is not threading.current_thread():
+            fio.join(timeout=35)
+        self._fio_heartbeat = None
         if os.path.islink(self.caminho):
             return
         try:
@@ -1336,6 +1379,19 @@ def executar(destinos):
                     print(linha)
                 print("FALHA reason=confirm_blocked_by_failure")
                 return 2
+            if not linhas:
+                # Sem diferença contra a base (novidade revertida ou
+                # pendente sem diferença): nada a confirmar, nenhuma
+                # confirmação extra — pendente obsoleto é removido e
+                # a saída é SEM_NOVIDADE, nunca BASE_CONFIRMADA nem
+                # changed_since_pending.
+                if pendente is not None:
+                    try:
+                        os.unlink(pendente_caminho)
+                    except OSError:
+                        pass
+                print("SEM_NOVIDADE")
+                return 0
             if pendente is None and linhas:
                 print("FALHA reason=confirm_no_pending")
                 for linha in linhas_texto:
@@ -1357,10 +1413,6 @@ def executar(destinos):
                     print(linha)
                 print(_linha_novidade("changed_since_pending"))
                 return 2
-            if not linhas and pendente is None:
-                # Sem pendente e sem novidade: nada a confirmar.
-                print("SEM_NOVIDADE")
-                return 0
             try:
                 gravar_atomico(base, atual)
                 if os.path.exists(pendente_caminho):
@@ -1440,18 +1492,28 @@ def _protegidos_do_log(argv, destinos):
     (symlink, hardlink, caixa): base, pendente, trava e dono,
     superficies, config, o próprio script e cada arquivo
     monitorado. Vale também quando outro argumento é inválido e
-    os destinos não resolveram: extrai dos argumentos/config."""
+    os destinos não resolveram: extrai dos argumentos/config.
+
+    FAIL-CLOSED: devolve None quando a lista NÃO pode ser
+    enumerada por completo — superficies não extraível, ilegível,
+    JSON quebrado, FIFO/não regular, acima do limite, objeto sem
+    "arquivos" lista de textos não vazios, base não extraível ou
+    raiz desconhecida para item relativo. Quem chama, com None,
+    NÃO escreve log nenhum nessa rodada: escrever sem conferir
+    corromperia o monitorado que não deu para enumerar."""
     protegidos = []
     base = (destinos.get("base") if destinos else None) \
         or extrair_base(argv)
-    if base:
-        protegidos += [base, base + ".pendente.json",
-                       base + ".lock",
-                       os.path.join(base + ".lock", "dono.txt")]
+    if not base:
+        return None
+    protegidos += [base, base + ".pendente.json",
+                   base + ".lock",
+                   os.path.join(base + ".lock", "dono.txt")]
     superficies = (destinos.get("superficies") if destinos else None) \
         or _extrair_caminho(argv, "--superficies", "superficies")
-    if superficies:
-        protegidos.append(superficies)
+    if not superficies:
+        return None
+    protegidos.append(superficies)
     config = (destinos.get("config") if destinos else None)
     if not config:
         valor_config = _primeiro_valor(argv, "--config")
@@ -1462,22 +1524,25 @@ def _protegidos_do_log(argv, destinos):
     protegidos.append(os.path.abspath(__file__))
     raiz = (destinos.get("raiz_estado") if destinos else None) \
         or _extrair_caminho(argv, "--raiz-estado", "raiz_estado")
-    if superficies:
-        try:
-            dados = _ler_json_limitado(superficies)
-            itens = dados.get("arquivos") if isinstance(dados, dict) \
-                else None
-            if isinstance(itens, list):
-                for item in itens:
-                    if isinstance(item, str) and item:
-                        protegidos.append(
-                            item if os.path.isabs(item)
-                            else os.path.join(raiz or os.getcwd(),
-                                              item))
-        except Exception:
-            pass
+    try:
+        dados = _ler_json_limitado(superficies)
+    except Exception:
+        return None
+    if not isinstance(dados, dict):
+        return None
+    itens = dados.get("arquivos")
+    if not isinstance(itens, list):
+        return None
+    for item in itens:
+        if not isinstance(item, str) or not item:
+            return None
+        if os.path.isabs(item):
+            protegidos.append(item)
+        elif raiz:
+            protegidos.append(os.path.join(raiz, item))
+        else:
+            return None
     return protegidos
-
 
 def main(argv=None):
     if argv is None:
@@ -1520,8 +1585,13 @@ def main(argv=None):
             or extrair_base(argv)
         dentro_trava = bool(base_extraida) and _dentro(
             _real(log), _real(base_extraida + ".lock"))
-        if dentro_trava or _algum_mesmo(
-                log, _protegidos_do_log(argv, destinos)):
+        protegidos = _protegidos_do_log(argv, destinos)
+        if protegidos is None:
+            print("FALHA reason=log_protected_unenumerable")
+            if texto.strip():
+                print(texto, end="" if texto.endswith("\n") else "\n")
+            return 2
+        if dentro_trava or _algum_mesmo(log, protegidos):
             print("FALHA reason=log_self_referential")
             if texto.strip():
                 print(texto, end="" if texto.endswith("\n") else "\n")
