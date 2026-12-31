@@ -32,13 +32,18 @@ bloco de instrução da cópia instalada.
 
 Antes de declarar qualquer entrega desta frente pronta, grave aqui um delta
 curto: o que foi criado/alterado e como; decisões e alternativas descartadas;
-números-fonte e onde conferir; erros e a regra que nasceu deles; auditoria
+números-fonte e onde conferir; erros e a regra que nasceu deles (sem o mecanismo (d) aprovado: erros e a correção aplicada no caso, sem regra nova); auditoria
 separada e resultado (ou "não auditado e pendente"); estado antes × depois;
 pendências com dono e próxima ação; como desfazer. Item que não se aplica se
 marca "não se aplica" — nunca omissão silenciosa. Ao fim do ciclo,
 quem escreveu nesta ficha monitorada restabelece a linha de base da
-coleta (rodar o script e de novo esperando código 0, evidência em
-auditorias/) — registro próprio não vira novidade para a pessoa.
+coleta (rodar o script e de novo esperando código 0, evidência na
+pasta de evidências: `auditorias/` com (f) aprovado, `evidencias/`
+sem (f)) — registro próprio não vira novidade para a pessoa. Depois
+da linha de base final da instalação, qualquer escrita nova nesta
+ficha repete esse restabelecimento antes do relatório; o veredito
+final do auditor mora na pasta de evidências (não monitorada), nunca
+só aqui depois da base final.
 
 ### {{DATA}} — instalação do MusiMax
 

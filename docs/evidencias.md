@@ -50,9 +50,24 @@ promises without procedure, wrong counts).*
 | 2026-12-31 | commit `6a3108b` (1ª correção estrutural) | agente frio independente | **Reprovou:** 2 comandos ✅, perguntas agrupadas de 29 itens ✅, **3 gafes graves + 1 menor**. |
 | 2026-12-31 | commit `96f5a15` (2ª correção estrutural) | agente frio independente | **Reprovou:** 2 comandos ✅, bloco agrupado de 29 itens ✅, **8 gafes graves** + ressalva menor. |
 | 2026-12-31 | commit `0f36a40` (3ª correção estrutural) | agente frio independente | **Reprovou:** 2 comandos ✅, bloco agrupado de 29 itens ✅, **15 gafes graves** lendo mais fundo — entre elas mecanismo/exceção sem destino de rejeição, subcampo parcialmente respondido sem padrão, exemplo fictício copiado para arquivo governante, ordem da linha de base divergente entre prompt/guia/método, automação sem registro completo, registro do próprio agente gerando novidade falsa, executor de coleta sem definição concreta, script saindo com código fora de 0/2 em JSON estruturalmente errado e aceitando URL com credencial/host privado, outbox sem atomicidade definida, adicionais/pastas protegidas divergentes entre arquivos, contradição literal no caminho em inglês, canal das rotinas sem padrão, fusão sem critério de governo e esta evidência ainda não pública. |
-| 2026-12-31 | versão atual (4ª correção estrutural, sobre `0f36a40`) | executor + auditoria interna de coerência cruzada | Correções aplicadas aos 15 pontos e varredura de contradições entre README PT/EN, templates, docs e script. **Reteste por agente frio independente pendente** — nenhum resultado é afirmado aqui antes dele. |
+| 2026-12-31 | commit `a300bea` (4ª correção estrutural) | agente frio independente | **Reprovou:** 2 comandos ✅, bloco agrupado de 29 itens ✅, **14 grupos de gafe** lendo mais fundo — fragmento órfão duplicado no template do índice, mecanismo (d) sem mapa de rejeição, checklist do auditor incondicional contra rejeição, destinos faltando em ramo rejeitado ((f)/(a)/(h)), placeholders da MEMORY sem destino determinístico, subcampo parcial e slug sem regra fechada, traços do IDENTITY fora da tabela de derivação, fusão por silêncio contra regra existente sem governo fechado, executor "conferido" sem teste imediato possível, superfície nova em arquivo local com destinos contraditórios, outbox sem normalização canônica nem sequência de versão fechada, português fora da lista de exceções técnicas no EN, ordem do guia manual quebrando a ordem canônica, e esta evidência sem amarrar versão ao commit nem log dos testes do script. |
+| 2026-12-31 | versão atual (5ª correção estrutural, sobre `a300bea`) | executor + varredura mecânica interna de coerência | Correções aplicadas aos 14 grupos e varredura de fragmento duplicado/órfão, placeholder sem fonte, contradição prompt×docs×templates×script, ramo de rejeição de cada mecanismo (a)–(i) e exceção, e PT×EN. **Versão amarrada ao commit:** a versão desta página é a do commit HEAD de `main` que a contém — o hash exato é o HEAD lido no repositório, e o reteste frio deve citar esse hash; commit posterior que só atualize esta página não muda a versão testada, que continua sendo o commit de código imediatamente anterior a ele, citado no registro do reteste. **Reteste por agente frio independente pendente** — nenhum resultado é afirmado aqui antes dele. |
 
 ## Testes do script de coleta / Collection script tests
+
+Log da rodada de 2026-12-31 (5ª correção, script inalterado desde
+`a300bea` exceto docstring): 20 execuções locais registradas, nesta
+ordem, com código de saída — base provisória/item novo (2), silêncio
+(0), mudança detectada (2), silêncio após mudança (0), JSON lista no
+topo (2), `arquivos` como texto (2), item número (2), item `null` (2),
+chave desconhecida (2), JSON quebrado (2), URL com credencial embutida
+(2, rejeitada sem imprimir a credencial, saída mascarada
+`https://***@...`), `localhost` (2), IP privado (2), loopback (2),
+host `.local` (2), esquema não-http (2), arquivo ausente (2), linha de
+base estruturalmente errada (2, base corrompida preservada sem
+sobrescrever), nova base após remover a corrompida (2) e silêncio
+final (0). Nenhum código fora de 0/2; toda leitura que não aconteceu
+saiu `FALHA ...` código 2.
 
 O script `templates/scripts/coleta_estado.py` foi exercitado localmente
 contra 19 execuções registradas: base provisória (código 2, item novo),

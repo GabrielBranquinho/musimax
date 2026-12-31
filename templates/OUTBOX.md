@@ -21,14 +21,25 @@ superfície real — efeito lá = CONFIRMADO sem repetir; efeito ausente
 aguardando decisão da pessoa. Nunca repetição cega, nunca "tudo bem"
 por omissão.
 
-**Chave única, algoritmo exato.** Serialize o objeto
-`{"acao": <ação>, "alvo": <alvo exato registrado>, "conteudo_sha256":
-<sha256 hex do conteúdo exato aprovado, bytes UTF-8, sem aparar>,
-"frente": <slug da frente>}` em JSON com chaves ordenadas, sem
-espaços (separadores `,` e `:`), UTF-8 sem escapar acento. A chave é
-o sha256 hex completo (64 caracteres) dessa serialização. Mesma
-chave já na tabela = mesma intenção: não cria segunda linha nem
-segundo efeito; quem encontra a chave lê o estado dela e segue a
+**Chave única, algoritmo exato, com normalização canônica.** Antes de
+serializar, normalize `acao` e `alvo` do mesmo jeito sempre: Unicode
+NFC, minúsculas (casefold), acentos removidos (NFD sem marcas
+combinantes), qualquer sequência de espaços/quebras vira um espaço
+só, pontas aparadas. O alvo registrado na tabela é o **alvo
+canônico**: identificador estável quando existir (URL, @perfil,
+endereço do destinatário) na forma normalizada; sem identificador,
+o nome normalizado. A forma original legível pode ficar ao lado, mas
+quem entra na chave é só a forma canônica — "Responder  Comentário"
+em "Perfil do Estúdio" e "responder comentario" em "perfil do
+estudio" são a mesma intenção e geram a mesma chave. Serialize o
+objeto `{"acao": <ação normalizada>, "alvo": <alvo canônico>,
+"conteudo_sha256": <sha256 hex do conteúdo exato aprovado, bytes
+UTF-8, sem aparar — conteúdo NÃO é normalizado: texto diferente é
+intenção diferente>, "frente": <slug da frente>}` em JSON com chaves
+ordenadas, sem espaços (separadores `,` e `:`), UTF-8. A chave é o
+sha256 hex completo (64 caracteres) dessa serialização. Mesma chave
+já na tabela = mesma intenção: não cria segunda linha nem segundo
+efeito; quem encontra a chave lê o estado dela e segue a
 recuperação, não executa de novo.
 
 **Reivindicação com exclusividade (um executor por linha).**
@@ -37,8 +48,15 @@ recuperação, não executa de novo.
    arquivos: se já existe, outro executor está reivindicando — releia
    a tabela e espere; nunca prossiga sem a trava.
 2. Dentro da trava, releia a tabela e confira estado e versão
-   esperados da linha (criação: chave ausente, versão inicial 1;
-   transição: estado e versão exatamente os lidos).
+   esperados da linha. Sequência de versão fechada: criação =
+   PENDENTE versão 1 (chave ausente, conferido dentro da trava);
+   reivindicar = EXECUTANDO versão anterior +1; confirmar =
+   CONFIRMADO versão anterior +1; cair sem saber = INCERTO versão
+   anterior +1; efeito ausente na recuperação = volta a PENDENTE
+   versão anterior +1 e pode ser reivindicado de novo (+1). Nenhuma
+   transição pula número nem reusa versão; estado/versão diferentes
+   do lido = outro executor mexeu: solte a trava, releia e siga a
+   recuperação, nunca sobrescreva.
 3. Grave a transição — estado novo, **executor** (nome do agente +
    chat/sessão), **versão** incrementada de 1 a cada transição,
    horário — escrevendo arquivo temporário e renomeando sobre este

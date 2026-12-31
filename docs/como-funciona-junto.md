@@ -299,8 +299,10 @@ mesmo tempo, script que decide significado erra sem entender o que errou.
   olhar. Arquivo local é assinado do mesmo jeito, por hash do conteúdo.
 - **Superfície nova entra na coleta e no roteiro de coerência**
   (`~/workspace/musimax-estado/coerencia/ROTEIRO.md`) **no mesmo ciclo** em
-  que é criada (seção 9): o que o script não observa e o roteiro não lista,
-  ninguém monitora.
+  que é criada (seção 9): arquivo local dela em `"arquivos"` do
+  `superficies.json` (junto das fichas; registros governantes nunca
+  entram), URL pública em `"urls"`, só-login só no roteiro — o que o script
+  não observa e o roteiro não lista, ninguém monitora.
 - **O agente audita os scripts** na revisão periódica: formato da fonte mudou,
   o script é corrigido — script desatualizado que cala é pior que nenhum
   script, porque fabrica confiança.
@@ -350,7 +352,7 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
   preenchido onde promete exemplo, limites declarados onde promete
   resultado — **e a revisão dos scripts de coleta** (formato da fonte mudou,
   o script é corrigido e testado: mudança detectada, sem mudança silêncio,
-  falha vira novidade). Registro em `~/workspace/musimax-estado/auditorias/`.
+  falha vira novidade). Registro na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`, sem promessa de auditoria).
   Amostragem, se houver, é **declarada**, com o que ficou fora nomeado —
   nunca declarar perfeito o que não foi lido. Sem suporte a agendamento ou
   sem fuso informado, a instrução fica gravada em
@@ -358,8 +360,11 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
   "de pé" sem evidência na lista de agendamentos.
 
 E a regra que impede o buraco nascer: **superfície nova entra no roteiro de
-coerência e no monitoramento (`superficies.json`, se tiver URL pública) no
-mesmo ciclo em que é criada**, sem você precisar lembrar. Quem cria a página,
+coerência e no monitoramento (`superficies.json`: arquivo local em
+"arquivos", URL pública em "urls") no mesmo ciclo em que é criada**, sem
+você precisar lembrar. Sem o mecanismo (h) aprovado, não há roteiro nem
+revisão periódica de scripts: a superfície entra só na coleta e o script é
+revisto quando der FALHA ou o formato da fonte mudar. Quem cria a página,
 o perfil ou o artigo registra a entrada nos dois lugares antes de declarar
 pronto.
 

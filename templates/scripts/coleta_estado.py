@@ -67,7 +67,7 @@ completo dela; em seguida roda-se outra vez esperando SEM_NOVIDADE
 código 0 (teste de silêncio). Quem escreve num arquivo monitorado
 depois disso (o próprio agente registrando delta, a rotina diária, a
 auditoria mensal) restabelece a base ao fim do ciclo do mesmo jeito —
-rodar, rodar de novo esperando código 0, evidência em auditorias/ —
+rodar, rodar de novo esperando código 0, evidência na pasta de evidências (auditorias/ com o mecanismo (f); sem (f), evidencias/) —
 para a mudança do próprio agente nunca acordar a pessoa como novidade.
 
 Limites honestos (o que este script NÃO coleta):
