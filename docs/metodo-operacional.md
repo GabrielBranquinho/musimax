@@ -12,9 +12,11 @@ ele, um agente recém-instalado confirma demais, pergunta o que já estava
 decidido, declara "pronto" sem conferir e repete o erro que já foi corrigido
 uma vez. Com ele, cada peça abaixo fecha uma dessas brechas.
 
-Tudo aqui é genérico e adaptável por placeholders `{{ASSIM}}`: nenhum dado de
-nenhuma pessoa real entra no método. Os exemplos usam uma pessoa fictícia
-(**Marina, dona de uma oficina de bicicletas**) só para você ver cada regra
+Tudo aqui é genérico e adaptável por placeholders `{{ASSIM}}`, cada um com
+fonte ou padrão no bloco único da instalação (README, partes A/B): nenhum
+dado de nenhuma pessoa real entra no método, e placeholder sem fonte vira
+"não informado" ou seção apagada — nunca invenção. Os exemplos usam uma pessoa fictícia
+(**Marina, designer com estúdio próprio de identidade visual**) só para você ver cada regra
 funcionando preenchida.
 
 ---
@@ -43,9 +45,8 @@ existirem para a frente que ela vai tocar. Se você pedir uma automação num
 ambiente ainda sem método, o agente primeiro instala o ambiente (com o bloco
 único de padrões da instalação, seção 9) e só depois constrói a automação.
 
-*Exemplo fictício:* Marina pede "responda os comentários da oficina sozinho".
-Ambiente primeiro = o agente instala princípios, memória (horários, serviços,
-preços), exceções (nunca prometer desconto sem ela decidir) e o registro da
+*Exemplo fictício:* Marina pede "responda os comentários do estúdio sozinho".
+Ambiente primeiro = o agente instala princípios, memória (horários, serviços e preços do estúdio), exceções (nunca prometer desconto sem ela decidir) e o registro da
 frente "atendimento". Só depois a rotina de comentários nasce — já sabendo o
 que pode responder e o que é decisão dela.
 
@@ -63,9 +64,9 @@ escrito num lugar que você pode abrir e ler, não existe.
   o agente declara explicitamente: **"não conferido"**.
 - Decisões, coerências entre superfícies (o mesmo número em dois lugares),
   números-fonte e distinções importantes ficam anotados em estado externo
-  (`{{LOCAL_DO_ESTADO}}`: ficha da frente, checklist, quadro, arquivo de
-  registro), de forma enxuta: **o fato e onde conferir**, não a transcrição
-  inteira.
+  (destino padrão instalado: `~/workspace/musimax-estado/`, mapa em
+  `INDICE.md`, ficha de cada frente em `frentes/<slug>/ESTADO.md`), de forma
+  enxuta: **o fato e onde conferir**, não a transcrição inteira.
 - Quem executa **atualiza o registro no mesmo ciclo** em que conclui ou muda
   qualquer coisa, **antes** de declarar pronto. Frentes paralelas só com estado
   externo comum atualizado: paralelismo sem registro compartilhado é proibido,
@@ -74,8 +75,8 @@ escrito num lugar que você pode abrir e ler, não existe.
   faltante se declara e se busca ou se pergunta — nunca se completa com o mais
   plausível apresentando como fato.
 
-*Exemplo fictício:* em vez de "temos umas 40 bicicletas no estoque", o agente
-lê a planilha de estoque, diz "38 unidades conferidas na planilha às 14h" e
+*Exemplo fictício:* em vez de "temos uns 40 projetos em aberto", o agente
+lê a planilha de projetos, diz "38 projetos conferidos na planilha às 14h" e
 registra na ficha da frente onde esse número mora. Na semana seguinte, outro
 agente (ou o mesmo, sem a conversa) lê a ficha e sabe onde conferir.
 
@@ -121,8 +122,8 @@ significado é trabalho do agente. Misturar os dois gasta token e gera erro.
 6. Superfície nova (página, perfil, publicação, repositório) entra no script de
    coleta **no mesmo ciclo** em que é criada, junto com o roteiro de coerência.
 
-*Exemplo fictício:* um script confere todo dia se o preço da revisão no site e
-na rede social da oficina continuam iguais. Igual = silêncio. Diferente, ou
+*Exemplo fictício:* um script confere todo dia se o preço de um serviço no site e
+na rede social do estúdio continuam iguais. Igual = silêncio. Diferente, ou
 site fora do ar = o agente acorda com o fato ("site diz X, rede diz Y") e
 decide a correção com Marina.
 
@@ -152,7 +153,7 @@ Instrução efêmera sem mudança de estado não gera registro; correção peque
 gera delta curto; atividade média/grande, decisão nova, efeito externo,
 bloqueio ou mudança de próxima ação geram delta completo no mesmo ciclo.
 
-*Exemplo fictício:* o agente atualiza o horário da oficina no site e na rede
+*Exemplo fictício:* o agente atualiza o horário do estúdio no site e na rede
 social. Antes de dizer "pronto", grava na ficha "atendimento": horário novo,
 onde foi alterado, leitura de volta feita nos dois lugares, pendência "cartão
 impresso na porta continua com horário antigo — Marina decide reimprimir".
@@ -180,7 +181,7 @@ mesmo erro volta com outro nome.
   registrada: mover para a ficha da frente é parte da correção.
 
 *Exemplo fictício:* o agente promete "fica pronto hoje" sem conferir a agenda
-da oficina. Marina corrige. Vira regra na ficha de atendimento: "prazo só se
+do estúdio. Marina corrige. Vira regra na ficha de atendimento: "prazo só se
 promete depois de ler a agenda do dia; sem leitura, responder 'confirmo em
 seguida'". Na próxima semana, qualquer agente lê a ficha antes de responder —
 e o erro não se repete.
@@ -222,7 +223,7 @@ antes de você ouvir "pronto".
 - Achou erro: corrige, **reaudita** o ponto corrigido e registra a regra nova
   no mesmo ciclo (seção 5).
 
-*Exemplo fictício:* o agente monta uma página de agendamento da oficina. O
+*Exemplo fictício:* o agente monta uma página de agendamento do estúdio. O
 auditor separado abre a página, clica em cada botão, agenda um horário de
 teste, cancela, tenta agendar com campo vazio, recarrega e confere se o
 agendamento persistiu, testa no celular estreito — e reporta: "testados 6/6
@@ -250,7 +251,7 @@ executado, depois confirmado. Se cair no meio, ninguém repete no escuro.
    não-sei → vira **INCERTO visível**, aguardando decisão sua. Nunca repetição
    cega, nunca "tudo bem" por omissão.
 
-*Exemplo fictício:* responder um comentário no perfil da oficina. Intenção
+*Exemplo fictício:* responder um comentário no perfil do estúdio. Intenção
 registrada com chave única → resposta publicada → link confirmado no registro.
 Se a conexão cair no meio, o agente relê o perfil: resposta lá = confirma sem
 repostar; resposta ausente = tenta de novo; perfil inacessível = INCERTO
@@ -264,15 +265,15 @@ declarado para Marina, sem duplicar.
 pedir; na cerca, para e a decisão é sua — sempre, nem por efeito colateral de
 outra tarefa.
 
-**Padrão genérico** (adapte em `{{EXCECOES_PERMANENTES}}`):
+**As 6 exceções permanentes** — o mesmo texto no prompt do README, nos
+templates SOUL/AGENTS/MEMORY, no índice do estado e nestes documentos.
+Divergência de número ou texto entre arquivos é defeito:
 
-- **gastar qualquer valor**;
-- **comercial, proposta ou sensível** (negociar, prometer condição, tema
-  delicado);
-- **excluir ou cancelar** algo;
-- **falar pela pessoa** fora do que foi aprovado (publicar em seu nome sem
-  texto aprovado, responder como você em conversa nova);
-- tornar público o que é privado; reescrever histórico.
+(1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico.
+
+Além das 6, só as adicionais que a pessoa responder no bloco único
+(`{{EXCECOES_ADICIONAIS}}`; padrão: nenhuma adicional). Pastas protegidas
+são declaradas à parte (padrão: nenhuma declarada) e não mudam a contagem.
 
 Fora das exceções, a regra é o inverso: **autorizado = executar**, com
 progressão real da etapa, sem confirmação desnecessária. Confirmação demais é
@@ -283,39 +284,81 @@ nunca reperguntar.
 
 ---
 
-## 9. Instalação: bloco único de padrões, mínimo de perguntas
+## 9. Instalação: 2 comandos, bloco único, mecanismos criados de verdade
 
-**Linguagem fácil:** instalar o método não pode virar um interrogatório. O
-agente apresenta **um bloco único** com todos os padrões que vai adotar; você
-corrige só o que não aceita. Silêncio no resto = padrão aceito e instalado.
+**Linguagem fácil:** instalar não é interrogatório nem promessa. São
+**exatamente 2 comandos da pessoa**: (1) colar o prompt do README — junto
+com o prompt/documento de uma automação, se quiser uma de pé — e (2)
+responder uma vez ao bloco único. Depois do "aprovado", quem trabalha é o
+agente, e cada mecanismo prometido ganha um destino criado e conferido.
 
-**Mecanismo:** o prompt de instalação do README manda o seu Muse:
+**Mecanismo, na ordem do prompt:**
 
-1. ler o repositório inteiro antes de escrever qualquer arquivo;
-2. apresentar o bloco único de padrões (princípios, método, exceções, estado
-   externo, auditor, outbox) e fazer **uma única pergunta**: "o que você não
-   aceita ou quer mudar neste bloco?" — mais apenas os dados pessoais mínimos
-   que nenhum padrão pode inventar (como você se chama, o que faz, objetivo
-   atual e fuso horário — ex.: America/Sao_Paulo, registrado na MEMORY),
-   também num bloco só;
-3. instalar ambiente primeiro (seção 0), mesclando com o que já existir:
-   o plano de fusão (backup datado antes, preservar e mesclar, nunca
-   apagar memória ou regra sua) já veio no bloco único e foi aprovado no
-   mesmo "aprovado" — sem comando extra nem aprovação separada no meio;
-4. verificar por leitura de volta e reportar o que ficou pendente de decisão
-   sua.
+1. **Ler antes de propor.** O agente lê o repositório inteiro **e os
+   arquivos atuais da pessoa** (`~/SOUL.md`, `~/IDENTITY.md`, `~/MEMORY.md`,
+   `~/AGENTS.md`, mais documento anexado) antes de qualquer proposta. Plano
+   de fusão proposto sem ter lido o que já existe é defeito.
+2. **Um bloco único numerado, numa mensagem só**, em três partes: **A —
+   padrões** (A1–A11, cada um com "se não responder, uso X": método, as 6
+   exceções, idioma/tom, nome/papel/áreas, autonomia e frase de parada,
+   pastas protegidas, fontes de verdade com destino nomeado, rotina das
+   21h, estilo, jeito de aprender/decidir, automação); **B — dados**
+   (B1–B18: nome, agente, cidade/fuso, idiomas, situação, formação,
+   objetivo, **frentes com estado e pendências**, pendências gerais, jeito
+   de aprender, estudo, finanças, família/saúde/valores, equipamentos,
+   conteúdo público, pastas/fontes reais, automação desejada, exceções
+   adicionais) — já preenchidos a partir dos arquivos existentes/documento
+   anexado, com a fonte marcada, perguntando só o que falta, e cada item em
+   branco com destino escrito ("não informado" ou seção apagada); **C —
+   plano de fusão** baseado na leitura do passo 1 (o que existe, o que se
+   preserva, backup datado em
+   `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/`, fato/regra da pessoa
+   vencendo o template). A resposta única ("aprovado" + correções/dados
+   pelos números) aprova padrões, dados e fusão juntos.
+3. **Backup conferido, depois os 4 arquivos** mesclados e preenchidos só
+   com resposta, conteúdo anterior, documento anexado e padrões A1–A11.
+   Seção opcional sem dado é apagada; exemplo fictício sai; nenhum
+   `{{...}}` resta; as 6 exceções entram com o mesmo texto em
+   SOUL/AGENTS/MEMORY.
+4. **Mecanismos criados nos destinos nomeados:** índice em
+   `~/workspace/musimax-estado/INDICE.md`; método completo e Agente de
+   Especificação copiados para `~/workspace/musimax-estado/metodo/`
+   (destino persistente do método — o AGENTS aponta para lá); uma ficha
+   `frentes/<slug>/ESTADO.md` por frente respondida, mais a ficha
+   `instalacao-musimax`; Detail Files em `~/memory/topics/` só para
+   tema/frente com dado, listados na MEMORY só os criados; outbox em
+   `~/workspace/musimax-estado/outbox.md`; superfícies em
+   `superficies.json`; script `scripts/coleta_estado.py` copiado, rodado
+   uma vez e com a saída registrada na ficha de instalação; pasta
+   `auditorias/` com a regra do auditor separado. Mecanismo citado sem
+   destino criado não está instalado.
+5. **Rotina criada e conferida:** agendamento
+   `musimax-monitoramento-diario`, todo dia às 21h no fuso da pessoa,
+   rodando o script primeiro — sem novidade e sem falha, silêncio; com
+   novidade ou falha, uma mensagem curta com o fato e o resumo do dia
+   junto. A conferência é listar os agendamentos e ler nome/horário/fuso
+   de volta. Sem suporte a agendamento ou sem fuso informado, a instrução
+   fica gravada e a pendência é declarada — nunca "de pé" sem evidência.
+6. **Automação pedida/colada é construída depois do ambiente:** ficha,
+   configuração aprovada, teste em leitura/simulação quando o efeito é
+   externo, agendamento próprio conferido, outbox antes de efeito real e
+   evidência da primeira execução na ficha. Falta de acesso já conectado
+   ou de dado só da pessoa vira bloqueio exato registrado — a automação
+   fica declarada pendente, nunca fingida de pé.
+7. **Auditor separado confere a instalação** (placeholders, dado inventado,
+   exceções idênticas, backup, preservação na fusão, destinos existentes,
+   teste do script, agendamento listado, automação com evidência ou
+   bloqueio). Erro corrige e reaudita. Sem agente separado, o relatório
+   declara "instalação não auditada e pendente de auditoria" — leitura de
+   volta do executor não é auditoria.
+8. **Relatório final sem pergunta nova.** A instalação conclui nos 2
+   comandos; correção posterior da pessoa é tarefa nova, não um terceiro
+   comando de onboarding.
 
-Contagem honesta: **2 blocos de pergunta no total** (padrões + dados mínimos),
-numa mensagem só, não uma pergunta por regra. O bloco de padrões traz explícito
-todo padrão que preenche placeholder obrigatório (idioma, tom, autonomia,
-pastas protegidas, frase de parada, local do estado, monitoramento diário
-às 21h no fuso da pessoa, estilo, resumo junto do monitoramento, papel do
-agente, áreas de atuação derivadas do que a pessoa faz/busca e fontes de
-verdade padrão por tipo de informação), para o agente nunca inventar padrão fora do bloco nem
-perguntar à parte. Se o prompt de uma automação vier colado na mesma mensagem
-(com o documento dela anexado), ambiente e automação fundem num bloco e numa
-resposta só — 2 comandos da pessoa no total até a automação ficar de pé. Cada
-resposta sua vira registro; nada do que você responder será reperguntado.
+Contagem honesta: 2 comandos da pessoa, perguntas agrupadas numa mensagem
+só (partes A/B/C numeradas), tempo total de 30 a 60 minutos com cerca de
+15 de atenção da pessoa na resposta ao bloco. Cada resposta vira registro;
+nada respondido é reperguntado.
 
 ---
 

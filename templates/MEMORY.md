@@ -13,10 +13,23 @@ arquivo MEMORY.md da sua instalação do Muse (o arquivo de memória que o
 Muse carrega no início de cada conversa). Os arquivos de tema ficam em
 ~/memory/topics/ (ou na pasta de memória da sua instalação).
 
-COMO PREENCHER:
-  1. Substitua todos os {{...}} pelos seus dados reais.
-  2. Apague as seções que não se aplicam a você e crie as que faltam.
-     Seção vazia ou genérica não ajuda; seção honesta e curta, sim.
+COMO PREENCHER (cada placeholder tem fonte ou destino no bloco único da
+instalação — README, partes A/B; nenhum fica órfão):
+  1. Preencha cada {{...}} só com: sua resposta no bloco (B1–B18), o que já
+     existia nos seus arquivos, o documento anexado ou o padrão A1–A11.
+  2. Seção opcional sem dado (estudo B11, finanças B12, família/saúde B13,
+     conteúdo público B15) é APAGADA. Campo essencial sem fonte vira
+     "não informado — perguntar antes de presumir". Nunca complete com o
+     plausível, nunca copie o exemplo fictício como fato seu.
+  3. Mapa dos placeholders descritivos: nome/idade B1, cidade/fuso B3,
+     idiomas B4, situação/tipo de trabalho/o que o agente pode fazer B5,
+     formação/trajetória B6+B7, projetos/pendências B8+B9, como aprende B10,
+     estudo/como o agente ajuda B11, finanças/contas B12, família/saúde/
+     valores B13, equipamentos B14, conteúdo público B15, pastas/fontes
+     B16, automações B17 + padrão A8, exceções adicionais B18. Os
+     {{TEMA_*}} são o slug do Detail File criado para tema com dado
+     (ex.: trabalho -> ~/memory/topics/trabalho.md); tema sem dado não
+     cria arquivo nem linha na lista.
   3. Escreva fato vigente, com data quando o fato muda com o tempo
      (ex.: "trabalho atual (desde 03/2025): ..."). Fato velho sem data
      vira erro silencioso meses depois.
@@ -49,6 +62,9 @@ se completa com o mais plausível.
 Detalhes em Detail Files (arquivos de tema, listados no fim); abrir o tema antes de agir sobre ele. Fato vigente fica curto aqui; detalhe, histórico e números-fonte moram no arquivo do tema.
 
 > **Exemplo fictício de preenchimento:** todos os trechos marcados com *(exemplo fictício)* descrevem uma pessoa inventada — Marina, 28 anos, designer em Curitiba — e servem só como referência de formato. Substitua pelos seus fatos reais e apague a marcação.
+
+- **Fuso horário:** {{FUSO_HORARIO}} (fonte: B3 — fuso mostrado no bloco a partir da conta/sistema e aceito, ou respondido; sem fonte, "não informado" e a rotina das 21h não é agendada). Toda rotina, prazo e "amanhã" usa este fuso.
+- **Frentes ativas:** {{FRENTES_ATIVAS}} (fonte: B8, uma linha por frente com estado e pendência; ficha de cada uma em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md`; sem frente respondida, "não informado" e nenhuma frente inventada).
 
 ## Quem é e como aprende
 
@@ -120,9 +136,9 @@ Detalhes em `~/memory/topics/{{TEMA_FINANCAS}}.md`.
 
 {{EQUIPAMENTOS_RELEVANTES: computador, celular e limitações que afetam o que o agente pode propor.}}
 
-{{AUTOMACOES_E_ROTINAS_VIGENTES: o que roda sozinho, com que frequência, e onde conferir o registro de execuções.}}
+{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário às 21h no fuso acima (agendamento musimax-monitoramento-diario; script ~/workspace/musimax-estado/scripts/coleta_estado.py primeiro; silêncio sem novidade; novidade/falha vira uma mensagem com resumo do dia junto), mais a automação de B17 se construída com evidência na ficha dela; automação pendente/bloqueada se declara com o bloqueio exato, nunca como de pé.}}
 
-{{LIMITES_PERMANENTES: o que o agente nunca faz sem decisão sua — gastar qualquer valor, falar em seu nome, excluir/cancelar, tornar algo público, alterar {{PASTAS_PROTEGIDAS}}. E a frase de parada: "{{FRASE_DE_PARADA}}" suspende execuções e agendamentos.}}
+Limites permanentes — sempre decisão sua, exatamente estas 6 exceções: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada). Frase de parada: "{{FRASE_DE_PARADA}}" (padrão: PARAR TUDO) suspende execuções e agendamentos.
 
 {{FONTES_DE_VERDADE: onde mora cada tipo de informação — código, arquivos, gestão, registros, entrada. Divergência entre fontes se resolve pela fonte única e é sinalizada.}}
 
@@ -149,8 +165,9 @@ Detail Files são os arquivos de tema que guardam o detalhe que não cabe — e 
 - **Antes de agir sobre um tema, o agente abre o arquivo do tema.** O MEMORY.md aponta; o tema fundamenta.
 - **Fato que muda mora num lugar só.** Mudou o fato vigente: atualiza o MEMORY.md e o tema no mesmo ciclo. Duas versões do mesmo fato em lugares diferentes viram divergência silenciosa.
 - **Tema novo ganha arquivo novo** quando o detalhe passa de algumas linhas; tema encerrado é arquivado, não apagado sem decisão sua.
+- **Na instalação, Detail File só é criado para tema/frente com dado respondido** (B5–B15), em `~/memory/topics/<tema>.md`, e a lista abaixo só inclui arquivo criado de verdade — ponteiro para arquivo inexistente é defeito. Tema sem dado não ganha arquivo nem linha na lista.
 
-Estrutura sugerida (adapte os temas à sua vida):
+Estrutura sugerida (crie e liste só os temas com dado; apague da lista os demais):
 
 - `~/memory/topics/{{TEMA_TRABALHO}}.md` — trabalho, clientes/candidaturas, pendências e regras de contato com terceiros; abrir antes de proposta, candidatura ou mensagem em seu nome.
 - `~/memory/topics/{{TEMA_ESTUDOS}}.md` — objetivos, plano de estudo, material e gargalos; abrir antes de montar plano ou recomendar material.

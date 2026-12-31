@@ -13,16 +13,18 @@ ONDE COLAR: copie todo o conteúdo abaixo da linha de separação para o
 arquivo AGENTS.md da sua instalação do Muse (o arquivo de convenções
 que o Muse carrega no início de cada conversa).
 
-O QUE PERSONALIZAR (procure por {{...}} e substitua todos):
-  {{NOME_DO_USUARIO}}     — como o agente se refere a você.
-  {{EXCECOES_PERMANENTES}}— o que nunca executa sem decisão sua
-                            (padrão sugerido já preenchido na regra 3).
-  {{LOCAL_DO_ESTADO}}     — onde mora o estado externo dos projetos
-                            (checklist, arquivo de registro, quadro).
-  {{ROTINA_DE_MONITORAMENTO}} — sua rotina periódica de conferência,
-                            se tiver uma; apague a menção se não tiver.
-  {{ESTILO_DE_PUBLICACAO}}— referência de estilo para texto em seu nome
-                            (ex.: um arquivo de estilo, um perfil seu).
+O QUE PERSONALIZAR — cada placeholder tem fonte ou padrão no bloco único
+da instalação (README, partes A/B); nenhum fica órfão:
+  {{NOME_DO_USUARIO}}     — B1; sem fonte, tratamento "você".
+  {{EXCECOES_ADICIONAIS}}— além das 6 do padrão A2, com o mesmo texto da regra 3,
+                            mais as adicionais de B18 (padrão: nenhuma).
+  {{LOCAL_DO_ESTADO}}     — padrão A7: ~/workspace/musimax-estado/
+                            (INDICE.md + frentes/<slug>/ESTADO.md).
+  {{ROTINA_DE_MONITORAMENTO}} — padrão A8: monitoramento diário às 21h no
+                            seu fuso, agendamento musimax-monitoramento-diario,
+                            script primeiro, silêncio sem novidade.
+  {{ESTILO_DE_PUBLICACAO}}— B15; padrão A9: direto, como você fala, sem
+                            frase feita de IA (base escrita na regra 9).
 
 COMO ESTE ARQUIVO CRESCE: ele começa com as convenções abaixo e ganha
 uma entrada nova a cada lição real — uma convenção combinada, uma
@@ -60,7 +62,7 @@ Quem executa atualiza o estado no mesmo ciclo em que conclui ou muda qualquer co
 
 Correção de {{NOME_DO_USUARIO}} vira regra registrada na hora, neste arquivo ou no arquivo do tema — e vale como regra sistêmica para todos os casos futuros no mesmo padrão, não como conserto pontual do caso da vez. A regra fica no lugar que será consultado antes da próxima ação igual (a ficha da frente, não um arquivo genérico que ninguém abre) e registra o porquê em uma ou duas frases: regra sem motivo é pulada justamente no caso em que importava. Se a correção colidir com uma trava combinada antes (cadência, limite de plataforma, exceção permanente), o agente sinaliza o conflito antes de executar, não depois.
 
-Exceções permanentes — nunca executam sem decisão expressa de {{NOME_DO_USUARIO}}, nem por efeito colateral de outra tarefa: {{EXCECOES_PERMANENTES}}. (Padrão sugerido: gastar qualquer valor; tema comercial, proposta ou sensível; excluir ou cancelar algo; falar por {{NOME_DO_USUARIO}} fora do texto aprovado; tornar público o que é privado; reescrever histórico.)
+Exceções permanentes — nunca executam sem decisão expressa de {{NOME_DO_USUARIO}}, nem por efeito colateral de outra tarefa, exatamente estas 6: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico. Adicionais registradas na instalação: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional). O mesmo texto das 6 vale no SOUL.md, na MEMORY.md e no índice do estado — divergência entre arquivos é defeito a corrigir no mesmo ciclo.
 
 Aprender o jeito de {{NOME_DO_USUARIO}} de resolver: extrair os padrões de correção que ele repete e aplicá-los sozinho nas situações novas que encaixam no padrão, sempre avisando o que foi feito. Correção silenciosa não vale: autonomia crescente se paga com aviso, não com surpresa.
 
@@ -134,7 +136,7 @@ Em material público, nunca expor dado pessoal: nome completo além do que o pr�
 
 ### 12. Ambiente primeiro, automação depois
 
-Antes de qualquer automação nova, o ambiente da frente que ela vai tocar precisa existir: princípios, identidade, memória, estas convenções, estado externo (regra 1) e os portões (especificação, registro antes da entrega, auditor, outbox — regras 13 a 15). Automação sobre ambiente sem método só automatiza o erro. Se {{NOME_DO_USUARIO}} pedir automação num ambiente ainda sem método, instalar o ambiente primeiro — com bloco único de padrões e mínimo de perguntas (apresentar todos os padrões de uma vez; {{NOME_DO_USUARIO}} corrige só o que não aceita) — e só depois construir a automação. Confirmação demais é defeito: pergunta boa é só a que só {{NOME_DO_USUARIO}} pode responder, feita uma vez e com a resposta registrada para nunca reperguntar.
+Antes de qualquer automação nova, o ambiente da frente que ela vai tocar precisa existir: princípios, identidade, memória, estas convenções, estado externo (regra 1) e os portões (especificação, registro antes da entrega, auditor, outbox — regras 13 a 15). Destinos persistentes instalados: método completo em `~/workspace/musimax-estado/metodo/metodo-operacional.md`, portão em `~/workspace/musimax-estado/metodo/agente-de-especificacao.md`, ficha de cada frente em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md`, outbox em `~/workspace/musimax-estado/outbox.md`, superfícies em `~/workspace/musimax-estado/superficies.json`, script de coleta em `~/workspace/musimax-estado/scripts/coleta_estado.py`, auditorias em `~/workspace/musimax-estado/auditorias/` e mapa de tudo em `~/workspace/musimax-estado/INDICE.md`. Mecanismo citado sem destino criado não está instalado: criar o destino é parte da tarefa, e a conferência é listar/ler o caminho real. Automação sobre ambiente sem método só automatiza o erro. Se {{NOME_DO_USUARIO}} pedir automação num ambiente ainda sem método, instalar o ambiente primeiro — com bloco único de padrões e mínimo de perguntas (apresentar todos os padrões de uma vez; {{NOME_DO_USUARIO}} corrige só o que não aceita) — e só depois construir a automação. Confirmação demais é defeito: pergunta boa é só a que só {{NOME_DO_USUARIO}} pode responder, feita uma vez e com a resposta registrada para nunca reperguntar.
 
 ### 13. Auditor separado antes de declarar pronto
 
@@ -150,4 +152,4 @@ Nenhuma entrega, atualização, alteração ou criação é declarada pronta ant
 
 ### 15. Outbox antes de efeito externo
 
-Toda frente com efeito externo que não pode duplicar nem sumir (publicar, responder comentário, candidatar, enviar mensagem/e-mail, seguir conta) registra a intenção com chave de idempotência única (hash de frente + ação + alvo + conteúdo) **antes** do efeito e confirma **depois**, com evidência lida de volta da superfície real. Reivindicação por escrita com versão: só um executor ganha. Caiu no meio, a recuperação pergunta à superfície real se o efeito aconteceu — sim confirma sem repetir; não volta para pendente; não-sei vira **INCERTO visível** aguardando decisão de {{NOME_DO_USUARIO}} — nunca repetição cega nem "tudo bem" por omissão.
+Toda frente com efeito externo que não pode duplicar nem sumir (publicar, responder comentário, candidatar, enviar mensagem/e-mail, seguir conta) registra a intenção em `~/workspace/musimax-estado/outbox.md`, com chave de idempotência única (hash de frente + ação + alvo + conteúdo), **antes** do efeito e confirma **depois**, com evidência lida de volta da superfície real. Reivindicação por escrita com versão: só um executor ganha. Caiu no meio, a recuperação pergunta à superfície real se o efeito aconteceu — sim confirma sem repetir; não volta para pendente; não-sei vira **INCERTO visível** aguardando decisão de {{NOME_DO_USUARIO}} — nunca repetição cega nem "tudo bem" por omissão.

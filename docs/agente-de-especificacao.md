@@ -5,11 +5,17 @@
 > ficha curta e conferível — o que vai mudar, o que não vai ser tocado, como
 > saber que terminou, em que ordem, até onde pode ir e o que fazer se travar.
 
-Este documento é a parte do **sistema MusiMax** que explica esse portão. A
-versão viva e completa da skill, com histórico e medição, mora na biblioteca
-de projetos: <https://github.com/GabrielBranquinho/projetos-muse> (projeto
-**012**). Se os dois textos divergirem, a biblioteca manda; aqui fica a
-explicação de como o portão se encaixa no restante do sistema (veja
+Este documento é a parte do **sistema MusiMax** que explica esse portão. Na
+instalação, ele é copiado para o destino persistente
+`~/workspace/musimax-estado/metodo/agente-de-especificacao.md` (junto do
+método completo, em `metodo-operacional.md` na mesma pasta), e o `AGENTS.md`
+instalado aponta para lá — é esse arquivo local que o agente consulta antes
+de delegar. A versão viva e completa da skill, com histórico e medição,
+mora na biblioteca de projetos:
+<https://github.com/GabrielBranquinho/projetos-muse> (projeto **012**); se
+os dois textos divergirem, a biblioteca manda para a skill, e a cópia local
+é atualizada a partir dela. Aqui fica a explicação de como o portão se
+encaixa no restante do sistema (veja
 [como-funciona-junto.md](como-funciona-junto.md)).
 
 ---
@@ -82,13 +88,13 @@ Regras de preenchimento:
 
 ### Exemplo preenchido (fictício)
 
-> **Ordem da dona (fictícia):** "Marina, dona de uma loja de bairro, pede:
-> *atualiza a página de horários da loja e avisa no grupo de clientes*."
+> **Ordem da dona (fictícia):** "Marina, designer com estúdio próprio de identidade visual, pede:
+> *atualiza a página de horários do estúdio e avisa no grupo de clientes*."
 
 | Campo | Preenchimento |
 |---|---|
-| **1. Resultado** | Página de horários da loja publicada com o horário novo de sábado e aviso postado no grupo de clientes. |
-| **2. Fora do escopo** | Não mexer em preços, fotos nem na página de produtos; não responder comentários do aviso. |
+| **1. Resultado** | Página de horários do estúdio publicada com o horário novo de sábado e aviso postado no grupo de clientes. |
+| **2. Fora do escopo** | Não mexer em preços, fotos nem na página de serviços; não responder comentários do aviso. |
 | **3. Pronto quando** | (a) página lida de volta já no ar mostrando "sábado 8h–14h"; (b) aviso visível no grupo com o mesmo horário; (c) nenhum outro horário antigo restante nas duas superfícies. |
 | **4. Ordem** | Sequencial: primeiro a página, depois o aviso — o aviso aponta para a página, então publicar o aviso antes criaria uma janela com informação contraditória. |
 | **5. Limite** | Sem gasto; no máximo 2 tentativas de publicação por superfície; concluir hoje. |
@@ -238,9 +244,12 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
 
 ## 8. Como adotar no seu agente
 
-1. Copie a regra para o seu arquivo de convenções (o `AGENTS.md` do MusiMax já
-   traz a versão resumida): gatilhos da seção 2, ficha da seção 3, travas da
-   seção 4.
+1. Na instalação do MusiMax isto já vem feito: regra resumida no `AGENTS.md`
+   (gatilhos da seção 2, ficha da seção 3, travas da seção 4) e este
+   documento copiado para
+   `~/workspace/musimax-estado/metodo/agente-de-especificacao.md`. Na mão,
+   copie os dois para esses destinos — sem destino persistente, o portão é
+   só uma ideia na conversa.
 2. Na primeira semana, peça a ficha **explícita** em toda tarefa média/alta e
    leia as seis linhas antes de aprovar. É assim que você calibra o que o
    agente presume por você.

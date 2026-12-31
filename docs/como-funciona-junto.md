@@ -217,13 +217,12 @@ gasto feito, mensagem enviada, compromisso assumido em seu nome.
 permanentes** que nunca entram na autonomia, por mais que o agente acerte
 — a mesma lista do README, do método operacional e do template AGENTS:
 
-1. **Gastar qualquer valor** é sempre decisão sua;
-2. **Comercial, proposta ou assunto sensível** (negociar, prometer, responder
-   em seu nome onde há reputação ou compromisso envolvido) é sempre decisão
-   sua;
-3. **Excluir ou cancelar** algo é sempre decisão sua;
-4. **Falar por você** fora do texto aprovado é sempre decisão sua;
-5. Tornar público o que é privado e reescrever histórico, idem.
+As mesmas 6, com o mesmo texto em todos os arquivos:
+
+(1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico.
+
+Além das 6, só as adicionais que você responder no bloco único da
+instalação (padrão: nenhuma adicional).
 
 Fora das exceções, o desenho é: leitura é livre; rotina aprovada roda sozinha;
 escrita externa relevante passa pelo portão de especificação e, quando a sua
@@ -279,8 +278,8 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
 
 **Solução.** Dois ritmos complementares:
 
-- **Monitoramento leve e frequente** (diário ou semanal, conforme o seu
-  volume): script coleta estado e números de cada superfície contra a fonte de
+- **Monitoramento leve e frequente** (padrão instalado: diário às 21h no
+  seu fuso, agendamento `musimax-monitoramento-diario`): script coleta estado e números de cada superfície contra a fonte de
   verdade; o agente só entra quando há novidade, divergência ou falha
   (seções 5 e 8).
 - **Auditoria profunda periódica** (mensal é um bom padrão): leitura letra por
@@ -350,7 +349,7 @@ AGENTS (convenções) ─┘        │
                               ├─ correção sua vira regra registrada (sistêmica)
                               ├─ token gasto onde importa; acordar só com evento
                               ├─ chat por assunto, roteio curto
-                              ├─ autonomia ampla; gastar e comercial/sensível são seus
+                              ├─ autonomia ampla dentro das 6 exceções permanentes
                               ├─ script confere regra fixa; agente julga
                               ├─ ambiente primeiro; automação só depois do método
                               ├─ registro na ficha antes de declarar entrega pronta
@@ -366,6 +365,13 @@ decoreba, delegação sem ficha vira aposta, autonomia sem exceção vira risco,
 script sem auditoria vira confiança falsa. O MusiMax é o conjunto — e cada
 peça pode ser adotada, medida e, se não se pagar, simplificada ou aposentada
 com o motivo registrado. Sistema bom é o que continua merecendo existir.
+
+Onde cada mecanismo mora depois de instalado: os 4 arquivos na raiz
+(`~/SOUL.md`, `~/IDENTITY.md`, `~/MEMORY.md`, `~/AGENTS.md`), o estado em
+`~/workspace/musimax-estado/` (índice, método completo, ficha por frente,
+outbox, superfícies, script de coleta, auditorias), Detail Files em
+`~/memory/topics/` e o agendamento diário das 21h no seu fuso — tudo criado
+e conferido na instalação de 2 comandos, não só descrito.
 
 O detalhamento operacional de cada portão — ambiente primeiro, estado externo,
 script × agente, erro vira regra, registro antes da entrega, auditor separado

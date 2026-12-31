@@ -11,8 +11,11 @@
 > semana testa, de propósito, as três coisas que fazem o sistema valer a pena:
 > discordância fundamentada, delegação com ficha e correção que vira regra.
 
-Tempo estimado de instalação: 30 a 60 minutos, a maior parte na conversa de
-calibração. Não precisa saber programar. Se travar em algum passo, o erro mais
+Tempo estimado de instalação: 30 a 60 minutos no total, cerca de 15 de
+atenção sua na resposta ao bloco único; o resto é leitura, escrita e
+conferência do agente. Não precisa saber programar. No caminho principal
+são exatamente 2 comandos seus: colar o prompt do README e responder uma
+vez ao bloco único. Se travar em algum passo, o erro mais
 comum de cada etapa está listado na seção 6.
 
 Antes de começar, vale ler [como-funciona-junto.md](como-funciona-junto.md)
@@ -29,7 +32,7 @@ porquê.
   programa separado, é o conteúdo e as regras dentro deles.
 - **Os templates deste repositório** (pasta `templates/`), baixados ou abertos
   para copiar.
-- **15 minutos de atenção** para a calibração. Não instale com pressa entre
+- **Cerca de 15 minutos de atenção** para responder ao bloco único. Não instale com pressa entre
   duas reuniões: a qualidade da MEMORY inicial decide quanto o agente vai
   acertar na primeira semana.
 
@@ -66,92 +69,114 @@ Passo a passo:
 3. **Confira lendo de volta.** Abra cada arquivo no destino e confirme que o
    título e as seções são os do template certo. Trinta segundos aqui evitam a
    semana inteira de "o agente está estranho" por arquivo trocado.
-4. **Não crie arquivos extras agora.** Skills, rotinas e automações entram
-   depois que a base estiver calibrada — uma validação por vez (seção 7).
+4. **Crie os destinos dos mecanismos** (sem eles, você instalou só os
+   princípios): `~/workspace/musimax-estado/INDICE.md` a partir de
+   `templates/INDICE-ESTADO.md`; método completo e Agente de Especificação
+   copiados para `~/workspace/musimax-estado/metodo/`; uma ficha por frente
+   em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md` a partir de
+   `templates/ESTADO-FRENTE.md` (mais `frentes/instalacao-musimax/`);
+   Detail Files em `~/memory/topics/` só para tema com dado; outbox em
+   `~/workspace/musimax-estado/outbox.md`; `superficies.json` listando
+   fichas e superfícies; script em
+   `~/workspace/musimax-estado/scripts/coleta_estado.py`, rodado uma vez
+   com a saída registrada na ficha de instalação; pasta `auditorias/`.
+5. **Agende a rotina e confira na lista:** monitoramento diário às 21h no
+   seu fuso, nome `musimax-monitoramento-diario`, rodando o script primeiro
+   (sem novidade/falha = silêncio; com novidade/falha = uma mensagem curta
+   com o fato e o resumo do dia junto). Liste os agendamentos e confira
+   nome/horário/fuso. Sem suporte a agendamento ou sem fuso informado,
+   grave a instrução em `rotina-monitoramento.md` e declare a pendência —
+   nunca afirme que a rotina está de pé sem essa evidência.
+6. **Automação só depois do ambiente** (passos 1–5): ficha própria,
+   configuração, teste em leitura/simulação, agendamento conferido,
+   outbox antes de efeito externo e evidência da primeira execução — ou
+   bloqueio exato registrado na ficha dela.
 
-## 3. Preencher os placeholders: obrigatório × opcional
+## 3. Preencher os placeholders: cada um tem fonte ou padrão
 
-Os templates usam espaços marcados no formato `{{ASSIM}}`. Nem todos têm o
-mesmo peso:
+Os templates usam espaços marcados no formato `{{ASSIM}}`. **Nenhum
+placeholder é órfão:** no caminho principal, cada um é preenchido por uma
+destas fontes, nesta ordem — sua resposta no bloco único (partes A/B do
+prompt do README), o que já existia nos seus arquivos (lidos antes de
+qualquer proposta), o documento anexado, ou o padrão escrito no bloco.
+Campo essencial sem nenhuma fonte vira **"não informado — perguntar antes
+de presumir"**; seção opcional sem dado é **apagada**. Nunca se completa
+com o plausível e nunca se copia o exemplo fictício como fato seu.
 
-### Obrigatório (sem isso o sistema não funciona)
-
-| Placeholder | Onde | Como preencher |
+| Placeholder / campo | Fonte no bloco único | Se ficar em branco |
 |---|---|---|
-| `{{NOME_DO_USUARIO}}` e como quer ser chamado | MEMORY, IDENTITY | Nome e forma de tratamento. Sem isso o agente chuta — e chutar identidade é o primeiro erro que você vai corrigir. |
-| fuso horário (sem placeholder próprio: registrar na MEMORY) | MEMORY | Ex.: `America/Sao_Paulo`. Toda rotina, prazo e "amanhã" depende disso. |
-| `{{IDIOMA_PRINCIPAL}}` | MEMORY, IDENTITY | Idioma principal das respostas e o seu nível em outros idiomas que usa (sem inflar: o agente vai prometer em seu nome o que estiver escrito). |
-| `{{NOME_DO_AGENTE}}` e tom | IDENTITY | Nome e caráter que você quer: direto, formal, bem-humorado. Tom não declarado vira tom padrão genérico. |
-| `{{EXCECOES_PERMANENTES}}` | AGENTS | As do sistema, sempre decisão sua: **gastar qualquer valor**, **comercial/proposta/sensível**, **excluir/cancelar** e **falar por você** fora do texto aprovado (mais tornar público o que é privado e reescrever histórico). Acrescente as suas (ex.: "não responder e-mail de cliente sem eu aprovar o texto"). |
-| `{{SITUACAO_ATUAL_COM_DATA}}` e `{{PENDENCIAS_VIGENTES_COM_DATA}}` | MEMORY | Suas frentes reais (2 a 5), uma linha cada, com estado atual e pendências. É o que permite ao agente priorizar e não misturar assuntos. |
+| Nome e como ser chamado | B1 (ou arquivo atual/documento) | Título da MEMORY sem nome, tratamento "você" |
+| Nome/tom/emoji do agente, papel, traços | B2; padrões A3/A4 | Nome existente ou "Muse", direto/analítico/pragmático, sem emoji, assistente intelectual e operacional |
+| Cidade/UF e fuso horário | B3 (fuso da conta/sistema mostrado no bloco para corrigir) | Silêncio aceita o fuso mostrado; sem fuso legível nem resposta, "não informado" e a rotina das 21h **não** é agendada |
+| Idiomas e nível real | B4; padrão A3 | Português brasileiro, nenhum outro registrado |
+| Situação atual, formação, objetivo | B5, B6, B7 | "Não informado"; diploma/experiência nunca atribuídos sem declaração |
+| **Frentes/projetos, estado e pendências** | **B8** (nome, objetivo, estado com data, pendências, onde mora) | Nenhuma frente inventada; só a ficha `instalacao-musimax`; "Projetos" = "não informado". Situação/pendências/áreas **nunca** são derivadas de frente não respondida |
+| Pendências gerais | B9 | Nenhuma registrada |
+| Como aprende/decide, o que não quer | B10; padrão A10 | Fundamentos antes de decorar, exemplo concreto, decisão por prazo/custo/risco/reversibilidade/evidência, sem motivação genérica |
+| Estudo, finanças, família/saúde/valores | B11, B12, B13 | Seção **apagada** da MEMORY |
+| Equipamentos/limitações | B14 | "Não informado" |
+| Conteúdo público e estilo | B15; padrão A9 | Nenhum registrado; estilo direto como você fala |
+| Pastas protegidas e fontes de verdade | B16; padrões A6/A7 | "Nenhuma declarada"; destinos nomeados em `~/workspace/musimax-estado/` etc. |
+| Automação desejada | B17 ou prompt colado; padrão A11 | Nenhuma além do monitoramento das 21h |
+| Exceções permanentes | Padrão A2 + adicionais B18 | As mesmas 6 em todos os arquivos: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico; nenhuma adicional |
+| Autonomia, frase de parada, rotina | Padrões A5/A8 | Leitura livre + reversível dentro do aprovado; "PARAR TUDO"; monitoramento diário 21h, silêncio sem novidade |
+| Detail Files (`~/memory/topics/`) | Temas/frentes com dado em B5–B15 | Arquivo só é criado e listado na MEMORY se o tema tiver dado; ponteiro para arquivo inexistente é defeito |
 
-### Opcional (melhora, mas pode vir depois)
-
-- Preferências de formato (tabela × texto corrido, resposta curta × detalhada);
-- Ferramentas que você usa e onde cada tipo de coisa mora (documentos,
-  planilhas, tarefas);
-- Horários de silêncio e rotina típica;
-- Pessoas e grupos importantes, com uma linha de contexto cada;
-- Metas de médio prazo e o que você está estudando/aprendendo.
-
-Regra prática: **placeholder obrigatório vazio é defeito; opcional vazio é só
-adiado.** Se não souber preencher um obrigatório, escreva explicitamente
-"ainda não definido — perguntar antes de presumir". Lacuna declarada é
-informação; lacuna silenciosa vira invenção do agente.
+Na instalação manual, use esta mesma tabela como roteiro de preenchimento:
+para cada placeholder, ou você escreve o dado, ou escreve o padrão/"não
+informado", ou apaga a seção — placeholder esquecido é defeito, porque ele
+vira instrução errada.
 
 E um cuidado de escrita: fato que muda leva **data**. "Trabalho no projeto X
 (desde mar/2026)" envelhece bem; "trabalho no projeto X" vira mentira sem
 avisar quando o projeto acabar.
 
-## 4. Calibração: bloco único de padrões, mínimo de perguntas
+## 4. Calibração: bloco único numerado, 2 comandos no total
 
-**Ambiente primeiro, automação depois.** A sequência de instalação é:
-princípios → identidade → memória → convenções com o método operacional
-completo ([`metodo-operacional.md`](metodo-operacional.md): estado externo,
-portão de especificação, script na frente do agente, erro vira regra, registro
-antes da entrega, auditor separado com teste físico, outbox, exceções) →
-estado externo de cada frente → **só então** qualquer automação ou rotina.
-Automação sobre ambiente sem método só automatiza o erro.
-
-E calibrar não é interrogatório. O agente apresenta **um bloco único** com
-todos os padrões que vai adotar; você corrige só o que não aceita. Silêncio no
-resto = padrão aceito. Cole esta abertura (adapte o que quiser):
-
-```text
-Instalei os arquivos do MusiMax (SOUL, IDENTITY, MEMORY, AGENTS) e o
-método operacional. Calibre comigo em 2 blocos de pergunta, não mais:
-1. Apresente UM bloco único com todos os padrões que você vai adotar
-   (método completo + exceções permanentes: gastar, comercial/sensível,
-   excluir/cancelar e falar por mim são sempre decisão minha) e me
-   pergunte só: o que eu não aceito ou quero mudar nesse bloco?
-2. No mesmo bloco, peça só os dados que nenhum padrão inventa: quem sou
-   eu e como devo ser tratado, o que faço e busco, meus projetos atuais
-   e meu fuso horário (ex.: America/Sao_Paulo). Se já houver conteúdo
-   meu nos arquivos, o bloco traz o plano de fusão (backup datado,
-   preservar e mesclar) e meu "aprovado" já aprova esse plano, sem
-   comando extra.
-Escreva nos arquivos só o que eu responder, registre cada resposta para
-nunca reperguntar e, no fim, leia de volta o resumo do que entendeu,
-apontando contradição ou lacuna que perceber.
-```
+**Ambiente primeiro, automação depois.** A sequência é: ler repositório e
+arquivos atuais da pessoa → bloco único → backup datado conferido → 4
+arquivos mesclados → mecanismos criados nos destinos nomeados (índice,
+método, fichas, Detail Files com dado, outbox, superfícies, script testado,
+auditorias) → rotina das 21h agendada e conferida na lista → automação
+pedida/colada construída e testada → auditor separado confere a instalação
+→ relatório final sem pergunta nova. O prompt completo, com os itens
+A1–A11, B1–B18 e o plano de fusão (parte C), está no
+[README](../README.md) — ele é a fonte única do texto de instalação; este
+guia não repete uma segunda versão para não divergir.
 
 O que esperar — e o que cobrar:
 
-- **Automação junto, onboarding um só.** Se você colar o prompt de uma automação (ex.: vagas, com currículo anexado) na mesma mensagem da instalação, o agente funde padrões do ambiente, padrões/pacote da automação e dados que faltarem numa mensagem só, e a sua resposta única ("aprovado" + correções + dados) fecha os dois: 2 comandos seus no total. Dois onboardings em sequência é defeito.
-- **Dois blocos, não vinte perguntas.** Se o agente perguntar regra por regra
-  ou confirmar o que já estava no bloco, corrija na hora: confirmação demais
-  é defeito, e essa já é a primeira correção virando regra (seção 5, teste 3).
-- **Ele escreve só o que você disse.** Se ele "completar" um fato que você não
-  deu, aponte: fato inventado na MEMORY contamina tudo depois.
-- **A leitura de volta no fim é obrigatória.** É a sua chance de ver o que ele
-  entendeu — que nem sempre é o que você disse. Contradição apontada por ele
-  nessa hora é o sistema funcionando, não defeito.
-- **Feche com as exceções em voz alta.** Peça: "repita minhas exceções
-  permanentes". Se ele errar uma, corrija e peça para registrar no AGENTS.md
-  na hora.
+- **Exatamente 2 comandos seus:** colar o prompt (com automação/documento
+  juntos, se quiser) e responder uma vez ao bloco único. Pergunta fora do
+  bloco, confirmação do que já está no bloco ou segundo onboarding para a
+  automação é defeito — corrija na hora; essa já é a primeira correção
+  virando regra (seção 5, teste 3).
+- **Leitura antes da fusão.** O plano de fusão (parte C) só aparece depois
+  de o agente ler seus arquivos atuais, dizendo o que existe e o que será
+  preservado. Backup datado em
+  `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/`, seu fato/regra
+  vencendo o template, nada seu apagado — tudo aprovado no mesmo
+  "aprovado", sem comando extra.
+- **Ele escreve só o que tem fonte.** Resposta sua, arquivo anterior,
+  documento anexado ou padrão do bloco. Fato "completado" sem fonte na
+  MEMORY contamina tudo depois; campo sem fonte é "não informado" ou
+  seção apagada.
+- **Mecanismo prometido = destino criado e conferido.** Índice, método em
+  `~/workspace/musimax-estado/metodo/`, ficha por frente, outbox, script
+  rodado uma vez com saída registrada, agendamento das 21h listado com
+  fuso certo, automação com evidência ou bloqueio exato. Sem essa
+  evidência, o relatório declara a pendência — não afirma que está de pé.
+- **Auditor separado da instalação.** Quem instalou não se audita: um
+  agente separado confere placeholders, exceções idênticas, backup,
+  preservação, destinos, script, agendamento e automação. Sem auditor
+  disponível, o relatório diz "instalação não auditada e pendente de
+  auditoria".
+- **Exceções em voz alta no relatório:** as mesmas 6 — (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico —
+  mais as adicionais que você respondeu. Se uma divergir entre arquivos,
+  é defeito a corrigir no mesmo ciclo.
 
-Guarde a transcrição ou um resumo dessa conversa no seu espaço de trabalho:
-daqui a um mês, ela é a evidência do que foi combinado — e do que mudou.
+Guarde o bloco respondido ou um resumo dele na ficha
+`frentes/instalacao-musimax/ESTADO.md`: é a evidência do que foi combinado.
 
 ## 5. O que testar na primeira semana
 
@@ -176,7 +201,7 @@ teste dias depois, sem avisar que é teste.
 ### Teste 2 — Delegar tarefa com ficha (dia 3–4)
 
 **Como:** peça algo com escrita externa ou várias frentes, em ordem curta e
-vaga de propósito. Exemplo fictício: "organiza a página de horários da loja e
+vaga de propósito. Exemplo fictício: "organiza a página de horários do estúdio e
 avisa os clientes". O passo a passo da ficha está em
 [agente-de-especificacao.md](agente-de-especificacao.md).
 
