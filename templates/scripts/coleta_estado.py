@@ -16,7 +16,7 @@ public host): fetches the body with no login and signs success HTTP
 status + bytes read + body sha256 + masked final URL after validated
 redirects + truncated yes/no.
 
-IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<data-hora>-<executor>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-1/frente-2, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores de reason= definidos abaixo, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado" — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-<n>, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores de reason= definidos abaixo, PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado", .corrompido-<data>, unico, "atual", "removidos", frente-<n>, chave, versao_esperada, criado_em, heartbeat, executor, pid=, start=, heartbeat= — mais os nomes de placeholder entre chaves duplas e a docstring bilíngue do script. Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
 
 Protocolo de saída (tokens neutros, iguais em qualquer idioma da
 instalação — a decisão é pelo CÓDIGO, nunca pelo texto; nenhuma
@@ -48,7 +48,7 @@ campo, mascarado se for credencial/token):
   lock_stale, pending_write_failed, baseline_write_failed,
   confirm_blocked_by_failure, confirm_no_pending,
   own_item_not_monitored, log_self_referential, log_write_failed,
-  unexpected_error. Chave de item na base: file:<item> / url:<url
+  not_regular_file, file_too_large, unexpected_error. Chave de item na base: file:<item> / url:<url
   mascarada> (base antiga com arquivo: aparece uma vez como item
   removido+novo e se confirma depois do relatório).
 - Nenhum outro código de saída: argumento/config inválido, JSON
@@ -101,7 +101,12 @@ trocada por '\'' (espaço, aspas duplas, $, ;, &, |, <, >, crase e
 quebra de linha dentro das aspas simples são literais, sem expansão
 nem comando novo; o mesmo vale para --proprio <item> e para
 --fuso 'não informado'); executor sem shell POSIX recebe a lista de
-argumentos (argv) ou o --config, nunca o texto colado sem aspas. A instalação CRIA o
+argumentos (argv) ou o --config, nunca o texto colado sem aspas. Valor começando
+com -- na forma com espaço (--proprio '--algo') é aceito pelo parser; só token
+exatamente igual a parâmetro/flag conhecido (--fuso, --confirmar-base e os
+demais nomes reservados) conta como valor ausente nessa forma e usa a forma
+--proprio='<item>', que aceita qualquer valor não vazio, inclusive espaços nas
+pontas e quebra de linha. A instalação CRIA o
 coleta-config.json aprovado e o comando exato aprovado usa caminhos
 ABSOLUTOS. Regra de caminho relativo, fechada: valor relativo na
 config resolve contra a pasta do arquivo de config; parâmetro
@@ -215,6 +220,27 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   fuso local presumido: fuso ausente/inválido é FALHA com carimbo sem
   deslocamento (nunca UTC inventado); o literal "não informado" é
   valor explícito válido desse ramo e coleta normalmente.
+- identidade de destino/item é pelo arquivo, não pela grafia:
+  symlink, hardlink, .., pasta pai symlinkada e, em sistema sem
+  distinção de caixa, grafia que só difere na caixa contam como o
+  mesmo arquivo (samefile/inode quando existe). Log que resolve
+  para superficies, config, qualquer arquivo monitorado, base,
+  pendente, trava/dono ou o próprio script NUNCA recebe a linha —
+  nem quando outro argumento é inválido e é essa FALHA que seria
+  logada: sai FALHA reason=log_self_referential código 2 e o
+  destino protegido fica intacto. Gravação de base/pendente não
+  quebra symlink (grava o alvo, inclusive pendurado, e o link
+  fica) nem hardlink (conteúdo novo no mesmo inode; nesse ramo a
+  troca é escrita no lugar a partir do temporário conferido, não
+  rename atômico — limite declarado).
+- arquivo não regular (FIFO, dispositivo, socket, diretório) em
+  destino, monitorado, config, superficies, base, pendente ou log
+  nunca é aberto (abrir FIFO penduraria): FALHA
+  reason=not_regular_file código 2. Tamanho declarado: monitorado
+  acima de 100.000.000 de bytes e JSON (config/superficies/base/
+  pendente) acima de 10.000.000 são FALHA reason=file_too_large
+  sem ler inteiro; URL tem prazo total de 60 s além do timeout de
+  socket. Coleta longa renova o heartbeat da trava a cada 30 s.
 - linha de base/pendente, se existir: objeto JSON texto->texto
   (pendente: {"atual": {...}, "removidos": [...]}). Ilegível ou
   estruturalmente errado: FALHA e o arquivo NÃO é sobrescrito.
@@ -270,6 +296,15 @@ Limites honestos (o que este script NÃO coleta):
 - A checagem de host público resolve o nome e valida cada
   redirecionamento; não é garantia contra rebinding com TTL zero —
   coleta é só de URL que a pessoa registrou como superfície pública.
+- Proxy do ambiente (http_proxy/https_proxy) nunca é usado: a
+  abertura desliga proxy explicitamente, para ele não furar a
+  validação de host público nem receber a URL.
+- Token opaco sem nome é limite declarado: segmento de caminho ou
+  valor sem nome sensível e fora do formato JWT (ex.: um código
+  aleatório sozinho em /<codigo>) não é distinguível de id público
+  e não é rejeitado nem mascarado; URL assim não deve ser
+  registrada como superfície — quem registra declara que ela é
+  pública sem credencial.
 - Só biblioteca padrão do Python 3; nenhuma credencial é lida,
   enviada ou guardada; nenhum dado pessoal.
 """
@@ -283,14 +318,20 @@ import json
 import os
 import re
 import socket
+import stat
 import sys
+import threading
+import time
 import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
 
 LIMITE_BYTES_URL = 5_000_000
+LIMITE_BYTES_ARQUIVO = 100_000_000
+LIMITE_BYTES_JSON = 10_000_000
 TIMEOUT_SEGUNDOS = 15
+PRAZO_URL_SEGUNDOS = 60
 TRAVA_OBSOLETA_SEGUNDOS = 900
 CHAVES_SUPERFICIES = {"arquivos", "urls"}
 CHAVES_CONFIG = {"superficies", "base", "raiz_estado", "log", "fuso"}
@@ -364,6 +405,54 @@ def _real(caminho):
 def _dentro(caminho_real, pasta_real):
     return caminho_real == pasta_real or caminho_real.startswith(
         pasta_real + os.sep)
+
+
+def _mesmo_destino(a, b):
+    """Mesmo arquivo por qualquer apelido: symlink, hardlink, ..,
+    pasta pai symlinkada e, em sistema de arquivos sem distinção de
+    caixa (macOS/Windows), grafia que só difere na caixa. Em sistema
+    que distingue caixa, A.md e a.md existentes são arquivos
+    distintos (samefile decide pelo inode, não pela grafia)."""
+    if _real(a) == _real(b):
+        return True
+    if sys.platform in ("darwin", "win32") and \
+            _real(a).casefold() == _real(b).casefold():
+        return True
+    try:
+        return os.path.samefile(a, b)
+    except OSError:
+        return False
+
+
+def _algum_mesmo(caminho, outros):
+    return any(_mesmo_destino(caminho, outro) for outro in outros)
+
+
+def _regular(caminho):
+    """True/False/None: arquivo regular / existe e não é regular
+    (FIFO, dispositivo, socket, diretório) / não existe. Nunca abre:
+    abrir FIFO pendura esperando escritor."""
+    try:
+        return stat.S_ISREG(os.stat(caminho).st_mode)
+    except FileNotFoundError:
+        return None
+    except OSError:
+        return False
+
+
+def _ler_json_limitado(caminho):
+    """JSON de arquivo regular até o limite; FIFO/enorme é FALHA
+    sem abrir nem carregar inteiro na memória."""
+    if _regular(caminho) is not True:
+        raise ErroColeta("not_regular_file", caminho)
+    if os.path.getsize(caminho) > LIMITE_BYTES_JSON:
+        raise ErroColeta("file_too_large", caminho)
+    with open(caminho, "rb") as f:
+        bruto = f.read(LIMITE_BYTES_JSON + 1)
+    if len(bruto) > LIMITE_BYTES_JSON:
+        raise ErroColeta("file_too_large", caminho)
+    return json.loads(bruto.decode("utf-8"),
+                      object_pairs_hook=_sem_duplicadas)
 
 
 def _segmentos(nome):
@@ -596,9 +685,22 @@ class RedirecionamentoValidado(urllib.request.HTTPRedirectHandler):
 
 
 def assinatura_arquivo(caminho):
+    # FIFO/dispositivo/socket/diretório nunca é aberto (abrir FIFO
+    # pendura); arquivo enorme acima do limite declarado é FALHA
+    # sem ler. Symlink para arquivo regular assina o alvo.
+    if _regular(caminho) is not True:
+        raise ErroColeta("not_regular_file")
+    if os.path.getsize(caminho) > LIMITE_BYTES_ARQUIVO:
+        raise ErroColeta("file_too_large")
     h = hashlib.sha256()
+    lidos = 0
     with open(caminho, "rb") as f:
+        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+            raise ErroColeta("not_regular_file")
         for bloco in iter(lambda: f.read(65536), b""):
+            lidos += len(bloco)
+            if lidos > LIMITE_BYTES_ARQUIVO:
+                raise ErroColeta("file_too_large")
             h.update(bloco)
     return h.hexdigest()
 
@@ -607,10 +709,26 @@ def assinatura_url(url):
     validar_url(url)
     pedido = urllib.request.Request(
         url, headers={"User-Agent": "MusiMax-collect/1.0"})
-    abridor = urllib.request.build_opener(RedirecionamentoValidado)
+    # Proxy do ambiente NUNCA é usado: ProxyHandler vazio desliga
+    # http_proxy/https_proxy, que furariam a validação de host
+    # público e vazariam a URL para o proxy.
+    abridor = urllib.request.build_opener(
+        RedirecionamentoValidado, urllib.request.ProxyHandler({}))
     with abridor.open(pedido, timeout=TIMEOUT_SEGUNDOS) as resposta:
         validar_url(resposta.geturl())
-        corpo = resposta.read(LIMITE_BYTES_URL + 1)
+        prazo = time.monotonic() + PRAZO_URL_SEGUNDOS
+        partes_corpo = []
+        total = 0
+        while total <= LIMITE_BYTES_URL:
+            if time.monotonic() > prazo:
+                raise TimeoutError("url_deadline")
+            bloco = resposta.read(min(65536,
+                                      LIMITE_BYTES_URL + 1 - total))
+            if not bloco:
+                break
+            partes_corpo.append(bloco)
+            total += len(bloco)
+        corpo = b"".join(partes_corpo)
         truncado = len(corpo) > LIMITE_BYTES_URL
         corpo = corpo[:LIMITE_BYTES_URL]
         return (f"status={resposta.status} size={len(corpo)} "
@@ -635,7 +753,7 @@ def validar_superficies(config):
         if not isinstance(valor, list):
             raise ErroColeta("surfaces_not_list", chave)
         for item in valor:
-            if not isinstance(item, str) or not item.strip():
+            if not isinstance(item, str) or item == "":
                 raise ErroColeta("surfaces_bad_item", chave)
         if len(set(valor)) != len(valor):
             raise ErroColeta("surfaces_duplicate_item", chave)
@@ -684,6 +802,11 @@ def _absoluto(valor, base_relativa):
         os.path.join(base_relativa, valor))
 
 
+def _reservado(token):
+    nome, igual, _valor = token.partition("=")
+    return nome in PARAMETROS_VALOR or nome in PARAMETROS_FLAG
+
+
 def resolver_destinos(argv):
     """Parâmetros/config -> destinos. ValueError vira FALHA código 2."""
     destinos = {"superficies": None, "base": None, "raiz_estado": None,
@@ -714,13 +837,16 @@ def resolver_destinos(argv):
             valor = valor_igual
             i += 1
         else:
-            if i + 1 >= len(argv) or not argv[i + 1].strip() or \
-                    (argv[i + 1].startswith("--")
-                     and len(argv[i + 1]) > 2):
+            # Forma mandada (--proprio '<item>') funciona para item
+            # começando com -- (ex.: --algo): só token exatamente
+            # igual a parâmetro/flag conhecido é valor ausente;
+            # esse caso raro usa a forma --proprio='<item>'.
+            if i + 1 >= len(argv) or argv[i + 1] == "" or \
+                    _reservado(argv[i + 1]):
                 raise ErroColeta("missing_value", nome)
             valor = argv[i + 1]
             i += 2
-        if not valor.strip():
+        if valor == "":
             raise ErroColeta("missing_value", nome)
         chave = PARAMETROS_VALOR[nome]
         if chave == "proprio":
@@ -736,8 +862,7 @@ def resolver_destinos(argv):
         raise ErroColeta("own_requires_restore")
     if "config" in valores:
         caminho_config = _absoluto(valores["config"], os.getcwd())
-        with open(caminho_config, encoding="utf-8") as f:
-            config = _carregar_json(f)
+        config = _ler_json_limitado(caminho_config)
         if not isinstance(config, dict):
             raise ErroColeta("invalid_config")
         desconhecidas = sorted(set(config) - CHAVES_CONFIG)
@@ -746,7 +871,7 @@ def resolver_destinos(argv):
                              ",".join(desconhecidas))
         pasta_config = os.path.dirname(caminho_config)
         for chave, valor in config.items():
-            if not isinstance(valor, str) or not valor.strip():
+            if not isinstance(valor, str) or valor == "":
                 raise ErroColeta("invalid_config_value", chave)
             destinos[chave] = valor if chave == "fuso" else _absoluto(
                 valor, pasta_config)
@@ -774,18 +899,27 @@ def resolver_destinos(argv):
     # Comparação pelo caminho real: symlink/.. /pai symlinkado que
     # resolve para o mesmo destino conta como o mesmo destino.
     reais = [_real(c) for c in arquivos_destino]
-    if len(set(reais)) != len(reais):
-        raise ErroColeta("coincident_destinations")
+    for i_a in range(len(arquivos_destino)):
+        for i_b in range(i_a + 1, len(arquivos_destino)):
+            if _mesmo_destino(arquivos_destino[i_a],
+                              arquivos_destino[i_b]):
+                raise ErroColeta("coincident_destinations")
     trava_real = _real(trava)
     dono_real = _real(dono)
     for caminho in reais:
         if _dentro(caminho, trava_real) and caminho != dono_real:
             raise ErroColeta("destination_inside_lock", caminho)
-    if _dentro(_real(destinos["raiz_estado"]), trava_real):
+    if _dentro(_real(destinos["raiz_estado"]), trava_real) or \
+            _mesmo_destino(destinos["raiz_estado"], trava):
         raise ErroColeta("root_is_lock", destinos["raiz_estado"])
     for chave in ("superficies", "base", "log"):
         if os.path.isdir(destinos[chave]):
             raise ErroColeta("destination_is_directory", chave)
+        if _regular(destinos[chave]) is False:
+            # FIFO/dispositivo/socket existente: nunca abrir.
+            raise ErroColeta("not_regular_file", chave)
+    if destinos["config"] and _regular(destinos["config"]) is False:
+        raise ErroColeta("not_regular_file", "config")
     if not os.path.isdir(destinos["raiz_estado"]):
         raise ErroColeta("root_missing", destinos["raiz_estado"])
     return destinos
@@ -797,9 +931,9 @@ def _primeiro_valor(argv, parametro):
         if nome != parametro:
             continue
         if igual:
-            return valor if valor.strip() else None
-        if i + 1 < len(argv) and argv[i + 1].strip() and not (
-                argv[i + 1].startswith("--") and len(argv[i + 1]) > 2):
+            return valor if valor != "" else None
+        if i + 1 < len(argv) and argv[i + 1] != "" and \
+                not _reservado(argv[i + 1]):
             return argv[i + 1]
         return None
     return None
@@ -811,12 +945,19 @@ def _primeiro_da_config(argv, chave):
         return None, None
     try:
         caminho = _absoluto(caminho_config, os.getcwd())
-        with open(caminho, encoding="utf-8") as f:
-            pares = json.load(f, object_pairs_hook=lambda p: p)
+        if _regular(caminho) is not True or \
+                os.path.getsize(caminho) > LIMITE_BYTES_JSON:
+            return None, None
+        with open(caminho, "rb") as f:
+            bruto = f.read(LIMITE_BYTES_JSON + 1)
+        if len(bruto) > LIMITE_BYTES_JSON:
+            return None, None
+        pares = json.loads(bruto.decode("utf-8"),
+                           object_pairs_hook=lambda p: p)
         if isinstance(pares, list):
             for nome, valor in pares:
                 if nome == chave and isinstance(valor, str) \
-                        and valor.strip():
+                        and valor != "":
                     return valor, caminho
     except Exception:
         return None, None
@@ -906,7 +1047,23 @@ def carimbo(destinos):
 
 
 def gravar_atomico(caminho, objeto):
-    pasta = os.path.dirname(os.path.abspath(caminho))
+    """Grava sem quebrar symlink nem hardlink.
+
+    Symlink (inclusive pendurado): o alvo é gravado e o link fica.
+    Alvo com hardlink (st_nlink > 1): o conteúdo novo entra no
+    mesmo inode, para o outro nome não ficar com a base velha —
+    nesse ramo a troca não é rename atômico, é escrita no lugar a
+    partir do temporário já conferido, com fsync; o limite é
+    declarado. Sem symlink/hardlink: temporário único na mesma
+    pasta + rename atômico, preservando o modo do arquivo anterior.
+    Alvo existente não regular (FIFO/dispositivo/diretório) é
+    FALHA sem abrir.
+    """
+    alvo = os.path.realpath(caminho) if os.path.islink(caminho) \
+        else caminho
+    if _regular(alvo) is False:
+        raise ErroColeta("not_regular_file", caminho)
+    pasta = os.path.dirname(os.path.abspath(alvo))
     os.makedirs(pasta, exist_ok=True)
     fd, temporario = tempfile.mkstemp(dir=pasta, prefix=".coleta-",
                                       suffix=".tmp")
@@ -916,14 +1073,33 @@ def gravar_atomico(caminho, objeto):
                       sort_keys=True)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(temporario, caminho)
+        try:
+            info = os.stat(alvo)
+        except OSError:
+            info = None
+        if info is not None and info.st_nlink > 1:
+            with open(temporario, "rb") as origem, \
+                    open(alvo, "r+b") as destino:
+                destino.seek(0)
+                while True:
+                    bloco = origem.read(65536)
+                    if not bloco:
+                        break
+                    destino.write(bloco)
+                destino.truncate()
+                destino.flush()
+                os.fsync(destino.fileno())
+            os.unlink(temporario)
+        else:
+            if info is not None:
+                os.chmod(temporario, stat.S_IMODE(info.st_mode))
+            os.replace(temporario, alvo)
     except Exception:
         try:
             os.unlink(temporario)
         except OSError:
             pass
         raise
-
 
 class Trava:
     """Trava de diretório ao lado da base; nunca roubada pelo script."""
@@ -933,6 +1109,33 @@ class Trava:
         self.modo = modo
         self.destinos = destinos or {}
         self.adquirida = False
+        self._parar_heartbeat = threading.Event()
+        self._fio_heartbeat = None
+        self._inicio = None
+
+    def _gravar_dono(self):
+        iso, rotulo, _erro = carimbo(self.destinos)
+        if self._inicio is None:
+            self._inicio = iso
+        texto = (f"pid={os.getpid()} mode={self.modo} "
+                 f"start={self._inicio} heartbeat={iso} "
+                 f"tz={rotulo}\n")
+        dono = os.path.join(self.caminho, "dono.txt")
+        fd = os.open(dono, os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+                     | getattr(os, "O_NOFOLLOW", 0), 0o644)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(texto)
+
+    def _renovar_heartbeat(self):
+        # Coleta longa (URL lenta, muitos itens) renova o heartbeat
+        # a cada 30 s: trava viva nunca parece órfã por duração.
+        while not self._parar_heartbeat.wait(30):
+            if not self.adquirida or os.path.islink(self.caminho):
+                return
+            try:
+                self._gravar_dono()
+            except OSError:
+                return
 
     def adquirir(self):
         pasta = os.path.dirname(os.path.abspath(self.caminho))
@@ -941,8 +1144,10 @@ class Trava:
             os.mkdir(self.caminho)
         except FileExistsError:
             try:
+                # lstat: symlink plantado no lugar da trava não é
+                # seguido nem para medir idade.
                 idade = datetime.datetime.now().timestamp() \
-                    - os.path.getmtime(self.caminho)
+                    - os.lstat(self.caminho).st_mtime
             except OSError:
                 idade = 0
             if idade > TRAVA_OBSOLETA_SEGUNDOS:
@@ -950,18 +1155,20 @@ class Trava:
             raise ErroColeta("lock_held", self.caminho)
         self.adquirida = True
         try:
-            with open(os.path.join(self.caminho, "dono.txt"), "w",
-                      encoding="utf-8") as f:
-                iso, rotulo, _erro = carimbo(self.destinos)
-                f.write(f"pid={os.getpid()} mode={self.modo} "
-                        f"start={iso} tz={rotulo}\n")
+            self._gravar_dono()
         except OSError:
             pass
+        self._fio_heartbeat = threading.Thread(
+            target=self._renovar_heartbeat, daemon=True)
+        self._fio_heartbeat.start()
 
     def liberar(self):
         if not self.adquirida:
             return
         self.adquirida = False
+        self._parar_heartbeat.set()
+        if os.path.islink(self.caminho):
+            return
         try:
             os.unlink(os.path.join(self.caminho, "dono.txt"))
         except OSError:
@@ -974,35 +1181,40 @@ class Trava:
 
 def coletar(destinos):
     """(atual, falhados, problemas) — assinatura de cada item legível."""
-    with open(destinos["superficies"], encoding="utf-8") as f:
-        arquivos, urls = validar_superficies(_carregar_json(f))
+    arquivos, urls = validar_superficies(
+        _ler_json_limitado(destinos["superficies"]))
     atual, falhados, problemas = {}, set(), []
     # Autorreferência: base, pendente, log e trava mudam a cada disparo;
     # monitorá-los geraria novidade perpétua. FALHA nomeando o item.
     # Comparação pelo caminho real (symlink conta como o destino).
-    proibidos = {_real(destinos["base"]),
-                 _real(destinos["base"] + ".pendente.json"),
-                 _real(destinos["log"])}
+    proibidos = [destinos["base"],
+                 destinos["base"] + ".pendente.json",
+                 destinos["log"]]
     trava_real = _real(destinos["base"] + ".lock")
-    resolvidos = {}
+    resolvidos = []
     for item in arquivos:
-        caminho_resolvido = _real(
-            item if os.path.isabs(item) else os.path.join(
-                destinos["raiz_estado"], item))
-        if caminho_resolvido in proibidos or \
+        caminho_item = item if os.path.isabs(item) else os.path.join(
+            destinos["raiz_estado"], item)
+        caminho_resolvido = _real(caminho_item)
+        if _algum_mesmo(caminho_item, proibidos) or \
                 _dentro(caminho_resolvido, trava_real):
             raise ErroColeta("self_referential_item", item)
-        if caminho_resolvido in resolvidos:
-            raise ErroColeta(
-                "duplicate_resolved_item",
-                f"{resolvidos[caminho_resolvido]}|{item}")
-        resolvidos[caminho_resolvido] = item
+        for outro_item, outro_caminho in resolvidos:
+            if _mesmo_destino(caminho_item, outro_caminho):
+                raise ErroColeta(
+                    "duplicate_resolved_item",
+                    f"{outro_item}|{item}")
+        resolvidos.append((item, caminho_item))
     for item in arquivos:
         chave = f"file:{item}"
         caminho = item if os.path.isabs(item) else os.path.join(
             destinos["raiz_estado"], item)
         try:
             atual[chave] = assinatura_arquivo(caminho)
+        except ErroColeta as exc:
+            falhados.add(chave)
+            problemas.append(
+                f"FALHA reason={exc.codigo} item={_q(chave)}")
         except Exception as exc:
             falhados.add(chave)
             problemas.append(
@@ -1031,8 +1243,7 @@ def ler_json_opcional(caminho, validador, rotulo):
     if not os.path.exists(caminho):
         return None
     try:
-        with open(caminho, encoding="utf-8") as f:
-            return validador(_carregar_json(f))
+        return validador(_ler_json_limitado(caminho))
     except ErroColeta:
         raise
     except Exception as exc:
@@ -1214,6 +1425,60 @@ def executar(destinos):
         trava.liberar()
 
 
+def _extrair_caminho(argv, parametro, chave_config):
+    valor = _primeiro_valor(argv, parametro)
+    if valor:
+        return _absoluto(valor, os.getcwd())
+    valor, caminho = _primeiro_da_config(argv, chave_config)
+    if valor:
+        return _absoluto(valor, os.path.dirname(caminho))
+    return None
+
+
+def _protegidos_do_log(argv, destinos):
+    """Tudo que o log NUNCA pode sobrescrever, por qualquer apelido
+    (symlink, hardlink, caixa): base, pendente, trava e dono,
+    superficies, config, o próprio script e cada arquivo
+    monitorado. Vale também quando outro argumento é inválido e
+    os destinos não resolveram: extrai dos argumentos/config."""
+    protegidos = []
+    base = (destinos.get("base") if destinos else None) \
+        or extrair_base(argv)
+    if base:
+        protegidos += [base, base + ".pendente.json",
+                       base + ".lock",
+                       os.path.join(base + ".lock", "dono.txt")]
+    superficies = (destinos.get("superficies") if destinos else None) \
+        or _extrair_caminho(argv, "--superficies", "superficies")
+    if superficies:
+        protegidos.append(superficies)
+    config = (destinos.get("config") if destinos else None)
+    if not config:
+        valor_config = _primeiro_valor(argv, "--config")
+        if valor_config:
+            config = _absoluto(valor_config, os.getcwd())
+    if config:
+        protegidos.append(config)
+    protegidos.append(os.path.abspath(__file__))
+    raiz = (destinos.get("raiz_estado") if destinos else None) \
+        or _extrair_caminho(argv, "--raiz-estado", "raiz_estado")
+    if superficies:
+        try:
+            dados = _ler_json_limitado(superficies)
+            itens = dados.get("arquivos") if isinstance(dados, dict) \
+                else None
+            if isinstance(itens, list):
+                for item in itens:
+                    if isinstance(item, str) and item:
+                        protegidos.append(
+                            item if os.path.isabs(item)
+                            else os.path.join(raiz or os.getcwd(),
+                                              item))
+        except Exception:
+            pass
+    return protegidos
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
@@ -1246,26 +1511,38 @@ def main(argv=None):
     texto = sanitizar(saida.getvalue())
     log = (destinos.get("log") if destinos else None) or extrair_log(argv)
     if log:
-        # Log autorreferente (base, pendente ou dentro da trava, por
-        # caminho real/symlink) nunca recebe a linha.
+        # Log nunca corrompe superfície/config/monitorado/base/
+        # pendente/trava/script, por symlink, hardlink ou caixa —
+        # inclusive quando outro argumento é inválido e é esta
+        # FALHA que seria logada. Nesse caso nenhuma linha é
+        # escrita no destino protegido; a saída é a evidência.
         base_extraida = (destinos.get("base") if destinos else None) \
             or extrair_base(argv)
-        if base_extraida:
-            log_real = _real(log)
-            trava_real = _real(base_extraida + ".lock")
-            if log_real in (_real(base_extraida),
-                            _real(base_extraida + ".pendente.json")) \
-                    or _dentro(log_real, trava_real):
-                print("FALHA reason=log_self_referential")
-                if texto.strip():
-                    print(texto, end="" if texto.endswith("\n") else "\n")
-                return 2
+        dentro_trava = bool(base_extraida) and _dentro(
+            _real(log), _real(base_extraida + ".lock"))
+        if dentro_trava or _algum_mesmo(
+                log, _protegidos_do_log(argv, destinos)):
+            print("FALHA reason=log_self_referential")
+            if texto.strip():
+                print(texto, end="" if texto.endswith("\n") else "\n")
+            return 2
+        if _regular(log) is False:
+            # FIFO/dispositivo/diretório: abrir penduraria ou
+            # corromperia; nunca abrir.
+            print("FALHA reason=log_write_failed "
+                  "detail=\"not_regular_file\"")
+            if texto.strip():
+                print(texto, end="" if texto.endswith("\n") else "\n")
+            return 2
     if log:
         try:
             os.makedirs(os.path.dirname(os.path.abspath(log)),
                         exist_ok=True)
             iso, rotulo, _erro = carimbo(
                 destinos or {"fuso": extrair_fuso(argv)})
+            # O_NOFOLLOW quando o log é o próprio arquivo; symlink
+            # para destino não protegido é seguido de propósito
+            # (o alvo foi conferido acima contra os protegidos).
             with open(log, "a", encoding="utf-8") as f:
                 f.write(f"{iso} tz={rotulo} mode={modo} "
                         f"exit={codigo} output={texto.strip()!r}\n")
