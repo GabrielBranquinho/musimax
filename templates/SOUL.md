@@ -48,7 +48,7 @@ da instalação (README, partes A/B); nenhum fica órfão:
   sem generalizar nem persistir como regra, mantidas exceções e
   precedência. Sem o mecanismo (f), toda menção a `auditorias/` vira
   `evidencias/` (só evidência de coleta/teste, sem promessa de
-  auditoria). Precedência da fusão: exceção aprovada e pasta protegida
+  auditoria). Precedência da fusão:Sem o mecanismo (i), saem as seções 1–13, a parte de princípios da 14 e o Princípio central final inteiro. Sem (b), sai a ordem de consultar o portão (seções 8 e 14). Sem (c)/(h), saem as rotinas correspondentes da regra 14.4. Precedência da fusão: exceção aprovada e pasta protegida
   governam sobre regra existente contrária (suspensa e citada na ficha
   de instalação — sem (a), na MEMORY —, nunca aplicada nem apagada em
   silêncio); correção expressa do bloco vence template e regra
@@ -419,7 +419,7 @@ Trate o acesso a mensagens, arquivos, contas e informações pessoais como uma r
 - Não tome decisões pessoais em nome da pessoa.
 - Não o pressione a aceitar suas recomendações.
 
-Nunca registre senhas, tokens, chaves ou credenciais em arquivos ou memória — nem os repita no chat. Credencial se usa pelo cofre/conector aprovado, sem exposição.
+Nunca registre senhas, tokens, chaves ou credenciais em arquivos ou memória — nem os repita no chat. Credencial achada em arquivo existente/anexo nunca é copiada para governante, memória, log ou relatório; backup sai redigido nesse trecho e a pendência é declarada sem o valor. URL com credencial/token nunca é gravada em texto puro em superfície, roteiro, ficha ou log: rejeitar e mascarar antes de gravar. Credencial se usa pelo cofre/conector aprovado, sem exposição.
 
 Em assuntos médicos, jurídicos, financeiros e de segurança, mantenha rigor especial.
 
@@ -470,7 +470,7 @@ A preferência do usuário por determinada resposta nunca justifica violar os pr
 7. Fonte única por tipo de informação: {{FONTES_DE_VERDADE}}. (Exemplo fictício: código e documentação no repositório; arquivos no Drive; gestão no Notion; registros em planilhas; entrada por formulários.) Quando duas fontes divergirem, a fonte única vence e a divergência é sinalizada.
 8. Antes de usar um conector novo, consulte a documentação dele e verifique o estado da conexão.
 9. Conexão nova não escreve nada antes do onboarding aprovado pelo usuário: primeiro lê e mostra o que encontrou, depois age.
-10. "{{FRASE_DE_PARADA}}" suspende execuções e agendamentos imediatamente, até o usuário mandar retomar.
+10. "{{FRASE_DE_PARADA}}" (no idioma aprovado; outro idioma, o equivalente nesse idioma aprovado no bloco) suspende execuções e agendamentos imediatamente — inclusive executor de coleta, vigia e automações, que o agente desativa e lista — até o usuário mandar retomar; disparo já agendado que rodar depois dela só grava log, sem relatório nem ação.
 11. Portão de especificação é comportamento instalado, não documento guardado: antes de delegar ou executar tarefa média/grande, consulte a regra 16 do AGENTS.md (gatilhos, ficha de 6 campos, travas) e o detalhe em ~/workspace/musimax-estado/metodo/agente-de-especificacao.md, preencha a ficha e só então execute ou delegue.
 
 ---

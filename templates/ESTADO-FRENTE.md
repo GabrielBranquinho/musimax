@@ -21,7 +21,7 @@ renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma adicional") e
 de todos os arquivos governantes. Arquivo GOVERNANTE e monitorado:
 exemplo fictício é apagado na instalação, e quem escreve aqui
 restabelece a linha de base da coleta ao fim do ciclo. Apague este
-bloco de instrução da cópia instalada.
+bloco de instrução da cópia instalada. Sem o mecanismo (e), a seção de delta abaixo é removida inteira; sem (c), todo parágrafo de linha de base/restabelecimento é removido; sem (f), nenhuma menção a auditor sobra (autochecagem declarada); sem (d), delta registra correção aplicada no caso, sem regra nova.
 -->
 
 # Ficha da frente — {{NOME_DA_FRENTE}}
@@ -44,14 +44,17 @@ separada e resultado (ou "não auditado e pendente"; sem o mecanismo
 auditoria); estado antes × depois;
 pendências com dono e próxima ação; como desfazer. Item que não se aplica se
 marca "não se aplica" — nunca omissão silenciosa. Ao fim do ciclo,
-quem escreveu nesta ficha monitorada restabelece a linha de base da
-coleta (rodar o script e de novo esperando código 0, evidência na
-pasta de evidências: `auditorias/` com (f) aprovado, `evidencias/`
-sem (f)) — registro próprio não vira novidade para a pessoa. Depois
-da linha de base final da instalação, qualquer escrita nova nesta
-ficha repete esse restabelecimento antes do relatório; o veredito
-final do auditor mora na pasta de evidências (não monitorada), nunca
-só aqui depois da base final.
+quem escreveu nesta ficha monitorada restabelece só este item
+(`--restabelecer --proprio <item desta ficha>`, evidência na pasta de
+evidências: `auditorias/` com (f) aprovado, `evidencias/` sem (f)) —
+registro próprio não vira novidade e mudança externa simultânea
+continua novidade, nunca absorvida. Depois da base final da
+instalação, qualquer escrita nova nesta ficha repete esse
+restabelecimento antes do relatório; o veredito final (do auditor
+com (f); sem (f), a evidência de autochecagem do executor) mora na
+pasta de evidências (não monitorada), nunca só aqui depois da base
+final. Sem (c), este parágrafo é removido; sem (e), a seção de delta
+inteira é removida.
 
 ### {{DATA}} — instalação do MusiMax
 

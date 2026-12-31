@@ -58,7 +58,7 @@ superfícies, roteiro de coerência, script testado com base provisória,
 auditorias) → as rotinas aprovadas agendadas e conferidas na lista, no
 canal aprovado → automação pedida/colada construída, testada e registrada
 por completo → **linha de base final e teste de silêncio, depois da
-última escrita monitorada** → auditor separado confere a instalação Sem (f), vale o sem (f), mapa completo: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio. →
+última escrita monitorada** → auditor separado confere a instalação (sem o mecanismo (f): sem auditor, com o mapa de remoção do A1 aplicado e a evidência em `evidencias/`) →
 relatório final sem pergunta nova, no canal aprovado. O prompt completo, com os itens
 A1–A11, B1–B18 e o plano de fusão (parte C), está no
 [README](https://github.com/GabrielBranquinho/musimax) — ele é a fonte única do texto de instalação; este
@@ -107,8 +107,7 @@ O que esperar — e o que cobrar:
   todos os arquivos governantes sem remissão, nenhum exemplo fictício em
   arquivo governante e os de `metodo/` rotulados, precedência aplicada,
   regra 16 do portão se aprovada, backup contra o inventário,
-  preservação, destinos (incluindo roteiro de coerência), outbox com Fusão inclui inventário/backup/fusão também do estado existente (local atual e aprovado, índice, fichas, outbox e trava, superficies.json, roteiro, metodo/, scripts e base, auditorias/evidencias com o log, CONFIGs, Detail Files e agendamentos de mesmo nome com definição registrada), preservando/mesclando sem sobrescrever nem duplicar agendamento (mesmo nome é atualizado após o backup; silêncio contra definição existente diferente preserva a existente). subcampo parcial com destino fechado (B7 prazo sem objetivo registrado sem inventar objetivo; B15 sem conta mantém a seção e as regras respondidas, sem superficies/roteiro; pendência B8/B9 sub-subcampo a sub-subcampo sem descrição/dono/data inventados; primeira linha da MEMORY sem vírgula resíduo; IDENTITY existente × B2 em branco preserva traço/emoji no silêncio e substitui na resposta).
-  executor/versão/trava, script, agendamentos com canal e modo
+  preservação, destinos (incluindo roteiro de coerência), fusão com inventário/backup/fusão também do estado existente (local atual e aprovado, índice, fichas, outbox e trava, superficies.json, roteiro, metodo/, scripts e base, auditorias/evidencias com o log, CONFIGs, Detail Files e agendamentos de mesmo nome com definição registrada), preservando/mesclando sem sobrescrever nem duplicar agendamento (mesmo nome é atualizado após o backup; silêncio contra definição existente diferente preserva a existente), subcampo parcial com destino fechado (B7 prazo sem objetivo registrado sem inventar objetivo; B15 sem conta mantém a seção e as regras respondidas, sem superficies/roteiro; pendência B8/B9 sub-subcampo a sub-subcampo sem descrição/dono/data inventados; primeira linha da MEMORY sem vírgula resíduo; IDENTITY existente × B2 em branco preserva traço/emoji no silêncio e substitui na resposta), outbox com executor/versão/trava, script, agendamentos com canal e modo
   conferidos, automação com registro completo e teste de silêncio depois
   dela. Sem auditor
   disponível, o relatório diz "instalação não auditada e pendente de
@@ -159,8 +158,7 @@ Passo a passo:
    `templates/ESTADO-FRENTE.md` (mais `frentes/instalacao-musimax/`);
    Detail Files pela tabela fechada de Detail Files de slug fixo (trabalho B5, formacao B6, objetivos B7 objetivo ou prazo, projetos B8, como-aprende B10 respondido, estudos B11, financas B12, familia-saude-valores B13, equipamentos B14, conteudo-publico B15 qualquer subcampo mesmo sem conta, automacoes B17; ponteiro na seção da MEMORY e linha na lista final só onde o arquivo nasce; B1/B2/B3/B4/B9/B16/B18 não criam arquivo, por regra fechada); slug instalacao-musimax reservado antes das frentes; ordem fechada reservado → frentes B8 → automação B17 no mesmo espaço frentes/<slug>, colisão automação×frente ou com o reservado ganha sufixo -2, -3 com ficha separada; outbox em `~/workspace/musimax-estado/outbox.md` com trava órfã reivindicada por renomeação atômica para outbox.lock.recuperacao-<data-hora>-<executor>/, dono lido, superfície real conferida, transição gravada (INCERTO se não der para saber, CONFIRMADO/PENDENTE pela evidência) com executor de recuperação e versão anterior +1, leitura de volta e só então remoção da trava renomeada; `superficies.json` no formato
    `{"arquivos": ["frentes/<slug>/ESTADO.md", ...], "urls": ["https://...",
-   ...]}` — fichas + arquivo local de superfície registrada em `arquivos` (auditorias/, evidencias/, roteiro, índice, outbox
-   e estado-coleta.json nunca entram, exceto o arquivo de teste do executor durante o teste) e só URL pública sem credencial e
+   ...]}` — cobertura exata do passo 4f em `arquivos` (governantes, índice, fichas, outbox, roteiro, metodo/, Detail Files, CONFIGs, script, config, superficies.json, arquivo local de superfície registrada) (auditorias/, evidencias/, base, pendente, trava e log nunca entram, exceto o arquivo de teste do executor durante o teste) e só URL pública sem credencial e
    com host público em `urls`, que o script baixa sem credencial (URL com
    credencial embutida ou host privado/local ele rejeita como FALHA);
    superfície só com login fica só no roteiro; roteiro de coerência em
@@ -169,12 +167,12 @@ Passo a passo:
    `~/workspace/musimax-estado/scripts/coleta_estado.py` (primeira execução
    é teste e grava base provisória — "NOVIDADE novo item"/código 2 é
    esperado, não falha; a base final vem depois, no passo 7); pasta
-   pasta de evidências (`auditorias/` com (f); sem (f), `evidencias/`). Exemplo fictício nos docs copiados para `metodo/` fica
+   de evidências (`auditorias/` com (f); sem (f), `evidencias/`). Exemplo fictício nos docs copiados para `metodo/` fica
    rotulado como fictício; em arquivo governante (SOUL/IDENTITY/MEMORY/
    AGENTS/índice/ficha/outbox) apaga-se sempre. Mecanismo rejeitado no
    bloco não ganha destino; exceção rejeitada sai da lista em todos os
    arquivos governantes, com a contagem da lista final.
-5. **Agende as duas rotinas e confira na lista:** monitoramento diário no
+5. **Agende as duas rotinas e confira na lista:** (só as dos mecanismos aprovados: diária só com (c), mensal só com (h); sem (c), nenhum script/superficies/monitoramento; sem (h), nenhum roteiro/mensal) monitoramento diário no
    horário aprovado (padrão 21h) no seu fuso, nome
    `musimax-monitoramento-diario`, rodando o script primeiro (arquivo local
    + URL pública, sem credencial; decisão pelo código de saída: 0 =
@@ -203,7 +201,7 @@ Passo a passo:
    no prompt, neste guia e no método: depois da última escrita nos
    arquivos monitorados**, incluída a automação do passo 6 e o registro
    completo dela: rodar o script para restabelecer a base e outra vez
-   esperando SEM_NOVIDADE/código 0, evidência na pasta de evidências
+   esperando SEM_NOVIDADE/código 0, Coleta nunca absorve novidade antes do relatório: rodar a coleta, confirmar com `--confirmar-base` depois do registro e rodar outra vez esperando SEM_NOVIDADE/código 0; quem escreve em monitorado restabelece só o próprio item (`--restabelecer --proprio`), mudança externa simultânea continua novidade. evidência na pasta de evidências
    (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`).
    Depois deste passo, qualquer escrita em arquivo monitorado — correção
    do auditor, registro final na ficha — repete este passo antes do
@@ -211,7 +209,7 @@ Passo a passo:
 
 ## 4. Preencher os placeholders: cada um tem fonte ou padrão
 
-Os templates usam espaços marcados no formato `‹ASSIM›` (notação de exemplo sem chaves duplas). **Nenhum O zero de placeholder instalado é literal, sem exceção de notação: nenhum placeholder entre chaves duplas resta em arquivo instalado.
+Os templates usam espaços marcados no formato `{{ASSIM}}` (chaves duplas); `‹ASSIM›` é só a notação de exemplo usada nos documentos, nunca o placeholder do template. **Nenhum placeholder é órfão** e o zero de placeholder instalado é literal, sem exceção de notação: nenhum placeholder entre chaves duplas resta em arquivo instalado.
 placeholder é órfão:** no caminho principal, cada um é preenchido por uma
 destas fontes, nesta ordem — sua resposta no bloco único (partes A/B do
 prompt do README), o que já existia nos seus arquivos (lidos antes de
@@ -239,6 +237,7 @@ arquivo governante é apagado na instalação.
 | Automação desejada: objetivo, fonte, cadência, canal, limites, nunca fazer | B17 ou prompt colado; padrão A11 | Objetivo em branco = nenhuma construída; fonte em branco = só arquivos/acessos já conectados indicados; cadência em branco = manual, sem agendamento; canal em branco = chat da instalação; limites em branco = só leitura e rascunho; nunca fazer em branco = exceções aprovadas, pastas protegidas e nenhum efeito externo sem aprovação. Em branco por inteiro: nenhuma além das rotinas A8 |
 | Exceções permanentes | Padrão A2 (cada uma corrigível/rejeitável pelo número) + adicionais B18 | Lista final aprovada renumerada, com a contagem dela, mesmo texto em todos os arquivos governantes (SOUL/IDENTITY/MEMORY/AGENTS/índice/fichas/outbox/Detail Files/metodo), sem remissão. Padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico; nenhuma adicional, escrito assim |
 | Autonomia, frase de parada, rotinas, canal | Padrões A5/A8 | Leitura livre + reversível dentro do aprovado; "PARAR TUDO"; monitoramento diário 21h (coleta arquivo monitorado + URL pública, silêncio sem novidade) e auditoria mensal de coerência dia 1º 13h com roteiro — horários padrão aprovados e corrigíveis; canal padrão: chat da instalação |
+| Detail Files (`~/memory/topics/`) || Preservação e subcampos parciais | Parte C + B2/A3/A8 | Traço/emoji existentes preservados no silêncio e substituídos na resposta, um desfecho por subcampo; correção parcial de A1/A3/A7/A8 muda só o subcampo corrigido; canal fora do chat sem destino/acesso = pendência declarada, resumo no chat; sexta frente em diante ganha ficha sem truncar; mais de uma automação na ordem listada/colada; estado corrompido preservado em backup e mesclado só no válido; backup no mesmo dia ganha sufixo -2/-3; pasta protegida igual a destino = pendência, nada escrito dentro; credencial existente sai redigida no backup e nunca é copiada |
 | Detail Files (`~/memory/topics/`) | tabela fechada de Detail Files de slug fixo (trabalho B5, formacao B6, objetivos B7 objetivo ou prazo, projetos B8, como-aprende B10 respondido, estudos B11, financas B12, familia-saude-valores B13, equipamentos B14, conteudo-publico B15 qualquer subcampo mesmo sem conta, automacoes B17; ponteiro na seção da MEMORY e linha na lista final só onde o arquivo nasce; B1/B2/B3/B4/B9/B16/B18 não criam arquivo, por regra fechada) | Arquivo só é criado e listado na MEMORY se o tema tiver dado; ponteiro para arquivo inexistente e arquivo sem ponteiro são defeito |
 
 Na instalação manual, use esta mesma tabela como roteiro de preenchimento:

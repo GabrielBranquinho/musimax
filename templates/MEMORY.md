@@ -86,22 +86,12 @@ instalação — README, partes A/B; nenhum fica órfão):
      = "nenhuma conta registrada", nada em superficies.json/roteiro.
      Pendência B8/B9: "o que" em branco = "pendência sem descrição
      informada"; dono/aguardando em branco = "não informado"; data/
-     desde em branco = "data não informada", sem presumir. Primeira linha: segmento em branco
-     (nome, idade, cidade, idioma) sai junto com a vírgula dele e os
-     restantes são unidos por ", " — sem vírgula inicial, dupla ou
-     órfã; todos em branco = "Não informado.". Prazo do B7 sem
-     objetivo: objetivo "não informado" e prazo registrado como
-     "prazo informado sem objetivo: <prazo> — não vira objetivo".
-     B15 sem conta com outro subcampo respondido: seção fica, contas
-     = "nenhuma conta registrada", nada em superficies.json/roteiro.
-     Pendência B8/B9: "o que" em branco = "pendência sem descrição
-     informada"; dono/aguardando em branco = "não informado"; data/
      desde em branco = "data não informada", sem presumir.
   7. {{EXCECOES_APROVADAS}} é a lista final aprovada (A2/B18 renumerada,
      com a contagem dela), {{CANAL_DAS_ROTINAS}} o canal aprovado
      (padrão: chat da instalação). Caminho e horário citados são padrões
      aprovados: corrigido no bloco, substitui todas as ocorrências.
-     Automação vigente registrada aqui tem registro completo: ficha,
+     Automação vigente registrada aqui tem registro completo: Canal fora do chat só com destino e acesso coletados no bloco, registrados no índice/CONFIG, nunca como fato de memória. Automação vigente registrada aqui tem registro completo: ficha,
      automacoes/<slug>/CONFIG.md, agendamento musimax-automacao-<slug>
      conferido ou pendência declarada, superficies.json e roteiro.
 
@@ -143,7 +133,6 @@ Detalhes em Detail Files (arquivos de tema, listados no fim); abrir o tema antes
 
 Detalhes em `~/memory/topics/como-aprende.md` (linha só existe se B10 tiver sido respondido e o arquivo tiver sido criado; B10 em branco vale o A10 sem arquivo — omita esta linha).
 
-Detalhes em `~/memory/topics/como-aprende.md` (linha só existe se B10 tiver sido respondido e o arquivo tiver sido criado; B10 em branco vale o A10 sem arquivo — omita esta linha).
 
 ## Formação e trajetória
 
@@ -155,7 +144,6 @@ Detalhes em `~/memory/topics/como-aprende.md` (linha só existe se B10 tiver sid
 
 Detalhes em `~/memory/topics/formacao.md` (linha só existe se B6 tiver dado e o arquivo tiver sido criado; sem dado, omita esta linha).
 
-Detalhes em `~/memory/topics/formacao.md` (linha só existe se B6 tiver dado e o arquivo tiver sido criado; sem dado, omita esta linha).
 
 *(Exemplo fictício: Bacharelado em Design Gráfico (universidade fictícia, 2016–2020). Formação em motion design por cursos livres e prática em projetos próprios, sem diploma na área — não atribuir especialização formal. Trajetória: agência por 4 anos, estúdio próprio desde 2024.)*
 
@@ -215,7 +203,6 @@ Detalhes em `~/memory/topics/financas.md` (linha só existe se B12 tiver dado e 
 
 Detalhes em `~/memory/topics/familia-saude-valores.md` (linha só existe se B13 tiver dado em qualquer subcampo e o arquivo tiver sido criado; B13 em branco apaga esta seção e este ponteiro).
 
-Detalhes em `~/memory/topics/familia-saude-valores.md` (linha só existe se B13 tiver dado em qualquer subcampo e o arquivo tiver sido criado; B13 em branco apaga esta seção e este ponteiro).
 
 *(Exemplo fictício: Mora sozinha em Curitiba; família em outra cidade, visita mensal. Treina 3x por semana de manhã; não marcar compromisso nesse horário sem perguntar. Nenhum detalhe de saúde registrado além da rotina de treino e sono.)*
 
@@ -223,15 +210,14 @@ Detalhes em `~/memory/topics/familia-saude-valores.md` (linha só existe se B13 
 
 {{EQUIPAMENTOS_RELEVANTES: computador, celular e limitações que afetam o que o agente pode propor.}}
 
-{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário no horário aprovado (padrão 21h) no fuso acima (agendamento musimax-monitoramento-diario; script de coleta no local de estado aprovado primeiro, coletando arquivo local e URL pública sem credencial; decisão pelo código de saída — 0 silêncio para a pessoa, 2 novidade/falha vira uma mensagem com resumo do dia junto; canal aprovado {{CANAL_DAS_ROTINAS}} (padrão: chat da instalação); comando exato do script com destinos aprovados por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; destino corrigido no B16 muda o parâmetro e é testado executando no destino novo); todo disparo grava linha no log silencioso coleta-disparos.log na pasta de evidências (data/hora, código, saída, inclusive código 0); comando exato do script com destinos aprovados por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; destino corrigido no B16 muda o parâmetro e é testado executando no destino novo); todo disparo grava linha no log silencioso coleta-disparos.log na pasta de evidências (data/hora, código, saída, inclusive código 0); modo registrado: executor agendado musimax-coleta-diaria conferido por teste (dispara no horário sem acordar o agente, comando exato do script, código 0 não acorda ninguém, código 2 entrega a saída integral ao agente) ou "executor instalado, conferência pendente" com a rotina de despertar musimax-monitoramento-diario rodando 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registrar a evidência de promoção, remover o agendamento de despertar e deixar musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script e reporta a falha do executor), ou "executor instalado, conferência pendente" com a rotina de despertar musimax-monitoramento-diario rodando 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registrar a evidência de promoção, remover o agendamento de despertar e deixar musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script e reporta a falha do executor), ou despertar curto no horário sem mensagem quando não há novidade — nunca "zero tokens" absoluto; depois de reportar e registrar o delta próprio, a rotina restabelece a linha de base antes de encerrar, para mudança do próprio agente não virar novidade) e auditoria mensal de coerência no dia/horário aprovados (padrão dia 1º às 13h) (agendamento musimax-auditoria-coerencia-mensal, roteiro em ~/workspace/musimax-estado/coerencia/ROTEIRO.md, registro na pasta de evidências — auditorias/ com (f) aprovado, evidencias/ sem (f)); superfície só com login não é coletada pelo script, fica no roteiro para leitura na auditoria mensal; mais a automação de B17 se construída com evidência na ficha dela; rotina/automação pendente ou bloqueada se declara com o bloqueio exato, nunca como de pé.}}
+{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário no horário aprovado (padrão 21h) no fuso acima (agendamento musimax-monitoramento-diario; script de coleta no local de estado aprovado primeiro, coletando arquivo local e URL pública sem credencial; decisão pelo código de saída — 0 silêncio para a pessoa, 2 novidade/falha vira uma mensagem com resumo do dia junto; canal aprovado {{CANAL_DAS_ROTINAS}} (padrão: chat da instalação); comando exato do script com destinos aprovados por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; destino corrigido no B16 muda o parâmetro e é testado executando no destino novo); todo disparo grava linha no log silencioso coleta-disparos.log na pasta de evidências (data/hora, código, saída, inclusive código 0); modo registrado: executor agendado musimax-coleta-diaria conferido por teste (dispara no horário sem acordar o agente, comando exato do script, código 0 não acorda ninguém, código 2 entrega a saída integral ao agente) ou "executor instalado, conferência pendente" com a rotina de despertar musimax-monitoramento-diario rodando 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registrar a evidência de promoção, remover o agendamento de despertar e deixar musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script e reporta a falha do executor), ou despertar curto no horário sem mensagem quando não há novidade — nunca "zero tokens" absoluto; depois de reportar e registrar o delta próprio, a rotina restabelece a linha de base antes de encerrar, para mudança do próprio agente não virar novidade) e auditoria mensal de coerência no dia/horário aprovados (padrão dia 1º às 13h) (agendamento musimax-auditoria-coerencia-mensal, roteiro em ~/workspace/musimax-estado/coerencia/ROTEIRO.md, registro na pasta de evidências — auditorias/ com (f) aprovado, evidencias/ sem (f)); superfície só com login não é coletada pelo script, fica no roteiro para leitura na auditoria mensal; mais a automação de B17 se construída com evidência na ficha dela; rotina/automação pendente ou bloqueada se declara com o bloqueio exato, nunca como de pé.}}
 
-Limites permanentes — sempre decisão sua, exceções permanentes aprovadas: {{EXCECOES_APROVADAS}} (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — corrigida ou rejeitada pelo número no bloco, vale a lista final renumerada, com a contagem dela). Adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional, escrito assim). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada, escrito assim). O mesmo texto em todos os arquivos governantes, sem remissão no lugar do texto. Frase de parada: "{{FRASE_DE_PARADA}}" (padrão no idioma aprovado: PARAR TUDO; em inglês, STOP EVERYTHING) suspende execuções e agendamentos.
+Limites permanentes — sempre decisão sua, exceções permanentes aprovadas: {{EXCECOES_APROVADAS}} (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — corrigida ou rejeitada pelo número no bloco, vale a lista final renumerada, com a contagem dela). Adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional, escrito assim). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada, escrito assim). O mesmo texto em todos os arquivos governantes, sem remissão no lugar do texto. Frase de parada: "{{FRASE_DE_PARADA}}" (no idioma aprovado: português PARAR TUDO, inglês STOP EVERYTHING, outro idioma o equivalente aprovado no bloco) suspende execuções e agendamentos, inclusive executor, vigia e automações.
 
 {{FONTES_DE_VERDADE: onde mora cada tipo de informação — código, arquivos, gestão, registros, entrada. Divergência entre fontes se resolve pela fonte única e é sinalizada.}}
 
 Detalhes em `~/memory/topics/equipamentos.md` (linha só existe se B14 tiver dado — equipamento ou limitação — e o arquivo tiver sido criado; sem dado, omita esta linha).
 
-Detalhes em `~/memory/topics/equipamentos.md` (linha só existe se B14 tiver dado — equipamento ou limitação — e o arquivo tiver sido criado; sem dado, omita esta linha).
 
 Detalhes em `~/memory/topics/automacoes.md` (linha só existe se houver automação construída ou rotina vigente registrada e o arquivo tiver sido criado; senão, omita esta linha).
 

@@ -2,155 +2,235 @@
 """Coleta mecânica do MusiMax — script na frente do agente.
 
 PT: confere, sem julgamento, se os itens de superficies.json mudaram desde
-a última coleta. Arquivo local: sha256 do conteúdo. URL pública
-(http/https, sem credencial embutida, host público): baixa o corpo sem
-login e assina status HTTP de sucesso + tamanho lido + sha256 do corpo +
-URL final após redirecionamentos validados + truncado sim/não.
+a linha de base confirmada. Arquivo local: sha256 do conteúdo. URL pública
+(http/https, sem credencial embutida, sem token/segredo na query, host
+público): baixa o corpo sem login e assina status HTTP de sucesso +
+tamanho lido + sha256 do corpo + URL final mascarada após
+redirecionamentos validados + truncado sim/não.
 
 EN: mechanically checks whether the items in superficies.json changed
-since the last collection. Local file: content sha256. Public URL
-(http/https, no embedded credential, public host): fetches the body with
-no login and signs success HTTP status + bytes read + body sha256 + final
-URL after validated redirects + truncated yes/no.
+since the confirmed baseline. Local file: content sha256. Public URL
+(http/https, no embedded credential, no token/secret in the query,
+public host): fetches the body with no login and signs success HTTP
+status + bytes read + body sha256 + masked final URL after validated
+redirects + truncated yes/no.
 
 Protocolo de saída (tokens técnicos, iguais em qualquer idioma da
 instalação — a decisão é pelo CÓDIGO, nunca pelo texto):
-- código 0, uma linha "SEM_NOVIDADE": conferiu e nada mudou.
+- código 0, "SEM_NOVIDADE": conferiu e nada mudou contra a base.
+- código 0, "BASE_CONFIRMADA" / "BASE_RESTABELECIDA": a base foi
+  gravada pelo modo de confirmação/restabelecimento (abaixo).
 - código 2, uma linha "NOVIDADE ..." ou "FALHA ..." por item: mudou, é
   item novo/removido, ou a leitura não aconteceu. Falha nunca vira
-  "tudo bem" por omissão, e a linha de base do item que falhou é
-  preservada, para a falha continuar sendo reportada até ser resolvida.
-- Nenhum outro código de saída: configuração ou linha de base
-  estruturalmente errada, exceção inesperada e falha ao gravar a base
-  também saem como "FALHA ..." com código 2, sem traceback.
+  "tudo bem" por omissão.
+- Nenhum outro código de saída: argumento/config inválido, JSON
+  estruturalmente errado, exceção inesperada e falha ao gravar
+  base/log também saem como "FALHA ..." com código 2, sem traceback.
 
-Validação de entrada (tudo que não passa é FALHA código 2):
-- superficies.json precisa ser um objeto JSON com no máximo as chaves
-  "arquivos" e "urls", cada uma uma lista de textos não vazios. Outro
-  formato (lista no topo, texto no lugar da lista, número, null, chave
-  desconhecida) é rejeitado sem gravar linha de base nova.
-- estado-coleta.json (linha de base), se existir, precisa ser um objeto
-  JSON texto->texto. Ilegível ou estruturalmente errado: FALHA e o
-  arquivo NÃO é sobrescrito (a evidência fica; quem corrige é o agente).
-- URL com credencial embutida (usuario:senha@host) é rejeitada sem
-  baixar nada e sem imprimir a credencial: a saída e a chave da base
-  usam a URL mascarada (***@host). Host privado/local é rejeitado:
-  localhost, *.localhost, *.local, IP privado, de loopback, link-local,
-  reservado, multicast ou não especificado — inclusive quando o nome
-  resolve para um desses endereços e inclusive em cada
-  redirecionamento. Coleta é só de superfície pública.
-- Erro HTTP (4xx/5xx), DNS, timeout e esquema que não é http/https são
-  FALHA do item, com a base anterior do item preservada.
-
-Custo honesto, sem absoluto: este script sozinho não acorda nem deixa de
-acordar agente nenhum. O modo "executor conferido" só existe com o executor
-agendado musimax-coleta-diaria definido no método (disparo no horário
-aprovado, comando exato com destinos por parâmetro/config, código 2
-entrega a saída integral ao agente, código 0 não acorda ninguém, teste
-registrado ou log silencioso coleta-disparos.log do primeiro disparo
-agendado promovendo o modo e removendo a rotina de despertar
-temporária, deixando musimax-coleta-diaria como agendamento vigente
-único do monitoramento diário). Sem esse executor
-conferido, a rotina diária acorda o agente no horário, ele roda este
-script primeiro e, com código 0, encerra sem mensagem para a pessoa —
-custo mínimo de um despertar curto, nunca "zero tokens" absoluto.
+A base NUNCA absorve novidade antes do relatório (três modos):
+- coleta (padrão, sem flag): só compara. Havendo novidade/falha, grava
+  a assinatura atual no arquivo pendente (<base>.pendente.json, ao lado
+  da base) e sai código 2 SEM tocar a base — se o agente cair antes de
+  reportar, a próxima coleta repete a novidade, não cala.
+- --confirmar-base: depois de reportar, o agente roda este modo; ele
+  recoleta e só promove a base se a assinatura atual ainda for igual
+  à pendente e não houver falha. Mudou de novo no meio: código 2,
+  pendente atualizado, base intacta. Sucesso: "BASE_CONFIRMADA" 0.
+- --restabelecer --proprio <item> [--proprio <item> ...]: quem escreveu
+  num arquivo monitorado restabelece SÓ os itens que declara ter
+  escrito (o item exatamente como está em "arquivos"). Mudança
+  externa em qualquer outro item continua NOVIDADE código 2 e NÃO é
+  absorvida. Sucesso só com itens próprios: "BASE_RESTABELECIDA" 0.
+  Limite declarado: dentro de um item declarado próprio, o script não
+  distingue byte do agente de byte externo simultâneo — por isso o
+  restabelecimento é imediato após a escrita e a leitura de volta.
 
 Destinos configuráveis por parâmetro/config (nunca presos ao padrão):
---superficies <superficies.json aprovado> --base <estado-coleta.json
-aprovado> --raiz-estado <local de estado aprovado> --log <pasta de
-evidências aprovada>/coleta-disparos.log, ou --config
-<coleta-config.json> com as chaves superficies/base/raiz_estado/log
-(parâmetro vence config; config ilegível ou chave desconhecida é
-FALHA código 2). Sem parâmetro/config, valem os padrões relativos à
-pasta do script. Corrigir só o superficies.json ou só o local de
-estado muda o parâmetro correspondente no comando aprovado — e a
-propagação se testa executando o script no destino corrigido.
-Caminhos relativos em "arquivos" resolvem contra --raiz-estado.
-Com --log, todo disparo acrescenta uma linha ao log silencioso
-(data/hora local ISO, código de saída e saída integral), inclusive
-no código 0 em que nenhum agente acorda: é esse log a evidência que
-promove o executor em conferência pendente a conferido. Falha ao
-gravar o log é FALHA código 2 (a evidência não pode sumir em
-silêncio). Argumento desconhecido/inválido também é FALHA código 2,
-sem traceback e sem outro código de saída.
+--superficies, --base, --raiz-estado, --log, --fuso <IANA>, ou
+--config <coleta-config.json> com as chaves superficies/base/
+raiz_estado/log/fuso (parâmetro vence config). A instalação CRIA o
+coleta-config.json aprovado e o comando exato aprovado usa caminhos
+ABSOLUTOS. Regra de caminho relativo, fechada: valor relativo na
+config resolve contra a pasta do arquivo de config; parâmetro
+relativo resolve contra a pasta de trabalho do executor (por isso o
+comando aprovado é absoluto); caminho relativo em "arquivos" resolve
+contra --raiz-estado. Corrigir no bloco qualquer destino — script,
+superficies, base, log, config, pasta de evidências, raiz — muda o
+parâmetro/config correspondente em comando, agendamento, índice,
+regras e docs, e a propagação se testa executando no destino novo.
+
+Log de todo disparo: com --log ou log na config, TODO disparo
+acrescenta uma linha ao log (data/hora no --fuso aprovado, modo,
+código, saída integral mascarada), inclusive código 0, erro de
+argumento e erro de config — o destino do log é extraído dos
+argumentos/config mesmo quando outro argumento é inválido, e a pasta
+do log é criada se não existir. Três casos em que nenhuma linha pode
+existir, declarados: (1) nenhum destino de log foi dado nem é
+extraível (sem --log e config ausente/ilegível sem log); (2) --log sem
+valor; (3) log em destino sem permissão de escrita. Nesses casos a
+saída é "FALHA ..." código 2 (a falha acorda o agente; silêncio falso
+nunca) e é ela a evidência. Fuso inválido também é FALHA código 2,
+com a linha de log carimbada em UTC e o fuso inválido nomeado.
+
+Concorrência: a trava é o diretório <base>.lock/ ao lado da base
+(criação atômica, dono.txt com pid/modo/data-hora). Disparo que
+encontra a trava sai FALHA código 2 sem tocar base/pendente — nunca
+duas coletas gravando ao mesmo tempo. Trava com mais de 15 minutos é
+declarada obsoleta na FALHA, mas NÃO é roubada pelo script: quem
+recupera é o agente, conferindo se há coleta viva. Gravação de
+base/pendente usa arquivo temporário único na mesma pasta + rename
+atômico, nunca um .tmp fixo compartilhado.
+
+Credencial/token nunca em texto puro: URL com usuário:senha@ ou com
+parâmetro sensível na query (token, access_token, api_key, secret,
+password, signature e afins) é rejeitada como FALHA sem baixar nada;
+saída, log, chave da base e URL final são mascarados (***@host,
+token=***) antes de qualquer gravação. O agente também nunca grava
+URL assim em superficies.json/roteiro/ficha: rejeita e mascara antes
+de gravar (regra nos arquivos governantes).
+
+Validação de entrada (tudo que não passa é FALHA código 2):
+- superficies.json: objeto JSON com no máximo "arquivos" e "urls",
+  cada uma lista de textos não vazios. Outro formato é rejeitado sem
+  gravar base nova.
+- linha de base/pendente, se existir: objeto JSON texto->texto
+  (pendente: {"atual": {...}, "removidos": [...]}). Ilegível ou
+  estruturalmente errado: FALHA e o arquivo NÃO é sobrescrito.
+- host privado/local rejeitado: localhost, *.localhost, *.local, IP
+  privado/loopback/link-local/reservado/multicast/não especificado,
+  inclusive resolvido por DNS e em cada redirecionamento.
+- erro HTTP (4xx/5xx), DNS, timeout e esquema não-http são FALHA do
+  item, com a base anterior do item preservada.
+
+Custo honesto, sem absoluto: este script sozinho não acorda nem deixa
+de acordar agente nenhum. O modo "executor conferido" só existe com o
+executor agendado musimax-coleta-diaria definido no método (disparo
+no horário aprovado sem acordar o agente, comando exato aprovado,
+código 0 não acorda ninguém, código 2 entrega a saída integral ao
+agente, teste negativo e positivo com espera/timeout e evidência, ou
+log do primeiro disparo agendado promovendo o modo e removendo a
+rotina de despertar temporária). Sem esse executor conferido, a
+rotina diária acorda o agente no horário, ele roda este script
+primeiro e, com código 0, encerra sem mensagem — custo mínimo de um
+despertar curto, nunca "zero tokens" absoluto. A frase de parada
+aprovada suspende execuções e agendamentos pelo agente (desativa
+coleta-diaria/vigia/automações); o script não conhece a frase — se um
+disparo já agendado rodar depois dela, a linha fica no log e nenhum
+relatório/ação sai dele até a pessoa mandar retomar.
 
 Como usar (instalação): copie para o scripts/ do local de estado
 aprovado (padrão ~/workspace/musimax-estado/scripts/coleta_estado.py;
-caminho corrigido no bloco substitui o padrão), crie superficies.json
-no local de estado no formato
-{"arquivos": ["caminho/relativo-ao-local-de-estado-ou-absoluto", ...],
- "urls": ["https://pagina-publica...", ...]}
-Ordem canônica da linha de base (a mesma no prompt, no guia e no
-método): a primeira execução durante a instalação é só teste do script
-e grava uma base PROVISÓRIA (item sem base sai "NOVIDADE novo item
-monitorado" código 2 — esperado, não falha). A base FINAL é gravada no
-passo 6.5, DEPOIS da última escrita nos arquivos monitorados (fichas e
-URLs registradas), incluídas a automação do passo 6 e o registro
-completo dela; em seguida roda-se outra vez esperando SEM_NOVIDADE
-código 0 (teste de silêncio). Quem escreve num arquivo monitorado
-depois disso (o próprio agente registrando delta, a rotina diária, a
-auditoria mensal) restabelece a base ao fim do ciclo do mesmo jeito —
-rodar, rodar de novo esperando código 0, evidência na pasta de evidências (auditorias/ com o mecanismo (f); sem (f), evidencias/) —
-para a mudança do próprio agente nunca acordar a pessoa como novidade.
+destino corrigido substitui o padrão), crie superficies.json e
+coleta-config.json no local aprovado. Ordem canônica da linha de base
+(a mesma no prompt, no guia e no método): a primeira coleta é teste
+(item sem base sai NOVIDADE código 2, esperado) seguida de
+--confirmar-base (base PROVISÓRIA) e de uma coleta SEM_NOVIDADE 0. A
+base FINAL é confirmada no passo 6.5, depois da última escrita nos
+arquivos monitorados, incluída a automação, e conferida por coleta
+SEM_NOVIDADE 0. Quem escreve em monitorado depois restabelece só o
+próprio item (--restabelecer --proprio) ao fim do ciclo; a rotina que
+reporta novidade confirma a base (--confirmar-base) depois do
+relatório e do registro próprio, e roda a coleta de novo esperando 0.
 
 Limites honestos (o que este script NÃO coleta):
 - Só o corpo que o servidor devolve sem login. Comentário, número ou
-  estado atrás de login, dentro de aplicativo ou renderizado por
-  JavaScript no navegador NÃO está nesse corpo; superfície assim entra
-  no roteiro de coerência como "não coletável automaticamente" e é lida
-  pelo agente na auditoria mensal, com o acesso que ele tiver — nunca
-  declarada conferida sem leitura.
-- Hash detecta mudança de byte, não significado: página dinâmica
-  (contador, anúncio, horário embutido) pode mudar a cada coleta e
+  estado atrás de login ou renderizado por JavaScript NÃO está nesse
+  corpo; superfície assim entra no roteiro como "não coletável
+  automaticamente" e é lida pelo agente na auditoria mensal.
+- Hash detecta mudança de byte, não significado: página dinâmica pode
   gerar NOVIDADE frequente. Quem julga é o agente, quando chamado.
 - Corpo lido até 5.000.000 de bytes por URL; acima disso a assinatura
   cobre esse prefixo e marca truncado=sim.
-- A checagem de host público resolve o nome e valida os endereços, e
-  valida cada redirecionamento; ela não é uma garantia contra um
-  servidor que muda a resposta entre a resolução e a conexão
-  (rebinding com TTL zero) — por isso a coleta é só de URL que a pessoa
-  registrou como superfície pública dela, nunca de URL de terceiro
-  colada sem conferência.
-- Só biblioteca padrão do Python 3; nenhuma credencial é lida, enviada
-  ou guardada; nenhum dado pessoal.
+- A checagem de host público resolve o nome e valida cada
+  redirecionamento; não é garantia contra rebinding com TTL zero —
+  coleta é só de URL que a pessoa registrou como superfície pública.
+- Só biblioteca padrão do Python 3; nenhuma credencial é lida,
+  enviada ou guardada; nenhum dado pessoal.
 """
 
+import contextlib
 import datetime
 import hashlib
+import io
 import ipaddress
 import json
 import os
+import re
 import socket
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-ESTADO_DIR = os.path.dirname(BASE)
-SUPERFICIES = os.path.join(ESTADO_DIR, "superficies.json")
-LINHA_DE_BASE = os.path.join(BASE, "estado-coleta.json")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ESTADO_DIR = os.path.dirname(BASE_DIR)
+SUPERFICIES_PADRAO = os.path.join(ESTADO_DIR, "superficies.json")
+BASE_PADRAO = os.path.join(BASE_DIR, "estado-coleta.json")
 LIMITE_BYTES_URL = 5_000_000
 TIMEOUT_SEGUNDOS = 15
-CHAVES_CONFIG = {"arquivos", "urls"}
+TRAVA_OBSOLETA_SEGUNDOS = 900
+CHAVES_SUPERFICIES = {"arquivos", "urls"}
+CHAVES_CONFIG = {"superficies", "base", "raiz_estado", "log", "fuso"}
+PARAMETROS_VALOR = {"--superficies": "superficies", "--base": "base",
+                    "--raiz-estado": "raiz_estado", "--log": "log",
+                    "--fuso": "fuso", "--config": "config",
+                    "--proprio": "proprio"}
+PARAMETROS_FLAG = {"--confirmar-base": "confirmar",
+                   "--restabelecer": "restabelecer"}
+_SENSIVEL = re.compile(
+    r"(token|secret|password|passwd|api[_-]?key|access[_-]?key|"
+    r"signature|credential|authorization|session|cookie|private[_-]?key)",
+    re.IGNORECASE)
+_PADRAO_SEGREDO = re.compile(
+    r"((?:token|access_token|refresh_token|id_token|api[_-]?key|secret|"
+    r"client_secret|password|passwd|signature|auth|session|cookie)"
+    r"\s*[=:]\s*)[^\s&;\"']+", re.IGNORECASE)
+
+
+def _chave_sensivel(nome):
+    return bool(_SENSIVEL.search(nome or ""))
 
 
 def mascarar_url(url):
-    """URL sem credencial embutida, para saída e chave da base."""
+    """URL sem credencial/token, para saída, log e chave da base."""
     try:
         partes = urllib.parse.urlsplit(url)
     except Exception:
         return "<url ilegível>"
+    netloc = partes.netloc
     if partes.username or partes.password:
         host = partes.hostname or ""
         if ":" in host and not host.startswith("["):
             host = f"[{host}]"
-        porta = f":{partes.port}" if partes.port else ""
+        try:
+            porta = f":{partes.port}" if partes.port else ""
+        except ValueError:
+            porta = ""
         netloc = f"***@{host}{porta}"
-        return urllib.parse.urlunsplit(
-            (partes.scheme, netloc, partes.path, partes.query, partes.fragment)
-        )
-    return url
+    query = partes.query
+    if query:
+        pares = []
+        for par in query.split("&"):
+            if "=" in par:
+                nome, valor = par.split("=", 1)
+                if _chave_sensivel(urllib.parse.unquote_plus(nome)):
+                    valor = "***"
+                pares.append(f"{nome}={valor}")
+            else:
+                pares.append(par)
+        query = "&".join(pares)
+    fragmento = _PADRAO_SEGREDO.sub(r"\1***", partes.fragment or "")
+    return urllib.parse.urlunsplit(
+        (partes.scheme, netloc, partes.path, query, fragmento))
+
+
+def sanitizar(texto):
+    """Mascara credencial/token em qualquer texto antes de imprimir/gravar."""
+    texto = str(texto)
+    texto = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^/@\s]+@",
+                   r"\1***@", texto)
+    return _PADRAO_SEGREDO.sub(r"\1***", texto)
 
 
 def host_publico(host):
@@ -158,11 +238,11 @@ def host_publico(host):
     if not host:
         return False
     nome = host.rstrip(".").lower()
-    if nome == "localhost" or nome.endswith(".localhost") or nome.endswith(".local"):
+    if nome == "localhost" or nome.endswith(".localhost") \
+            or nome.endswith(".local"):
         return False
     try:
-        ip = ipaddress.ip_address(nome)
-        return ip.is_global
+        return ipaddress.ip_address(nome).is_global
     except ValueError:
         pass
     try:
@@ -172,9 +252,8 @@ def host_publico(host):
     if not infos:
         return False
     for info in infos:
-        endereco = info[4][0]
         try:
-            if not ipaddress.ip_address(endereco).is_global:
+            if not ipaddress.ip_address(info[4][0]).is_global:
                 return False
         except ValueError:
             return False
@@ -187,7 +266,14 @@ def validar_url(url):
     if partes.scheme not in ("http", "https"):
         raise ValueError("esquema não é http/https; coleta é só de URL pública")
     if partes.username or partes.password:
-        raise ValueError("URL com credencial embutida rejeitada; coleta é sem credencial")
+        raise ValueError(
+            "URL com credencial embutida rejeitada; coleta é sem credencial")
+    for nome, _valor in urllib.parse.parse_qsl(partes.query,
+                                               keep_blank_values=True):
+        if _chave_sensivel(nome):
+            raise ValueError(
+                "URL com token/segredo na query rejeitada; "
+                "coleta é sem credencial")
     if not partes.hostname:
         raise ValueError("URL sem host; coleta é só de URL pública")
     try:
@@ -195,7 +281,9 @@ def validar_url(url):
     except ValueError:
         raise ValueError("porta inválida na URL")
     if not host_publico(partes.hostname):
-        raise ValueError("host privado/local ou não resolvido para endereço público; rejeitado")
+        raise ValueError(
+            "host privado/local ou não resolvido para endereço público; "
+            "rejeitado")
 
 
 class RedirecionamentoValidado(urllib.request.HTTPRedirectHandler):
@@ -217,31 +305,26 @@ def assinatura_arquivo(caminho):
 def assinatura_url(url):
     validar_url(url)
     pedido = urllib.request.Request(
-        url, headers={"User-Agent": "MusiMax-coleta/1.0 (monitoramento do dono)"}
-    )
+        url, headers={"User-Agent": "MusiMax-coleta/1.0 (monitoramento do dono)"})
     abridor = urllib.request.build_opener(RedirecionamentoValidado)
     with abridor.open(pedido, timeout=TIMEOUT_SEGUNDOS) as resposta:
         validar_url(resposta.geturl())
         corpo = resposta.read(LIMITE_BYTES_URL + 1)
         truncado = len(corpo) > LIMITE_BYTES_URL
         corpo = corpo[:LIMITE_BYTES_URL]
-        return (
-            f"status={resposta.status} tamanho={len(corpo)} "
-            f"sha256={hashlib.sha256(corpo).hexdigest()} "
-            f"url_final={mascarar_url(resposta.geturl())} "
-            f"truncado={'sim' if truncado else 'nao'}"
-        )
+        return (f"status={resposta.status} tamanho={len(corpo)} "
+                f"sha256={hashlib.sha256(corpo).hexdigest()} "
+                f"url_final={mascarar_url(resposta.geturl())} "
+                f"truncado={'sim' if truncado else 'nao'}")
 
 
-def validar_config(config):
-    """Devolve (arquivos, urls) ou levanta ValueError com o motivo."""
+def validar_superficies(config):
     if not isinstance(config, dict):
         raise ValueError("superficies.json precisa ser um objeto JSON")
-    desconhecidas = sorted(set(config) - CHAVES_CONFIG)
+    desconhecidas = sorted(set(config) - CHAVES_SUPERFICIES)
     if desconhecidas:
-        raise ValueError(
-            "superficies.json com chave desconhecida: " + ", ".join(desconhecidas)
-        )
+        raise ValueError("superficies.json com chave desconhecida: "
+                         + ", ".join(desconhecidas))
     listas = {}
     for chave in ("arquivos", "urls"):
         valor = config.get(chave, [])
@@ -250,9 +333,9 @@ def validar_config(config):
         for item in valor:
             if not isinstance(item, str) or not item.strip():
                 raise ValueError(
-                    f"superficies.json: item de '{chave}' precisa ser texto não vazio"
-                )
-        listas[chave] = list(dict.fromkeys(valor))  # duplicata vira um item só
+                    f"superficies.json: item de '{chave}' precisa ser "
+                    "texto não vazio")
+        listas[chave] = list(dict.fromkeys(valor))
     return listas["arquivos"], listas["urls"]
 
 
@@ -265,145 +348,438 @@ def validar_base(anterior):
     return anterior
 
 
-CHAVES_CONFIG_ARQUIVO = {"superficies", "base", "raiz_estado", "log"}
-PARAMETROS = {"--superficies": "superficies", "--base": "base",
-              "--raiz-estado": "raiz_estado", "--log": "log",
-              "--config": "config"}
+def validar_pendente(pendente):
+    if not isinstance(pendente, dict) \
+            or set(pendente) - {"atual", "removidos"}:
+        raise ValueError("arquivo pendente estruturalmente errado")
+    atual = validar_base(pendente.get("atual", {}))
+    removidos = pendente.get("removidos", [])
+    if not isinstance(removidos, list) or not all(
+            isinstance(x, str) for x in removidos):
+        raise ValueError("arquivo pendente estruturalmente errado")
+    return {"atual": atual, "removidos": removidos}
+
+
+def _absoluto(valor, base_relativa):
+    return valor if os.path.isabs(valor) else os.path.normpath(
+        os.path.join(base_relativa, valor))
 
 
 def resolver_destinos(argv):
     """Parâmetros/config -> destinos. ValueError vira FALHA código 2."""
-    destinos = {"superficies": SUPERFICIES, "base": LINHA_DE_BASE,
-                "raiz_estado": ESTADO_DIR, "log": None}
+    destinos = {"superficies": SUPERFICIES_PADRAO, "base": BASE_PADRAO,
+                "raiz_estado": ESTADO_DIR, "log": None, "fuso": None,
+                "confirmar": False, "restabelecer": False, "proprio": []}
     valores = {}
     i = 0
     while i < len(argv):
         nome = argv[i]
-        if nome not in PARAMETROS:
-            raise ValueError(f"argumento desconhecido: {nome}")
+        if nome in PARAMETROS_FLAG:
+            destinos[PARAMETROS_FLAG[nome]] = True
+            i += 1
+            continue
+        if nome not in PARAMETROS_VALOR:
+            raise ValueError(f"argumento desconhecido: {sanitizar(nome)}")
         if i + 1 >= len(argv) or not argv[i + 1].strip():
             raise ValueError(f"parâmetro {nome} sem valor")
-        valores[PARAMETROS[nome]] = argv[i + 1]
+        chave = PARAMETROS_VALOR[nome]
+        if chave == "proprio":
+            destinos["proprio"].append(argv[i + 1])
+        else:
+            valores[chave] = argv[i + 1]
         i += 2
+    if destinos["confirmar"] and destinos["restabelecer"]:
+        raise ValueError("--confirmar-base e --restabelecer são exclusivos")
+    if destinos["restabelecer"] and not destinos["proprio"]:
+        raise ValueError("--restabelecer exige ao menos um --proprio <item>")
+    if destinos["proprio"] and not destinos["restabelecer"]:
+        raise ValueError("--proprio só vale com --restabelecer")
     if "config" in valores:
-        with open(valores["config"], encoding="utf-8") as f:
+        caminho_config = _absoluto(valores["config"], os.getcwd())
+        with open(caminho_config, encoding="utf-8") as f:
             config = json.load(f)
         if not isinstance(config, dict):
             raise ValueError("config de coleta precisa ser um objeto JSON")
-        desconhecidas = sorted(set(config) - CHAVES_CONFIG_ARQUIVO)
+        desconhecidas = sorted(set(config) - CHAVES_CONFIG)
         if desconhecidas:
             raise ValueError("config de coleta com chave desconhecida: "
                              + ", ".join(desconhecidas))
+        pasta_config = os.path.dirname(caminho_config)
         for chave, valor in config.items():
             if not isinstance(valor, str) or not valor.strip():
-                raise ValueError(f"config de coleta: '{chave}' precisa ser texto não vazio")
-            destinos[chave] = valor
-    for chave in ("superficies", "base", "raiz_estado", "log"):
+                raise ValueError(
+                    f"config de coleta: '{chave}' precisa ser texto não vazio")
+            destinos[chave] = valor if chave == "fuso" else _absoluto(
+                valor, pasta_config)
+    for chave in ("superficies", "base", "raiz_estado", "log", "fuso"):
         if chave in valores:  # parâmetro vence config
-            destinos[chave] = valores[chave]
+            destinos[chave] = valores[chave] if chave == "fuso" else _absoluto(
+                valores[chave], os.getcwd())
     return destinos
 
 
-def executar(destinos=None):
-    if destinos is None:
-        destinos = {"superficies": SUPERFICIES, "base": LINHA_DE_BASE,
-                    "raiz_estado": ESTADO_DIR, "log": None}
-    superficies = destinos["superficies"]
-    linha_de_base = destinos["base"]
-    raiz_estado = destinos["raiz_estado"]
+def extrair_fuso(argv):
+    for i, nome in enumerate(argv):
+        if nome == "--fuso" and i + 1 < len(argv) and argv[i + 1].strip():
+            return argv[i + 1]
+    for i, nome in enumerate(argv):
+        if nome == "--config" and i + 1 < len(argv):
+            try:
+                caminho = _absoluto(argv[i + 1], os.getcwd())
+                with open(caminho, encoding="utf-8") as f:
+                    config = json.load(f)
+                if isinstance(config, dict) \
+                        and isinstance(config.get("fuso"), str):
+                    return config["fuso"]
+            except Exception:
+                return None
+    return None
+
+
+def extrair_log(argv):
+    """Destino do log mesmo com argumento/config inválido (best-effort)."""
+    for i, nome in enumerate(argv):
+        if nome == "--log" and i + 1 < len(argv) and argv[i + 1].strip():
+            return _absoluto(argv[i + 1], os.getcwd())
+    for i, nome in enumerate(argv):
+        if nome == "--config" and i + 1 < len(argv):
+            try:
+                caminho = _absoluto(argv[i + 1], os.getcwd())
+                with open(caminho, encoding="utf-8") as f:
+                    config = json.load(f)
+                if isinstance(config, dict) \
+                        and isinstance(config.get("log"), str) \
+                        and config["log"].strip():
+                    return _absoluto(config["log"],
+                                     os.path.dirname(caminho))
+            except Exception:
+                return None
+    return None
+
+
+def carimbo(destinos):
+    """(iso, rótulo do fuso, erro) no fuso aprovado; inválido = UTC+erro."""
+    fuso = destinos.get("fuso") if destinos else None
+    if not fuso:
+        return (datetime.datetime.now().astimezone()
+                .isoformat(timespec="seconds"), "local", None)
     try:
-        with open(superficies, encoding="utf-8") as f:
-            config = json.load(f)
-        arquivos, urls = validar_config(config)
-    except Exception as exc:  # falha de leitura/estrutura é novidade
-        print(f"FALHA superficies.json ilegível ou estruturalmente errado: {exc}")
-        return 2
+        from zoneinfo import ZoneInfo
+        zona = ZoneInfo(fuso)
+    except Exception:
+        return (datetime.datetime.now(datetime.timezone.utc)
+                .isoformat(timespec="seconds"), fuso,
+                f"fuso aprovado inválido: {sanitizar(fuso)}")
+    return (datetime.datetime.now(zona).isoformat(timespec="seconds"),
+            fuso, None)
 
-    anterior = {}
-    if os.path.exists(linha_de_base):
+
+def gravar_atomico(caminho, objeto):
+    pasta = os.path.dirname(os.path.abspath(caminho))
+    os.makedirs(pasta, exist_ok=True)
+    fd, temporario = tempfile.mkstemp(dir=pasta, prefix=".coleta-",
+                                      suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(objeto, f, ensure_ascii=False, indent=1,
+                      sort_keys=True)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporario, caminho)
+    except Exception:
         try:
-            with open(linha_de_base, encoding="utf-8") as f:
-                anterior = validar_base(json.load(f))
-        except Exception as exc:
-            # Base ilegível não é sobrescrita: a evidência fica para o agente.
-            print(f"FALHA linha de base ilegível ou estruturalmente errada: {exc}")
-            return 2
+            os.unlink(temporario)
+        except OSError:
+            pass
+        raise
 
-    atual = {}
-    problemas = []
+
+class Trava:
+    """Trava de diretório ao lado da base; nunca roubada pelo script."""
+
+    def __init__(self, base, modo):
+        self.caminho = base + ".lock"
+        self.modo = modo
+        self.adquirida = False
+
+    def adquirir(self):
+        pasta = os.path.dirname(os.path.abspath(self.caminho))
+        os.makedirs(pasta, exist_ok=True)
+        try:
+            os.mkdir(self.caminho)
+        except FileExistsError:
+            try:
+                idade = datetime.datetime.now().timestamp() \
+                    - os.path.getmtime(self.caminho)
+            except OSError:
+                idade = 0
+            if idade > TRAVA_OBSOLETA_SEGUNDOS:
+                raise ValueError(
+                    "trava de coleta obsoleta (mais de 15 minutos) em "
+                    f"{self.caminho}; recuperação é do agente, "
+                    "o script não rouba a trava")
+            raise ValueError(
+                "coleta concorrente: outra coleta está rodando "
+                f"(trava {self.caminho}); nada foi gravado")
+        self.adquirida = True
+        try:
+            with open(os.path.join(self.caminho, "dono.txt"), "w",
+                      encoding="utf-8") as f:
+                f.write(f"pid={os.getpid()} modo={self.modo} "
+                        f"inicio={datetime.datetime.now().astimezone().isoformat(timespec='seconds')}\n")
+        except OSError:
+            pass
+
+    def liberar(self):
+        if not self.adquirida:
+            return
+        self.adquirida = False
+        try:
+            os.unlink(os.path.join(self.caminho, "dono.txt"))
+        except OSError:
+            pass
+        try:
+            os.rmdir(self.caminho)
+        except OSError:
+            pass
+
+
+def coletar(destinos):
+    """(atual, falhados, problemas) — assinatura de cada item legível."""
+    with open(destinos["superficies"], encoding="utf-8") as f:
+        arquivos, urls = validar_superficies(json.load(f))
+    atual, falhados, problemas = {}, set(), []
     for item in arquivos:
-        chave = f"arquivo:{item}"
-        caminho = item if os.path.isabs(item) else os.path.join(raiz_estado, item)
+        chave = f"arquivo:{sanitizar(item)}"
+        caminho = item if os.path.isabs(item) else os.path.join(
+            destinos["raiz_estado"], item)
         try:
             atual[chave] = assinatura_arquivo(caminho)
         except Exception as exc:
-            problemas.append(f"FALHA arquivo ilegível {item}: {exc}")
-            if chave in anterior:  # preserva a base: falha segue acordando
-                atual[chave] = anterior[chave]
+            falhados.add(chave)
+            problemas.append(
+                f"FALHA arquivo ilegível {sanitizar(item)}: {sanitizar(exc)}")
     for url in urls:
         chave = f"url:{mascarar_url(url)}"
         try:
             atual[chave] = assinatura_url(url)
-        except Exception as exc:  # credencial/host privado/DNS/timeout/HTTP
-            problemas.append(f"FALHA url não coletada {mascarar_url(url)}: {exc}")
-            if chave in anterior:
-                atual[chave] = anterior[chave]
+        except Exception as exc:
+            falhados.add(chave)
+            problemas.append(
+                f"FALHA url não coletada {mascarar_url(url)}: "
+                f"{sanitizar(exc)}")
+    return atual, falhados, problemas
 
-    novidades = []
+
+def ler_json_opcional(caminho, validador, rotulo):
+    if not os.path.exists(caminho):
+        return None
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            return validador(json.load(f))
+    except Exception as exc:
+        raise ValueError(
+            f"{rotulo} ilegível ou estruturalmente errado "
+            f"(preservado sem sobrescrever): {sanitizar(exc)}")
+
+
+def novidades_de(anterior, atual, falhados):
+    linhas, removidos = [], []
     for chave, valor in sorted(atual.items()):
         if chave not in anterior:
-            novidades.append(f"NOVIDADE novo item monitorado: {chave}")
+            linhas.append(f"NOVIDADE novo item monitorado: {chave}")
         elif anterior[chave] != valor:
-            novidades.append(f"NOVIDADE mudou: {chave}")
+            linhas.append(f"NOVIDADE mudou: {chave}")
     for chave in sorted(anterior):
-        if chave not in atual:
-            novidades.append(f"NOVIDADE item removido da lista: {chave}")
+        if chave not in atual and chave not in falhados:
+            removidos.append(chave)
+            linhas.append(f"NOVIDADE item removido da lista: {chave}")
+    return linhas, removidos
 
+
+def executar(destinos):
+    modo = ("confirmar" if destinos["confirmar"]
+            else "restabelecer" if destinos["restabelecer"] else "coleta")
+    base = destinos["base"]
+    pendente_caminho = base + ".pendente.json"
+    trava = Trava(base, modo)
     try:
-        temporario = linha_de_base + ".tmp"
-        with open(temporario, "w", encoding="utf-8") as f:
-            json.dump(atual, f, ensure_ascii=False, indent=1, sort_keys=True)
-        os.replace(temporario, linha_de_base)
+        trava.adquirir()
     except Exception as exc:
-        print(f"FALHA não foi possível gravar a linha de base: {exc}")
-        for linha in problemas + novidades:
-            print(linha)
+        print(f"FALHA {sanitizar(exc)}")
         return 2
+    try:
+        try:
+            anterior = ler_json_opcional(base, validar_base,
+                                         "linha de base") or {}
+            pendente = ler_json_opcional(pendente_caminho,
+                                         validar_pendente,
+                                         "arquivo pendente")
+            atual, falhados, problemas = coletar(destinos)
+        except Exception as exc:
+            print(f"FALHA {sanitizar(exc)}")
+            return 2
+        linhas, removidos = novidades_de(anterior, atual, falhados)
 
-    if problemas or novidades:
-        for linha in problemas + novidades:
-            print(linha)
-        return 2
-    print("SEM_NOVIDADE")
-    return 0
+        if modo == "coleta":
+            if problemas or linhas:
+                try:
+                    gravar_atomico(pendente_caminho,
+                                   {"atual": atual, "removidos": removidos})
+                except Exception as exc:
+                    print("FALHA não foi possível gravar o arquivo "
+                          f"pendente: {sanitizar(exc)}")
+                for linha in problemas + linhas:
+                    print(linha)
+                return 2
+            if pendente is not None:
+                try:
+                    os.unlink(pendente_caminho)
+                except OSError:
+                    pass
+            print("SEM_NOVIDADE")
+            return 0
+
+        if modo == "confirmar":
+            if problemas:
+                try:
+                    gravar_atomico(pendente_caminho,
+                                   {"atual": atual, "removidos": removidos})
+                except Exception:
+                    pass
+                for linha in problemas + linhas:
+                    print(linha)
+                print("FALHA base não confirmada: há falha de leitura; "
+                      "a base anterior fica preservada")
+                return 2
+            if pendente is None and linhas:
+                print("FALHA base não confirmada: nenhuma coleta pendente "
+                      "para confirmar; rode a coleta, reporte a novidade "
+                      "e só então confirme")
+                for linha in linhas:
+                    print(linha)
+                return 2
+            if pendente is not None and (
+                    any(atual.get(c) != v
+                        for c, v in pendente["atual"].items())
+                    or any(c not in pendente["atual"]
+                           and anterior.get(c) != v
+                           for c, v in atual.items())
+                    or sorted(pendente["removidos"]) != sorted(removidos)):
+                try:
+                    gravar_atomico(pendente_caminho,
+                                   {"atual": atual, "removidos": removidos})
+                except Exception:
+                    pass
+                for linha in linhas:
+                    print(linha)
+                print("NOVIDADE mudou desde o relatório pendente; "
+                      "base não confirmada, reporte de novo")
+                return 2
+            if not linhas and pendente is None:
+                print("SEM_NOVIDADE")
+                return 0
+            try:
+                gravar_atomico(base, atual)
+                if os.path.exists(pendente_caminho):
+                    os.unlink(pendente_caminho)
+            except Exception as exc:
+                print("FALHA não foi possível gravar a linha de base: "
+                      f"{sanitizar(exc)}")
+                return 2
+            print("BASE_CONFIRMADA")
+            return 0
+
+        # restabelecer: só os itens próprios declarados são absorvidos
+        proprios = {f"arquivo:{sanitizar(p)}" for p in destinos["proprio"]}
+        nova_base = dict(anterior)
+        absorvidos = []
+        for chave in sorted(proprios):
+            if chave in atual:
+                nova_base[chave] = atual[chave]
+                absorvidos.append(chave)
+            elif chave in anterior and chave not in falhados:
+                del nova_base[chave]
+                absorvidos.append(chave)
+        desconhecidos = sorted(
+            c for c in proprios
+            if c not in atual and c not in anterior and c not in falhados)
+        if desconhecidos:
+            print("FALHA item próprio não monitorado: "
+                  + ", ".join(desconhecidos)
+                  + "; nada foi absorvido")
+            return 2
+        externas = [linha for linha in linhas
+                    if not any(linha.endswith(f": {c}")
+                               for c in proprios)]
+        if absorvidos:
+            try:
+                gravar_atomico(base, nova_base)
+            except Exception as exc:
+                print("FALHA não foi possível gravar a linha de base: "
+                      f"{sanitizar(exc)}")
+                return 2
+        if problemas or externas:
+            restantes = {c: v for c, v in atual.items()
+                         if c not in proprios}
+            try:
+                gravar_atomico(
+                    pendente_caminho,
+                    {"atual": restantes,
+                     "removidos": [r for r in removidos
+                                   if r not in proprios]})
+            except Exception:
+                pass
+            for linha in problemas + externas:
+                print(linha)
+            print("NOVIDADE externa não absorvida pelo "
+                  "restabelecimento; reporte e confirme depois")
+            return 2
+        print("BASE_RESTABELECIDA")
+        return 0
+    finally:
+        trava.liberar()
 
 
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
-    try:
-        destinos = resolver_destinos(argv)
-    except Exception as exc:  # parâmetro/config inválido é FALHA, código 2
-        print(f"FALHA destinos da coleta ilegíveis ou inválidos: {exc}")
-        return 2
-    import contextlib
-    import io
+    modo = ("confirmar" if "--confirmar-base" in argv
+            else "restabelecer" if "--restabelecer" in argv else "coleta")
+    destinos = None
     saida = io.StringIO()
     try:
-        with contextlib.redirect_stdout(saida):
-            codigo = executar(destinos)
-    except Exception as exc:  # nenhum caminho sai com código fora de 0/2
+        destinos = resolver_destinos(argv)
+    except Exception as exc:
         codigo = 2
-        saida.write(f"FALHA erro inesperado da coleta: {exc}\n")
-    texto = saida.getvalue()
-    if destinos.get("log"):
+        saida.write("FALHA destinos da coleta ilegíveis ou inválidos: "
+                    f"{sanitizar(exc)}\n")
+    else:
+        _iso, _rotulo, erro_fuso = carimbo(destinos)
+        if erro_fuso:
+            codigo = 2
+            saida.write(f"FALHA {erro_fuso}; nada foi coletado\n")
+        else:
+            try:
+                with contextlib.redirect_stdout(saida):
+                    codigo = executar(destinos)
+            except Exception as exc:  # nenhum caminho sai fora de 0/2
+                codigo = 2
+                saida.write("FALHA erro inesperado da coleta: "
+                            f"{sanitizar(exc)}\n")
+    texto = sanitizar(saida.getvalue())
+    log = (destinos.get("log") if destinos else None) or extrair_log(argv)
+    if log:
         try:
-            carimbo = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-            with open(destinos["log"], "a", encoding="utf-8") as f:
-                f.write(f"{carimbo} codigo={codigo} saida={texto.strip()!r}\n")
+            os.makedirs(os.path.dirname(os.path.abspath(log)),
+                        exist_ok=True)
+            iso, rotulo, _erro = carimbo(destinos or {"fuso": extrair_fuso(argv)})
+            with open(log, "a", encoding="utf-8") as f:
+                f.write(f"{iso} fuso={rotulo} modo={modo} "
+                        f"codigo={codigo} saida={texto.strip()!r}\n")
         except Exception as exc:
-            # Sem evidência do disparo silencioso, a falha acorda o agente.
-            print(f"FALHA não foi possível gravar o log do disparo: {exc}")
+            print("FALHA não foi possível gravar o log do disparo: "
+                  f"{sanitizar(exc)}")
             if texto.strip():
                 print(texto, end="" if texto.endswith("\n") else "\n")
             return 2

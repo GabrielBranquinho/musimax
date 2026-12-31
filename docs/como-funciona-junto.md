@@ -90,7 +90,7 @@ diferentes:
    por conta própria.
 3. **Verificador independente**: confere o resultado contra o critério lendo a
    fonte de volta (o arquivo salvo, a página no ar, o registro criado).
-   **Quem fez não declara pronto sozinho.**
+   **Quem fez não declara pronto sozinho.** Sem o mecanismo (f), este papel é autochecagem declarada do executor, sem verificador independente nem promessa de auditoria. Teste físico é seguro: nunca clicar excluir/pagar/publicar/enviar nem submeter a terceiro real; para antes do irreversível e declara o não testado.
 
 Regras que mantêm isso são:
 
@@ -190,6 +190,7 @@ queima orçamento mesmo quando nada aconteceu.
   (script que observa estado, coleta programada que compara) e só chama o
   agente quando há novidade, divergência ou falha. Sem novidade =
   silêncio para a pessoa. Custo honesto: com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios (dispara no horário sem acordar o agente, comando exato do script, código 0 não acorda ninguém, código 2 entrega a saída integral ao agente) e conferido por teste registrado, sem novidade o agente nem acorda; sem isso, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. Canal padrão dos resumos: o chat da instalação, salvo correção no bloco.
+- **Contexto limpo por assunto** Canal fora do chat só com destino e acesso coletados no bloco; sem destino/acesso, resumo fica no chat e a pendência é declarada.
 - **Contexto limpo por assunto** (seção 6): chat misturado obriga o agente a
   reler tudo e aumenta a chance de confundir frentes.
 
@@ -354,7 +355,7 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
   o script é corrigido e testado: mudança detectada, sem mudança silêncio,
   falha vira novidade). Registro na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`, sem promessa de auditoria).
   Amostragem, se houver, é **declarada**, com o que ficou fora nomeado —
-  nunca declarar perfeito o que não foi lido. Sem suporte a agendamento ou
+  nunca declarar perfeito o que não foi lido. Amostragem só com método, tamanho e excluídos declarados, veredito escopado ao lido — nunca declarar perfeito/coerente o que não foi lido, nem absoluto sobre o conjunto. Cobertura exata do monitoramento: arquivos governantes/índice/fichas/outbox/roteiro/metodo/Detail Files/CONFIGs/script/config/superficies e URLs públicas registradas; agendamento é conferido na mensal (e na rodada diária no modo despertar), não pelo script; superfície nunca registrada não é monitorada. Sem suporte a agendamento ou
   sem fuso informado, a instrução fica gravada em
   `coerencia/rotina-auditoria-mensal.md` e a pendência é declarada — nunca
   "de pé" sem evidência na lista de agendamentos.
@@ -428,7 +429,7 @@ AGENTS (convenções) ─┘        │
                               ├─ registro na ficha antes de declarar entrega pronta
                               ├─ auditor separado (quem faz não se audita); produto
                               │  interativo testado fisicamente, cobertura declarada
-                              ├─ outbox: intenção com chave única e trava antes do efeito (trava órfã: trava órfã reivindicada por renomeação atômica para outbox.lock.recuperacao-<data-hora>-<executor>/, dono lido, superfície real conferida, transição gravada (INCERTO se não der para saber, CONFIRMADO/PENDENTE pela evidência) com executor de recuperação e versão anterior +1, leitura de volta e só então remoção da trava renomeada)
+                              ├─ outbox: intenção com chave única e trava antes do efeito
                               │  externo, confirmação depois, INCERTO visível
                               └─ monitoramento diário (script coleta arquivo +
                                  URL pública) + auditoria mensal de coerência
@@ -437,7 +438,7 @@ AGENTS (convenções) ─┘        │
 
 Nenhum mecanismo isolado faz o trabalho: arquivo sem verificação vira
 decoreba, delegação sem ficha vira aposta, autonomia sem exceção vira risco,
-script sem auditoria vira confiança falsa. Rejeitar o auditor na calibração não apaga o resto em silêncio: sem (f), mapa completo: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio. O MusiMax é o conjunto — e cada
+script sem auditoria vira confiança falsa. Rejeitar o auditor na calibração não apaga o resto em silêncio: sem (f), vale o mapa completo de remoção do A1: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio. O MusiMax é o conjunto — e cada
 peça pode ser adotada, medida e, se não se pagar, simplificada ou aposentada
 com o motivo registrado. Sistema bom é o que continua merecendo existir.
 

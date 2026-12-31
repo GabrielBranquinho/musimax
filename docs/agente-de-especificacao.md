@@ -23,10 +23,10 @@ portão — gatilhos da seção 2, ficha da seção 3 e travas da seção 4 — 
 escrita no `AGENTS.md` instalado, regra 16**, e o `SOUL.md` instalado
 (seção 8 e regra 11 da seção 14) **manda consultar** essa regra e este
 arquivo local antes de delegar ou executar tarefa média/grande. A versão viva e completa da skill, com histórico e medição,
-mora na biblioteca de projetos:
-<https://github.com/GabrielBranquinho/projetos-muse> (projeto **012**); se
-os dois textos divergirem, a biblioteca manda para a skill, e a cópia local
-é atualizada a partir dela. Aqui fica a explicação de como o portão se
+mora na biblioteca de projetos
+<https://github.com/GabrielBranquinho/projetos-muse>; sem caminho exato
+declarado aqui, nenhuma fonte externa além deste documento é afirmada —
+o texto vigente do portão é o deste documento e o da regra 16 instalada. Aqui fica a explicação de como o portão se
 encaixa no restante do sistema (veja
 [como-funciona-junto.md](como-funciona-junto.md)).
 
@@ -132,14 +132,13 @@ conta — a frente "rápida" pode bloquear a frente que estava conferindo.
 
 ### 4.2 Quem faz não verifica
 
-Sem o mecanismo (f) aprovado, esta trava é reescrita na instalação como autochecagem declarada do executor contra o campo "Pronto quando", sem verificador independente — o portão (b) continua inteiro no resto (gatilhos, ficha de 6 campos e demais travas), e o risco alto troca o verificador independente pela aprovação expressa da pessoa do ato exato. Mapa completo sem (f): sem (f), mapa completo: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio.
-
-
 Implementador e verificador independente são papéis diferentes, em sequência.
 Quem escreveu o texto, o código ou a publicação não declara sozinho que está
 pronto: um segundo olhar confere contra o campo "Pronto quando" lendo a fonte
 de volta (a página no ar, o arquivo salvo, o registro criado). Autoverificação
 tende a conferir a intenção, não o resultado.
+
+Sem o mecanismo (f) aprovado, esta trava é reescrita na instalação como autochecagem declarada do executor contra o campo "Pronto quando", sem verificador independente — o portão (b) continua inteiro no resto (gatilhos, ficha de 6 campos e demais travas), o risco alto da seção 5 troca o verificador independente pela aprovação expressa da pessoa do ato exato, o loop da seção 6 vira revisão do próprio executor declarada autochecagem e os limites da seção 7 perdem a verificação independente — nenhum trecho deste documento promete auditor sem (f), e o mapa completo de remoção está no item A1 do bloco.
 
 ### 4.3 Escopo novo em validação entra na fila
 
@@ -260,6 +259,7 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
   declarada, escrito assim). Na precedência, exceção aprovada e pasta
   protegida governam sobre regra existente contrária, que fica suspensa
   e citada, nunca aplicada.
+- **Ele não garante o resultado, garante o processo.** Plataforma sem permissão/acesso, aprovação parcial e conexão faltante são parada declarada daquele item, sem rota improvisada e sem prometer o todo instalado; resposta a terceiro sem texto aprovado fica rascunho pendente.
 - **Ele não garante o resultado, garante o processo.** Critério conferível +
   verificação independente + parada declarada reduzem o erro silencioso; não
   eliminam erro de julgamento sobre o que vale a pena fazer.
@@ -285,8 +285,7 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
 4. Meça por 2–4 semanas (retrabalho, bloqueios, perguntas tardias) e decida
    com dados: manter, simplificar ou aposentar.
 
-A skill completa, viva e versionada — incluindo o registro de medição e as
-decisões de simplificação — está no projeto **012** da biblioteca:
-<https://github.com/GabrielBranquinho/projetos-muse>. Este documento é a
-explicação do portão dentro do sistema MusiMax; a biblioteca é a fonte única
-da skill.
+A biblioteca de projetos é <https://github.com/GabrielBranquinho/projetos-muse>;
+sem caminho exato declarado aqui, este documento não afirma uma fonte
+externa única da skill — o texto vigente do portão é o deste documento e
+o da regra 16 instalada.

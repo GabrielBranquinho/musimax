@@ -21,7 +21,7 @@ superfície real — efeito lá = CONFIRMADO sem repetir; efeito ausente
 aguardando decisão da pessoa. Nunca repetição cega, nunca "tudo bem"
 por omissão.
 
-**Chave única, algoritmo exato, com normalização canônica.** Antes de
+**Chave única, algoritmo exato, com normalização canônica.** Repetição legítima: a chave inclui `discriminador` (ocorrência/data/edição/id do evento; sem repetição prevista, `"unico"`); mesma ação/alvo/conteúdo com discriminador novo é intenção nova, sem discriminador novo é a mesma para sempre — janela de repetição aprovada fica registrada na ficha/CONFIG e, vencida, gera discriminador da janela. Identificador estável não é fundido: URL/@perfil/e-mail/id preservam acento, pontuação e caixa do identificador (só esquema/host em minúsculas); a normalização completa abaixo vale para ação e nome livre. Célula da tabela escapa `\|` e quebra de linha vira `<br>`. Antes de
 serializar, normalize `acao` e `alvo` do mesmo jeito sempre: Unicode
 NFC, minúsculas (casefold), acentos removidos (NFD sem marcas
 combinantes), qualquer sequência de espaços/quebras vira um espaço
@@ -35,7 +35,8 @@ estudio" são a mesma intenção e geram a mesma chave. Serialize o
 objeto `{"acao": <ação normalizada>, "alvo": <alvo canônico>,
 "conteudo_sha256": <sha256 hex do conteúdo exato aprovado, bytes
 UTF-8, sem aparar — conteúdo NÃO é normalizado: texto diferente é
-intenção diferente>, "frente": <slug da frente>}` em JSON com chaves
+intenção diferente>, "discriminador": <ocorrência ou "unico">,
+"frente": <slug da frente>}` em JSON com chaves
 ordenadas, sem espaços (separadores `,` e `:`), UTF-8. A chave é o
 sha256 hex completo (64 caracteres) dessa serialização. Mesma chave
 já na tabela = mesma intenção: não cria segunda linha nem segundo
@@ -46,7 +47,7 @@ recuperação, não executa de novo.
 1. Adquira a trava criando o diretório `outbox.lock/` ao lado deste
    arquivo e grave dentro dele `dono.txt` com executor (nome do
    agente + chat/sessão), chave da linha, versão esperada e
-   data/hora. Criação de diretório é atômica no mesmo sistema de
+   data/hora. Criação de diretório é atômica e heartbeat (data/hora renovada enquanto a reivindicação durar). Trava com heartbeat fresco (menos de 5 minutos) é esperada, nunca recuperada; recuperação de órfã exige trava com mais de 15 minutos e heartbeat vencido. Criação de diretório é atômica no mesmo sistema de
    arquivos: se já existe, outro executor está reivindicando — releia
    a tabela e espere; nunca prossiga sem a trava.
 2. Dentro da trava, releia a tabela e confira estado e versão
@@ -76,8 +77,11 @@ b. Dentro da trava renomeada, leia `dono.txt` se existir (executor,
    chave, versão esperada, data/hora do executor que caiu) e releia
    a tabela: identifique a linha pela chave do dono ou, sem dono
    legível, pela linha em EXECUTANDO/PENDENTE cuja versão bate com
-   o achado — sem linha identificável, registre o achado na ficha
-   da frente e no índice antes de seguir.
+   o achado — sem linha identificável, nenhuma transição de versão é
+   inventada: registre o achado na ficha da frente e no índice, remova
+   a trava renomeada depois do registro e nenhuma linha muda de estado;
+   com mais de uma linha em EXECUTANDO, cada uma é conferida na
+   superfície e transiciona com a própria versão+1.
 c. Confira a superfície real: efeito presente = CONFIRMADO com a
    evidência lida; efeito ausente = PENDENTE; não deu para saber =
    INCERTO. Grave essa transição do mesmo jeito da reivindicação
