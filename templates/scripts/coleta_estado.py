@@ -82,17 +82,29 @@ base/pendente usa arquivo temporário único na mesma pasta + rename
 atômico, nunca um .tmp fixo compartilhado.
 
 Credencial/token nunca em texto puro: URL com usuário:senha@ ou com
-parâmetro sensível na query (token, access_token, api_key, secret,
-password, signature e afins) é rejeitada como FALHA sem baixar nada;
-saída, log, chave da base e URL final são mascarados (***@host,
-token=***) antes de qualquer gravação. O agente também nunca grava
-URL assim em superficies.json/roteiro/ficha: rejeita e mascara antes
-de gravar (regra nos arquivos governantes).
+parâmetro sensível na query ou no fragmento — qualquer nome cujo
+segmento (separado por não-alfanumérico ou camelCase, decodificado)
+seja token, secret, password, passwd, pwd, auth, authorization,
+credential, session, cookie, key, sig, signature, jwt, bearer, otp,
+code ou private, ou composto como api_key/access_token/client_secret
+— é rejeitada como FALHA sem baixar nada, e o valor nunca é gravado
+em base, pendente, log nem saída: saída, log, chave da base e URL
+final são mascarados antes de qualquer gravação. O agente também
+nunca grava URL assim em superficies.json/roteiro/ficha: rejeita e
+mascara antes de gravar (regra nos arquivos governantes).
 
 Validação de entrada (tudo que não passa é FALHA código 2):
-- superficies.json: objeto JSON com no máximo "arquivos" e "urls",
-  cada uma lista de textos não vazios. Outro formato é rejeitado sem
-  gravar base nova.
+- superficies.json: objeto JSON com exatamente "arquivos" e "urls",
+  cada uma lista de textos não vazios, sem duplicados e com ao menos
+  um item no total. Vazio, incompleto ou outro formato é FALHA código
+  2, nunca silêncio, sem gravar base nova.
+- config/destinos: superficies, base, raiz_estado, log e fuso são
+  obrigatórios e explícitos (config completa e/ou parâmetros; parâmetro
+  vence config). Config vazia/incompleta, destino ausente, destinos de
+  arquivo coincidentes ou raiz inexistente são FALHA código 2 — nenhum
+  destino padrão silencioso, nenhum log omitido por omissão, nenhum
+  fuso local presumido (sem fuso aprovado, o carimbo do log é UTC e a
+  saída é FALHA).
 - linha de base/pendente, se existir: objeto JSON texto->texto
   (pendente: {"atual": {...}, "removidos": [...]}). Ilegível ou
   estruturalmente errado: FALHA e o arquivo NÃO é sobrescrito.
@@ -163,10 +175,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ESTADO_DIR = os.path.dirname(BASE_DIR)
-SUPERFICIES_PADRAO = os.path.join(ESTADO_DIR, "superficies.json")
-BASE_PADRAO = os.path.join(BASE_DIR, "estado-coleta.json")
 LIMITE_BYTES_URL = 5_000_000
 TIMEOUT_SEGUNDOS = 15
 TRAVA_OBSOLETA_SEGUNDOS = 900
@@ -178,18 +186,36 @@ PARAMETROS_VALOR = {"--superficies": "superficies", "--base": "base",
                     "--proprio": "proprio"}
 PARAMETROS_FLAG = {"--confirmar-base": "confirmar",
                    "--restabelecer": "restabelecer"}
-_SENSIVEL = re.compile(
-    r"(token|secret|password|passwd|api[_-]?key|access[_-]?key|"
-    r"signature|credential|authorization|session|cookie|private[_-]?key)",
-    re.IGNORECASE)
+_SEGMENTOS_SENSIVEIS = {
+    "token", "secret", "password", "passwd", "pwd", "auth",
+    "authorization", "credential", "credentials", "session", "cookie",
+    "key", "sig", "signature", "jwt", "bearer", "otp", "code",
+    "private", "apikey", "accesskey", "clientsecret", "accesstoken",
+    "refreshtoken", "idtoken", "privatekey", "sessionid", "authkey",
+}
 _PADRAO_SEGREDO = re.compile(
-    r"((?:token|access_token|refresh_token|id_token|api[_-]?key|secret|"
-    r"client_secret|password|passwd|signature|auth|session|cookie)"
+    r"((?:token|access_token|refresh_token|id_token|api[_-]?key|"
+    r"access[_-]?key|auth[_-]?key|private[_-]?key|secret|client_secret|"
+    r"password|passwd|pwd|signature|sig|auth|authorization|credential|"
+    r"session|cookie|jwt|bearer|otp|code|key)"
     r"\s*[=:]\s*)[^\s&;\"']+", re.IGNORECASE)
 
 
 def _chave_sensivel(nome):
-    return bool(_SENSIVEL.search(nome or ""))
+    """Nome de parâmetro sensível, por segmento decodificado.
+
+    "auth", "key", "api_key", "x-api-key", "accessToken" e "%61uth"
+    são sensíveis; "author" e "monkey" não são (segmento inteiro).
+    """
+    texto = nome or ""
+    for _ in range(3):
+        decodificado = urllib.parse.unquote_plus(texto)
+        if decodificado == texto:
+            break
+        texto = decodificado
+    texto = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", texto)
+    segmentos = [s for s in re.split(r"[^A-Za-z0-9]+", texto.lower()) if s]
+    return any(s in _SEGMENTOS_SENSIVEIS for s in segmentos)
 
 
 def mascarar_url(url):
@@ -208,19 +234,25 @@ def mascarar_url(url):
         except ValueError:
             porta = ""
         netloc = f"***@{host}{porta}"
-    query = partes.query
-    if query:
+    def mascarar_pares(texto):
         pares = []
-        for par in query.split("&"):
+        for par in re.split(r"[&;]", texto):
             if "=" in par:
                 nome, valor = par.split("=", 1)
-                if _chave_sensivel(urllib.parse.unquote_plus(nome)):
+                if _chave_sensivel(nome):
                     valor = "***"
                 pares.append(f"{nome}={valor}")
+            elif par and _chave_sensivel(par):
+                pares.append(f"{par}=***")
             else:
                 pares.append(par)
-        query = "&".join(pares)
-    fragmento = _PADRAO_SEGREDO.sub(r"\1***", partes.fragment or "")
+        return "&".join(pares)
+
+    query = mascarar_pares(partes.query) if partes.query else ""
+    fragmento = partes.fragment or ""
+    if "=" in fragmento:
+        fragmento = mascarar_pares(fragmento)
+    fragmento = _PADRAO_SEGREDO.sub(r"\1***", fragmento)
     return urllib.parse.urlunsplit(
         (partes.scheme, netloc, partes.path, query, fragmento))
 
@@ -268,12 +300,18 @@ def validar_url(url):
     if partes.username or partes.password:
         raise ValueError(
             "URL com credencial embutida rejeitada; coleta é sem credencial")
-    for nome, _valor in urllib.parse.parse_qsl(partes.query,
-                                               keep_blank_values=True):
-        if _chave_sensivel(nome):
-            raise ValueError(
-                "URL com token/segredo na query rejeitada; "
-                "coleta é sem credencial")
+    for trecho in (partes.query, partes.fragment):
+        for nome, _valor in urllib.parse.parse_qsl(
+                trecho.replace(";", "&"), keep_blank_values=True):
+            if _chave_sensivel(nome):
+                raise ValueError(
+                    "URL com parâmetro sensível na query/fragmento "
+                    "rejeitada; coleta é sem credencial")
+        for par in re.split(r"[&;]", trecho):
+            if par and "=" not in par and _chave_sensivel(par):
+                raise ValueError(
+                    "URL com parâmetro sensível na query/fragmento "
+                    "rejeitada; coleta é sem credencial")
     if not partes.hostname:
         raise ValueError("URL sem host; coleta é só de URL pública")
     try:
@@ -325,9 +363,13 @@ def validar_superficies(config):
     if desconhecidas:
         raise ValueError("superficies.json com chave desconhecida: "
                          + ", ".join(desconhecidas))
+    faltantes = sorted(CHAVES_SUPERFICIES - set(config))
+    if faltantes:
+        raise ValueError("superficies.json incompleto, falta: "
+                         + ", ".join(faltantes))
     listas = {}
     for chave in ("arquivos", "urls"):
-        valor = config.get(chave, [])
+        valor = config[chave]
         if not isinstance(valor, list):
             raise ValueError(f"superficies.json: '{chave}' precisa ser uma lista")
         for item in valor:
@@ -335,7 +377,14 @@ def validar_superficies(config):
                 raise ValueError(
                     f"superficies.json: item de '{chave}' precisa ser "
                     "texto não vazio")
-        listas[chave] = list(dict.fromkeys(valor))
+        if len(set(valor)) != len(valor):
+            raise ValueError(
+                f"superficies.json: '{chave}' com item duplicado")
+        listas[chave] = list(valor)
+    if not listas["arquivos"] and not listas["urls"]:
+        raise ValueError(
+            "superficies.json vazio: nenhuma superfície monitorada; "
+            "silêncio seria falso")
     return listas["arquivos"], listas["urls"]
 
 
@@ -367,9 +416,10 @@ def _absoluto(valor, base_relativa):
 
 def resolver_destinos(argv):
     """Parâmetros/config -> destinos. ValueError vira FALHA código 2."""
-    destinos = {"superficies": SUPERFICIES_PADRAO, "base": BASE_PADRAO,
-                "raiz_estado": ESTADO_DIR, "log": None, "fuso": None,
+    destinos = {"superficies": None, "base": None, "raiz_estado": None,
+                "log": None, "fuso": None,
                 "confirmar": False, "restabelecer": False, "proprio": []}
+    explicitos = set()
     valores = {}
     i = 0
     while i < len(argv):
@@ -411,10 +461,35 @@ def resolver_destinos(argv):
                     f"config de coleta: '{chave}' precisa ser texto não vazio")
             destinos[chave] = valor if chave == "fuso" else _absoluto(
                 valor, pasta_config)
+            explicitos.add(chave)
     for chave in ("superficies", "base", "raiz_estado", "log", "fuso"):
         if chave in valores:  # parâmetro vence config
             destinos[chave] = valores[chave] if chave == "fuso" else _absoluto(
                 valores[chave], os.getcwd())
+            explicitos.add(chave)
+    faltantes = sorted(CHAVES_CONFIG - explicitos)
+    if faltantes:
+        raise ValueError(
+            "destinos da coleta incompletos, falta explícito: "
+            + ", ".join(faltantes)
+            + "; nenhum destino padrão silencioso é usado")
+    arquivos_destino = [destinos[c] for c in ("superficies", "base", "log")]
+    if "config" in valores:
+        arquivos_destino.append(_absoluto(valores["config"], os.getcwd()))
+    normalizados = [os.path.normpath(c) for c in arquivos_destino]
+    if len(set(normalizados)) != len(normalizados):
+        raise ValueError(
+            "destinos da coleta coincidentes (superficies/base/log/config "
+            "precisam ser arquivos distintos)")
+    for chave in ("superficies", "base", "log"):
+        if os.path.isdir(destinos[chave]):
+            raise ValueError(
+                f"destino '{chave}' é uma pasta, não um arquivo: "
+                f"{destinos[chave]}")
+    if not os.path.isdir(destinos["raiz_estado"]):
+        raise ValueError(
+            "raiz_estado inexistente ou não é pasta: "
+            f"{destinos['raiz_estado']}")
     return destinos
 
 
@@ -461,8 +536,9 @@ def carimbo(destinos):
     """(iso, rótulo do fuso, erro) no fuso aprovado; inválido = UTC+erro."""
     fuso = destinos.get("fuso") if destinos else None
     if not fuso:
-        return (datetime.datetime.now().astimezone()
-                .isoformat(timespec="seconds"), "local", None)
+        return (datetime.datetime.now(datetime.timezone.utc)
+                .isoformat(timespec="seconds"), "sem-fuso",
+                "fuso aprovado ausente; nenhum fuso local é presumido")
     try:
         from zoneinfo import ZoneInfo
         zona = ZoneInfo(fuso)
@@ -558,7 +634,7 @@ def coletar(destinos):
         except Exception as exc:
             falhados.add(chave)
             problemas.append(
-                f"FALHA arquivo ilegível {sanitizar(item)}: {sanitizar(exc)}")
+                f"FALHA arquivo ilegível {sanitizar(item)} — {sanitizar(exc)}")
     for url in urls:
         chave = f"url:{mascarar_url(url)}"
         try:
@@ -566,7 +642,7 @@ def coletar(destinos):
         except Exception as exc:
             falhados.add(chave)
             problemas.append(
-                f"FALHA url não coletada {mascarar_url(url)}: "
+                f"FALHA url não coletada {mascarar_url(url)} — "
                 f"{sanitizar(exc)}")
     return atual, falhados, problemas
 

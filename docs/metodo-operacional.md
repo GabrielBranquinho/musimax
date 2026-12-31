@@ -130,9 +130,9 @@ significado é trabalho do agente. Misturar os dois gasta token e gera erro.
    decidir texto, avaliar contexto, triar com leitura completa — continua do
    **agente**.
 2. Script coleta e compara; **sem novidade, silêncio para a pessoa**.
-   Custo honesto, sem absoluto, sem hook genérico: o modo "executor conferido" só existe com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios — dispara no horário aprovado sem acordar o agente, roda o comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido), código 0 encerra sem acordar ninguém, código 2 entrega a saída integral do script ao agente como fato coletado (falha do próprio executor conta como código 2 com o erro) — e passando no teste de disparo manual registrado na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`): arquivo de teste temporário registrado em `superficies.json` só durante o teste, disparo sem mudança não acorda, arquivo alterado e novo disparo acorda com a saída, entrada e arquivo de teste removidos e base final restabelecida. Sem disparo manual na plataforma, o modo não é "conferido": é "executor instalado, conferência pendente até o primeiro horário", com log silencioso coleta-disparos.log na pasta de evidências aprovada (todo disparo grava data/hora, código e saída, inclusive código 0); em conferência pendente, a rotina de despertar musimax-monitoramento-diario roda 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registra a evidência de promoção, remove o agendamento de despertar e deixa musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script, reporta a falha do executor e mantém os dois nomeados com papéis distintos). Sem os 4 critérios ou sem teste, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. O modo vigente, com o motivo, e o canal aprovado (padrão: chat da instalação) ficam no índice. A decisão silêncio × reportar
+   Custo honesto, sem absoluto, sem hook genérico: o modo "executor conferido" só existe com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios — dispara no horário aprovado sem acordar o agente, roda o comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido; regra única de propagação do B16: corrigir só o local de estado move junto todos os destinos aninhados nele (índice, fichas, metodo/, outbox, superficies, roteiro, scripts, config, base, log, evidências, automacoes/) que não foram corrigidos individualmente no mesmo B16 — destino corrigido individualmente fica onde foi dito e vence o aninhamento; corrigir só um destino aninhado não move o local nem os irmãos), código 0 encerra sem acordar ninguém, código 2 entrega a saída integral do script ao agente como fato coletado (falha do próprio executor conta como código 2 com o erro) — e passando no teste de disparo manual registrado na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`): arquivo de teste temporário registrado em `superficies.json` só durante o teste, disparo sem mudança não acorda, arquivo alterado e novo disparo acorda com a saída, entrada e arquivo de teste removidos e base final restabelecida. Sem disparo manual na plataforma, o modo não é "conferido": é "executor instalado, conferência pendente até o primeiro horário", com log silencioso coleta-disparos.log na pasta de evidências aprovada (todo disparo grava data/hora, código e saída, inclusive código 0); em conferência pendente, a rotina de despertar musimax-monitoramento-diario roda 10 minutos depois só para ler o log e, achando a linha do disparo agendado, registra a evidência de promoção, remove o agendamento de despertar e deixa musimax-coleta-diaria como agendamento vigente único do diário (sem linha: continua pendente, roda o script, reporta a falha do executor e mantém os dois nomeados com papéis distintos). Sem os 4 critérios ou sem teste, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. O modo vigente, com o motivo, e o canal aprovado (padrão: chat da instalação) ficam no índice. A decisão silêncio × reportar
    é pelo **código de saída** do script (0 = sem novidade; 2 = novidade
-   ou falha), nunca pelo texto da saída. Protocolo da base: coleta nunca absorve novidade antes do relatório (grava só o arquivo pendente ao lado da base); quem reporta confirma depois com `--confirmar-base`; quem escreve em monitorado restabelece só o próprio item com `--restabelecer --proprio <item>`, e mudança externa simultânea continua novidade. Todo disparo loga no fuso aprovado, inclusive erro de argumento/config (três casos sem linha possível declarados no script: sem destino de log extraível, --log sem valor, log sem permissão — FALHA código 2 é a evidência), com trava de concorrência ao lado da base e temporário único. Destinos script/config/base/log/evidências são nomeados e corrigíveis um a um; a config é criada na instalação com valores absolutos. Teste do executor é negativo (espera declarada sem acordar ninguém) e positivo (acorda com a saída), com timeout; promoção tardia vale ao achar a linha do log. Cobertura exata: governantes, índice, fichas, outbox, roteiro, 4 docs de metodo/, Detail Files criados, CONFIGs, script, config, superficies.json, arquivo local de superfície registrada e URLs públicas; login/JavaScript e agendamentos não são coletados pelo script, e superfície nunca registrada não é monitorada.
+   ou falha), nunca pelo texto da saída. Protocolo da base: coleta nunca absorve novidade antes do relatório (grava só o arquivo pendente ao lado da base); quem reporta confirma depois com `--confirmar-base`; quem escreve em monitorado restabelece só o próprio item com `--restabelecer --proprio <item>`, e mudança externa simultânea continua novidade. Todo disparo loga no fuso aprovado, inclusive erro de argumento/config (três casos sem linha possível declarados no script: sem destino de log extraível, --log sem valor, log sem permissão — FALHA código 2 é a evidência), com trava de concorrência ao lado da base e temporário único. Destinos script/config/base/log/evidências são nomeados e corrigíveis um a um; a config é criada na instalação com valores absolutos. Teste do executor é negativo (espera declarada sem acordar ninguém) e positivo (acorda com a saída), com timeout; promoção tardia vale ao achar a linha do log. Cobertura exata e fechada, a mesma do passo 4f, do índice e do como-funciona-junto: em "arquivos", os 4 governantes da raiz (absoluto), INDICE.md, cada ficha criada, outbox.md, coerencia/ROTEIRO.md, os 4 docs de metodo/, cada Detail File criado (absoluto), cada automacoes/<slug>/CONFIG.md, scripts/coleta_estado.py, scripts/coleta-config.json, o próprio superficies.json e o arquivo local de cada superfície registrada (item de mecanismo rejeitado/caído sai da lista); em "urls", só URL pública registrada, sem credencial/token e com host público; fora sempre: auditorias/, evidencias/, base, pendente, trava, log e backup (única exceção temporária: arquivo de teste do executor, só durante o teste, removido ao fim); login/JavaScript e agendamentos não são coletados pelo script; superfície nunca registrada não é monitorada. Config ou superficies vazio/incompleto é FALHA código 2, nunca silêncio: os cinco destinos (superficies/base/raiz_estado/log/fuso) são explícitos na config completa e/ou nos parâmetros, sem destino padrão silencioso, sem log omitido e sem fuso local presumido.
 3. Script nunca decide significado: novidade, divergência ou falha **chega
    ao agente** com o fato coletado (pelo executor conferido, se houver;
    senão, na rodada do horário aprovado), no canal aprovado (padrão:
@@ -270,7 +270,6 @@ antes de você ouvir "pronto".
   da auditoria é proporcional ao risco e ao custo, mas a existência dela não é
   opcional: item pequeno audita pequeno; nenhum item audita zero.
 - Rejeitar (f) na calibração: esta seção é marcada "não instalado por rejeição na calibração" na cópia e vale o mapa completo de remoção do A1: sai a regra 13; regra 2 vira leitura de volta do executor declarada autochecagem; regra 12 perde só "auditor" da lista de portões; regra 14 (e) fica inteira sem a frase final do auditor; regra 16 (b) fica inteira com trava 2 como autochecagem e risco alto com aprovação expressa da pessoa do ato exato — (b)/(e) não quebram em silêncio; a pasta vira evidencias/.
-- Achou erro: corrige, **reaudita** o ponto corrigido- Teste físico seguro: ambiente/dados de teste quando houver; nunca clicar excluir, pagar, publicar, enviar, confirmar compra/transferência nem submeter formulário a terceiro real — botão destrutivo é enumerado, não clicado, fluxo para antes do irreversível e o resto é declarado não testado. Mensal letra por letra vale para o lido; amostragem com método, tamanho e excluídos declarados, veredito escopado, nunca absoluto.
 - Achou erro: corrige, **reaudita** o ponto corrigido e registra a regra nova
   no mesmo ciclo (seção 5, se (d) aprovado). O checklist do auditor é
   derivado das tabelas de aprovados: só cobra mecanismo aprovado;
@@ -296,19 +295,39 @@ executado, depois confirmado. Se cair no meio, ninguém repete no escuro.
 
 1. **Antes do efeito:** registrar a intenção com uma **chave de
    idempotência** única, por algoritmo exato com normalização canônica:
-   ação e alvo são normalizados antes (NFC, minúsculas, acentos removidos,
-   espaços colapsados e aparados; alvo canônico = identificador estável
-   normalizado quando existir, senão nome normalizado — a forma original
-   legível fica ao lado, fora da chave), e serializa-se o objeto
+   uma só serialização, a mesma em AGENTS, OUTBOX e aqui: `acao` e o
+   alvo quando ele é nome livre são normalizados antes (NFC, casefold,
+   acentos removidos via NFD sem marcas combinantes, espaços colapsados
+   e aparados); alvo que é identificador estável (URL, @perfil, e-mail,
+   id) não é fundido — preserva acento, pontuação e caixa, só
+   esquema/host de URL em minúsculas e pontas aparadas; alvo canônico é
+   esse identificador preservado ou, sem identificador, o nome
+   normalizado, nunca os dois tratamentos ao mesmo tempo — a forma
+   original legível fica ao lado, fora da chave —, e serializa-se o objeto
    `{"acao": <ação normalizada>, "alvo": <alvo canônico>, "conteudo_sha256":
    <sha256 hex do conteúdo exato aprovado, bytes UTF-8, sem aparar —
    conteúdo não é normalizado>, "discriminador": <ocorrência ou "unico">,
    "frente": <slug>}` em JSON com chaves
-   ordenadas, sem espaços, UTF-8; a chave é o sha256 hex completo dessa
-   serialização. A mesma intenção registrada duas vezes — mesmo com caixa,
-   acento ou espaço diferentes em ação/alvo — gera a mesma chave e é a
-   mesma intenção, não dois envios; quem encontra a chave lê o estado dela
-   e segue a recuperação, não executa de novo. Repetição legítima exige discriminador na chave (ocorrência/data/edição/id; sem repetição, "unico") ou janela aprovada registrada — sem discriminador novo, mesma intenção para sempre. Identificador estável não é fundido pela normalização (acento/pontuação/caixa preservados); célula de tabela escapa \| e quebra de linha vira <br>; trava tem heartbeat e órfã só é recuperada com idade/heartbeat vencidos, sem linha identificável nenhuma versão é inventada.
+   ordenadas, separadores `,` e `:`, UTF-8 sem escapar acento; a chave é
+   o sha256 hex completo dessa serialização. A mesma intenção registrada
+   duas vezes — mesmo com caixa, acento ou espaço diferentes em ação ou
+   alvo-nome-livre — gera a mesma chave e é a mesma intenção, não dois
+   envios; quem encontra a chave lê o estado dela e segue a recuperação,
+   não executa de novo. Repetição legítima só com discriminador novo na
+   chave (ocorrência/data/edição/id em texto exato aparado; sem
+   repetição, "unico"; janela aprovada registrada, vencida, gera o
+   discriminador da janela) — sem discriminador novo, mesma intenção
+   para sempre. Célula de tabela escapa \| e quebra de linha vira <br>.
+   Trava e heartbeat: `dono.txt` guarda executor, chave, versão
+   esperada, criado em e heartbeat; quem renova é o executor dono da
+   trava, reescrevendo `dono.txt` a cada no máximo 2 minutos enquanto a
+   reivindicação/transição durar e antes de cada escrita no outbox;
+   heartbeat com menos de 5 minutos é trava viva (esperar e reler, nunca
+   recuperar); entre 5 e 15 minutos é janela de espera (reler a cada
+   minuto, nunca recuperar; se renovar, volta a viva); só com heartbeat
+   vencido há mais de 15 minutos, sem renovação em toda a janela, a
+   trava é órfã recuperável; sem linha identificável, nenhuma versão é
+   inventada.
    *Exemplo fictício conferível:* frente `atendimento`, ação
    `responder comentário`, alvo `perfil do estúdio`, conteúdo exato
    `texto exato aprovado` (sha256 do conteúdo:
@@ -487,9 +506,12 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    executor durante o teste); roteiro de coerência em
    `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, derivado das
    superfícies registradas, incluindo a revisão mensal dos scripts;
-   script `scripts/coleta_estado.py` copiado e rodado uma vez como teste pelo comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido) (primeira execução grava base **provisória**: "NOVIDADE novo
-   item"/código 2 é o esperado, não falha; "FALHA" é leitura que não
-   aconteceu); pasta de evidências: `auditorias/` com a regra do auditor separado se o mecanismo (f) foi aprovado; sem (f), `evidencias/` como destino alternativo nomeado da evidência de coleta/teste, sem promessa de auditoria. Sem (a), registro reduzido declarado (tabelas/regras suspensas na MEMORY, `metodo/` em `~/workspace/musimax-metodo/`, evidências em `~/workspace/musimax-auditorias/` ou `~/workspace/musimax-evidencias/`, automação com CONFIG.md + linha na MEMORY).
+   script `scripts/coleta_estado.py` copiado e rodado uma vez como teste pelo comando exato aprovado com destinos por parâmetro/config (--superficies, --base, --raiz-estado, --log ou --config; corrigir só o superficies.json ou só o local de estado no B16 muda o parâmetro correspondente em comando/agendamento/regras/docs e a propagação é testada executando o script no destino corrigido; regra única de propagação do B16: corrigir só o local de estado move junto todos os destinos aninhados nele (índice, fichas, metodo/, outbox, superficies, roteiro, scripts, config, base, log, evidências, automacoes/) que não foram corrigidos individualmente no mesmo B16 — destino corrigido individualmente fica onde foi dito e vence o aninhamento; corrigir só um destino aninhado não move o local nem os irmãos) (primeira execução fecha o procedimento: coleta sai "NOVIDADE novo
+    item"/código 2 e grava só o pendente — esperado, não falha, e ainda
+    não é base nenhuma; depois `--confirmar-base` grava a base
+    **provisória** (BASE_CONFIRMADA/código 0) e uma nova coleta chega
+    literalmente a SEM_NOVIDADE/código 0; "FALHA" é leitura que não
+    aconteceu); pasta de evidências: `auditorias/` com a regra do auditor separado se o mecanismo (f) foi aprovado; sem (f), `evidencias/` como destino alternativo nomeado da evidência de coleta/teste, sem promessa de auditoria. Sem (a), registro reduzido declarado (tabelas/regras suspensas na MEMORY, `metodo/` em `~/workspace/musimax-metodo/`, evidências em `~/workspace/musimax-auditorias/` ou `~/workspace/musimax-evidencias/`, automação com CONFIG.md + linha na MEMORY).
    Mecanismo citado sem destino criado não está instalado.
 5. **As rotinas aprovadas criadas e conferidas:** monitoramento diário
    `musimax-monitoramento-diario`, todo dia no horário aprovado
@@ -518,8 +540,10 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    credencial escrita), teste em leitura/simulação quando o efeito é
    externo, agendamento `musimax-automacao-<slug>` conferido na lista
    (cadência manual ou plataforma sem agendamento = instrução na
-   CONFIG.md e pendência declarada), ficha e URL pública dela no
-   `superficies.json`, entrada no roteiro de coerência, linha no índice,
+   CONFIG.md e pendência declarada), ficha, CONFIG.md e Detail File de automações (se criado) em
+   "arquivos" do `superficies.json` e URL pública dela em "urls"
+   (cobertura exata do passo 4f), entrada no roteiro de coerência,
+   linha no índice,
    atualização da memória e outbox antes de efeito real (se o mecanismo do outbox foi aprovado; rejeitado, o relatório declara a automação sem proteção anti-duplicação), com evidência
    da primeira execução na ficha. Falta de acesso já conectado ou de
    dado só da pessoa vira bloqueio exato registrado na ficha, no índice
@@ -528,10 +552,15 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
 7. **Linha de base final e teste de silêncio (mecanismo de coleta aprovado; rejeitado, "não se aplica") — ordem canônica, a mesma
    no prompt, no guia e aqui: a base final vem DEPOIS da última escrita
    nos arquivos monitorados**, incluídas a automação do item 6 e o
-   registro completo dela. O script roda para restabelecer a base sobre
-   o estado instalado e outra vez esperando SEM_NOVIDADE/código 0, com
-   a evidência na pasta de evidências — sem isso, a própria instalação
-   vira "novidade" no dia seguinte. Depois deste item, qualquer escrita
+   registro completo dela. Procedimento fechado, o mesmo do passo 6.5:
+   coleta (novidade esperada, código 2, grava só o pendente, base não
+   absorve), reporte/registro, `--confirmar-base` (BASE_CONFIRMADA,
+   código 0) e coleta outra vez chegando literalmente a
+   SEM_NOVIDADE/código 0, com as saídas e códigos na pasta de
+   evidências — sem isso, a própria instalação vira "novidade" no dia
+   seguinte. Quem escreve em monitorado depois restabelece só o item
+   próprio (`--restabelecer --proprio`) e confere com coleta
+   SEM_NOVIDADE/código 0. Depois deste item, qualquer escrita
    em arquivo monitorado (correção do auditor, registro final na ficha)
    repete este item antes do relatório; o veredito final do auditor mora
    na pasta de evidências, não monitorada.

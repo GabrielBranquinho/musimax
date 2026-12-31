@@ -259,10 +259,13 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
   declarada, escrito assim). Na precedência, exceção aprovada e pasta
   protegida governam sobre regra existente contrária, que fica suspensa
   e citada, nunca aplicada.
-- **Ele não garante o resultado, garante o processo.** Plataforma sem permissão/acesso, aprovação parcial e conexão faltante são parada declarada daquele item, sem rota improvisada e sem prometer o todo instalado; resposta a terceiro sem texto aprovado fica rascunho pendente.
-- **Ele não garante o resultado, garante o processo.** Critério conferível +
-  verificação independente + parada declarada reduzem o erro silencioso; não
-  eliminam erro de julgamento sobre o que vale a pena fazer.
+- **Ele não garante o resultado, garante o processo.** Plataforma sem
+  permissão/acesso, aprovação parcial e conexão faltante são parada
+  declarada daquele item, sem rota improvisada e sem prometer o todo
+  instalado; resposta a terceiro sem texto aprovado fica rascunho
+  pendente. Critério conferível + verificação independente + parada
+  declarada reduzem o erro silencioso; não eliminam erro de julgamento
+  sobre o que vale a pena fazer.
 
 ## 8. Como adotar no seu agente
 

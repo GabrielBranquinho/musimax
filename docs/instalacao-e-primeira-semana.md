@@ -54,7 +54,7 @@ na mesma resposta) → tabelas de aprovados → backup datado com inventário
 conferido → 4 arquivos mesclados com a precedência da fusão → mecanismos
 aprovados criados nos destinos nomeados (índice, método com os 4
 documentos preenchidos, fichas, Detail Files com dado, outbox,
-superfícies, roteiro de coerência, script testado com base provisória,
+superfícies, roteiro de coerência, script testado com base provisória confirmada e coleta SEM_NOVIDADE,
 auditorias) → as rotinas aprovadas agendadas e conferidas na lista, no
 canal aprovado → automação pedida/colada construída, testada e registrada
 por completo → **linha de base final e teste de silêncio, depois da
@@ -164,9 +164,11 @@ Passo a passo:
    superfície só com login fica só no roteiro; roteiro de coerência em
    `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, derivado das
    superfícies registradas; script em
-   `~/workspace/musimax-estado/scripts/coleta_estado.py` (primeira execução
-   é teste e grava base provisória — "NOVIDADE novo item"/código 2 é
-   esperado, não falha; a base final vem depois, no passo 7); pasta
+   `~/workspace/musimax-estado/scripts/coleta_estado.py` (primeira execução fecha o procedimento: coleta sai "NOVIDADE novo
+   item"/código 2 e grava só o pendente — esperado, não falha, ainda não
+   é base; depois `--confirmar-base` grava a base provisória
+   (BASE_CONFIRMADA/código 0) e nova coleta chega literalmente a
+   SEM_NOVIDADE/código 0; a base final vem depois, no passo 7); pasta
    de evidências (`auditorias/` com (f); sem (f), `evidencias/`). Exemplo fictício nos docs copiados para `metodo/` fica
    rotulado como fictício; em arquivo governante (SOUL/IDENTITY/MEMORY/
    AGENTS/índice/ficha/outbox) apaga-se sempre. Mecanismo rejeitado no
@@ -192,17 +194,25 @@ Passo a passo:
    canal, limites, comando/ferramenta, acesso sem credencial escrita),
    teste em leitura/simulação, agendamento `musimax-automacao-<slug>`
    conferido na lista (cadência manual ou sem suporte = instrução na
-   CONFIG.md e pendência declarada), ficha e URL pública dela no
-   `superficies.json`, entrada no roteiro de coerência, linha no índice,
+   CONFIG.md e pendência declarada), ficha, CONFIG.md e Detail File de automações (se criado) em
+    "arquivos" do `superficies.json` e URL pública dela em "urls"
+    (cobertura exata do passo 4f), entrada no roteiro de coerência, linha
+    no índice,
    atualização da memória, outbox antes de efeito externo e evidência
    da primeira execução — ou bloqueio exato registrado na ficha, no
    índice e na memória.
 7. **Linha de base final e teste de silêncio — ordem canônica, a mesma
    no prompt, neste guia e no método: depois da última escrita nos
    arquivos monitorados**, incluída a automação do passo 6 e o registro
-   completo dela: rodar o script para restabelecer a base e outra vez
-   esperando SEM_NOVIDADE/código 0, Coleta nunca absorve novidade antes do relatório: rodar a coleta, confirmar com `--confirmar-base` depois do registro e rodar outra vez esperando SEM_NOVIDADE/código 0; quem escreve em monitorado restabelece só o próprio item (`--restabelecer --proprio`), mudança externa simultânea continua novidade. evidência na pasta de evidências
-   (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`).
+   completo dela — procedimento fechado, o mesmo do passo 6.5 do prompt:
+    coleta (novidade esperada, código 2, grava só o pendente; coleta nunca
+    absorve novidade antes do relatório), reporte/registro,
+    `--confirmar-base` (BASE_CONFIRMADA/código 0) e coleta outra vez
+    chegando literalmente a SEM_NOVIDADE/código 0; quem escreve em
+    monitorado depois restabelece só o próprio item
+    (`--restabelecer --proprio`) e confere com coleta SEM_NOVIDADE/código
+    0, mudança externa simultânea continua novidade. Evidência na pasta de
+    evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`).
    Depois deste passo, qualquer escrita em arquivo monitorado — correção
    do auditor, registro final na ficha — repete este passo antes do
    relatório; o veredito final do auditor mora na pasta de evidências.

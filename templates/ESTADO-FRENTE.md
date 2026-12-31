@@ -21,7 +21,9 @@ renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma adicional") e
 de todos os arquivos governantes. Arquivo GOVERNANTE e monitorado:
 exemplo fictício é apagado na instalação, e quem escreve aqui
 restabelece a linha de base da coleta ao fim do ciclo. Apague este
-bloco de instrução da cópia instalada. Sem o mecanismo (e), a seção de delta abaixo é removida inteira; sem (c), todo parágrafo de linha de base/restabelecimento é removido; sem (f), nenhuma menção a auditor sobra (autochecagem declarada); sem (d), delta registra correção aplicada no caso, sem regra nova.
+bloco de instrução da cópia instalada. Sem o mecanismo (a), esta
+ficha não existe: o registro reduzido mora na MEMORY e nenhuma ficha
+é criada. Sem o mecanismo (e), a seção de delta abaixo é removida inteira; sem (c), todo parágrafo de linha de base/restabelecimento é removido; sem (f), nenhuma menção a auditor sobra (autochecagem declarada); sem (d), delta registra correção aplicada no caso, sem regra nova.
 -->
 
 # Ficha da frente — {{NOME_DA_FRENTE}}

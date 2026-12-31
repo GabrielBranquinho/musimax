@@ -190,7 +190,6 @@ queima orçamento mesmo quando nada aconteceu.
   (script que observa estado, coleta programada que compara) e só chama o
   agente quando há novidade, divergência ou falha. Sem novidade =
   silêncio para a pessoa. Custo honesto: com o executor agendado `musimax-coleta-diaria` cumprindo os 4 critérios (dispara no horário sem acordar o agente, comando exato do script, código 0 não acorda ninguém, código 2 entrega a saída integral ao agente) e conferido por teste registrado, sem novidade o agente nem acorda; sem isso, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. Canal padrão dos resumos: o chat da instalação, salvo correção no bloco.
-- **Contexto limpo por assunto** Canal fora do chat só com destino e acesso coletados no bloco; sem destino/acesso, resumo fica no chat e a pendência é declarada.
 - **Contexto limpo por assunto** (seção 6): chat misturado obriga o agente a
   reler tudo e aumenta a chance de confundir frentes.
 
@@ -355,7 +354,7 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
   o script é corrigido e testado: mudança detectada, sem mudança silêncio,
   falha vira novidade). Registro na pasta de evidências (`auditorias/` com o mecanismo (f) aprovado; sem (f), `evidencias/`, sem promessa de auditoria).
   Amostragem, se houver, é **declarada**, com o que ficou fora nomeado —
-  nunca declarar perfeito o que não foi lido. Amostragem só com método, tamanho e excluídos declarados, veredito escopado ao lido — nunca declarar perfeito/coerente o que não foi lido, nem absoluto sobre o conjunto. Cobertura exata do monitoramento: arquivos governantes/índice/fichas/outbox/roteiro/metodo/Detail Files/CONFIGs/script/config/superficies e URLs públicas registradas; agendamento é conferido na mensal (e na rodada diária no modo despertar), não pelo script; superfície nunca registrada não é monitorada. Sem suporte a agendamento ou
+  nunca declarar perfeito o que não foi lido. Amostragem só com método, tamanho e excluídos declarados, veredito escopado ao lido — nunca declarar perfeito/coerente o que não foi lido, nem absoluto sobre o conjunto. Cobertura exata e fechada do monitoramento, a mesma do passo 4f, do índice e do método: em "arquivos", os 4 governantes da raiz (absoluto), INDICE.md, cada ficha criada, outbox.md, coerencia/ROTEIRO.md, os 4 docs de metodo/, cada Detail File criado (absoluto), cada automacoes/<slug>/CONFIG.md, scripts/coleta_estado.py, scripts/coleta-config.json, o próprio superficies.json e o arquivo local de cada superfície registrada (item de mecanismo rejeitado/caído sai da lista); em "urls", só URL pública registrada, sem credencial/token e com host público; fora sempre: auditorias/, evidencias/, base, pendente, trava, log e backup (única exceção temporária: arquivo de teste do executor, só durante o teste, removido ao fim); login/JavaScript e agendamentos não são coletados pelo script — agendamento é conferido na mensal (e na rodada diária no modo despertar); superfície nunca registrada não é monitorada. Sem suporte a agendamento ou
   sem fuso informado, a instrução fica gravada em
   `coerencia/rotina-auditoria-mensal.md` e a pendência é declarada — nunca
   "de pé" sem evidência na lista de agendamentos.

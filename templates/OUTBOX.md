@@ -21,35 +21,52 @@ superfície real — efeito lá = CONFIRMADO sem repetir; efeito ausente
 aguardando decisão da pessoa. Nunca repetição cega, nunca "tudo bem"
 por omissão.
 
-**Chave única, algoritmo exato, com normalização canônica.** Repetição legítima: a chave inclui `discriminador` (ocorrência/data/edição/id do evento; sem repetição prevista, `"unico"`); mesma ação/alvo/conteúdo com discriminador novo é intenção nova, sem discriminador novo é a mesma para sempre — janela de repetição aprovada fica registrada na ficha/CONFIG e, vencida, gera discriminador da janela. Identificador estável não é fundido: URL/@perfil/e-mail/id preservam acento, pontuação e caixa do identificador (só esquema/host em minúsculas); a normalização completa abaixo vale para ação e nome livre. Célula da tabela escapa `\|` e quebra de linha vira `<br>`. Antes de
-serializar, normalize `acao` e `alvo` do mesmo jeito sempre: Unicode
-NFC, minúsculas (casefold), acentos removidos (NFD sem marcas
+**Chave única, algoritmo exato, uma só serialização** (a mesma em
+AGENTS, OUTBOX e método — divergência entre eles é defeito).
+Normalize `acao` e o alvo quando ele é nome livre: Unicode NFC,
+minúsculas (casefold), acentos removidos (NFD sem marcas
 combinantes), qualquer sequência de espaços/quebras vira um espaço
-só, pontas aparadas. O alvo registrado na tabela é o **alvo
-canônico**: identificador estável quando existir (URL, @perfil,
-endereço do destinatário) na forma normalizada; sem identificador,
-o nome normalizado. A forma original legível pode ficar ao lado, mas
-quem entra na chave é só a forma canônica — "Responder  Comentário"
-em "Perfil do Estúdio" e "responder comentario" em "perfil do
-estudio" são a mesma intenção e geram a mesma chave. Serialize o
-objeto `{"acao": <ação normalizada>, "alvo": <alvo canônico>,
+só, pontas aparadas. Alvo que é identificador estável (URL, @perfil,
+e-mail, id) **não** é fundido por essa normalização: preserva acento,
+pontuação e caixa, só esquema/host de URL em minúsculas e pontas
+aparadas. O **alvo canônico** é esse identificador preservado ou, sem
+identificador, o nome normalizado — nunca os dois tratamentos ao
+mesmo tempo; a forma original legível fica ao lado, fora da chave.
+"Responder  Comentário" em "Perfil do Estúdio" e "responder
+comentario" em "perfil do estudio" são a mesma intenção e geram a
+mesma chave; "@Estúdio" e "@estudio" são alvos diferentes. Serialize
+o objeto `{"acao": <ação normalizada>, "alvo": <alvo canônico>,
 "conteudo_sha256": <sha256 hex do conteúdo exato aprovado, bytes
-UTF-8, sem aparar — conteúdo NÃO é normalizado: texto diferente é
-intenção diferente>, "discriminador": <ocorrência ou "unico">,
-"frente": <slug da frente>}` em JSON com chaves
-ordenadas, sem espaços (separadores `,` e `:`), UTF-8. A chave é o
-sha256 hex completo (64 caracteres) dessa serialização. Mesma chave
-já na tabela = mesma intenção: não cria segunda linha nem segundo
-efeito; quem encontra a chave lê o estado dela e segue a
-recuperação, não executa de novo.
+UTF-8, sem aparar nem normalizar — conteúdo diferente é intenção
+diferente>, "discriminador": <ocorrência/data/edição/id em texto
+exato aparado nas pontas; sem repetição prevista, "unico">, "frente":
+<slug exato da frente>}` em JSON com chaves ordenadas, separadores
+`,` e `:`, UTF-8 sem escapar acento. A chave é o sha256 hex completo
+(64 caracteres) dessa serialização. Mesma chave já na tabela = mesma
+intenção: não cria segunda linha nem segundo efeito; quem encontra a
+chave lê o estado dela e segue a recuperação, não executa de novo.
+Repetição legítima só com discriminador novo (janela de repetição
+aprovada registrada na ficha/CONFIG, vencida, gera o discriminador da
+janela); sem discriminador novo, mesma intenção para sempre. Célula
+da tabela escapa `\|` e quebra de linha vira `<br>`.
 
 **Reivindicação com exclusividade (um executor por linha).**
 1. Adquira a trava criando o diretório `outbox.lock/` ao lado deste
-   arquivo e grave dentro dele `dono.txt` com executor (nome do
-   agente + chat/sessão), chave da linha, versão esperada e
-   data/hora. Criação de diretório é atômica e heartbeat (data/hora renovada enquanto a reivindicação durar). Trava com heartbeat fresco (menos de 5 minutos) é esperada, nunca recuperada; recuperação de órfã exige trava com mais de 15 minutos e heartbeat vencido. Criação de diretório é atômica no mesmo sistema de
+   arquivo (criação de diretório é atômica no mesmo sistema de
    arquivos: se já existe, outro executor está reivindicando — releia
-   a tabela e espere; nunca prossiga sem a trava.
+   a tabela e espere; nunca prossiga sem a trava) e grave dentro dele
+   `dono.txt` com executor (nome do agente + chat/sessão), chave da
+   linha, versão esperada, criado em e heartbeat (data/hora).
+   **Quem renova o heartbeat é o executor dono da trava**,
+   reescrevendo `dono.txt` a cada no máximo 2 minutos enquanto a
+   reivindicação/transição durar e antes de cada escrita no outbox.
+   Heartbeat com menos de 5 minutos = trava **viva**: esperar e reler,
+   nunca recuperar nem remover. Entre 5 e 15 minutos = janela de
+   espera: reler a cada minuto, nunca recuperar; se o heartbeat
+   renovar, a trava volta a viva. Só com heartbeat vencido há mais de
+   15 minutos, sem renovação em toda a janela, a trava é órfã
+   recuperável pelo procedimento abaixo. Trava viva nunca é
+   recuperada.
 2. Dentro da trava, releia a tabela e confira estado e versão
    esperados da linha. Sequência de versão fechada: criação =
    PENDENTE versão 1 (chave ausente, conferido dentro da trava);
@@ -67,7 +84,8 @@ recuperação, não executa de novo.
 4. Solte a trava (remova `outbox.lock/`) e só então execute o efeito.
 5. Confirme do mesmo jeito (trava, reler, gravar CONFIRMADO com
    evidência e versão+1, reler, soltar).
-Trava órfã (executor caiu com a trava posta) não é removida no
+Trava órfã (heartbeat vencido há mais de 15 minutos, sem renovação
+na janela de 5–15; trava viva nunca entra aqui) não é removida no
 escuro — procedimento fechado de recuperação:
 a. Reivindique a trava órfã renomeando atomicamente `outbox.lock/`
    para `outbox.lock.recuperacao-<data-hora>-<executor>/`. Renomear
