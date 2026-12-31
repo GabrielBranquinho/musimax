@@ -10,7 +10,7 @@ preencha {{DATA_DA_INSTALACAO}} (data do dia), {{CAMINHO_DO_BACKUP}}
 preenchido quando a trava do outbox não é garantida na plataforma
 (executor único designado; com trava garantida, escreva "trava
 outbox.lock/ garantida neste sistema de arquivos"). Preencha com os caminhos reais criados; caminho corrigido substitui o padrão em todas as linhas. É o mapa que qualquer agente abre
-primeiro para saber onde cada mecanismo mora. Escape de Markdown deste índice: toda célula de tabela (valores, mecanismos, exceções e destinos) escapa barra invertida, barra vertical como \|, quebra de linha como <br> e < > & como entidade quando não é HTML pretendido, com contagem de colunas conferida na leitura de volta; comando exato ou caminho com crase ou quebra de linha nunca vai no code span de uma crase do corpo — vai em bloco cercado com cerca maior que a maior sequência de crases do conteúdo, ou como lista de argumentos JSON, e o placeholder do comando é substituído por essa forma. Apague este bloco da cópia.
+primeiro para saber onde cada mecanismo mora. Escape de Markdown deste índice: toda célula de tabela (valores, mecanismos, exceções e destinos) escapa, nesta ordem: barra invertida como `\\`, barra vertical como \|, quebra de linha como <br> e < > & como entidade quando não é HTML pretendido, com contagem de colunas conferida na leitura de volta; comando exato ou caminho com crase ou quebra de linha nunca vai no code span de uma crase do corpo — vai em bloco cercado com cerca maior que a maior sequência de crases do conteúdo, ou como lista de argumentos JSON, e o placeholder do comando é substituído por essa forma. Apague este bloco da cópia.
 -->
 
 # Índice do estado — onde cada mecanismo do MusiMax mora

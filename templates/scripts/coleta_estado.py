@@ -95,7 +95,11 @@ raiz_estado/log/fuso (parâmetro vence config). Parâmetro repetido é
 que acumula itens (item repetido conta uma vez); flag repetida
 também é FALHA. Chave JSON duplicada em config/superficies/base/
 pendente é "FALHA reason=duplicate_json_key", nunca o último valor em
-silêncio. Valor também pode ir na forma --parâmetro=<valor> (um
+silêncio — regra do log, uma só: duplicada na config ou em
+superficies.json, nenhuma linha de log é escrita (caso 5 dos cinco
+casos sem linha abaixo); duplicada na base ou no pendente, a linha
+de log é escrita normalmente com essa FALHA e base/pendente ficam
+intactos, salvo se outro dos cinco casos se aplicar. Valor também pode ir na forma --parâmetro=<valor> (um
 argumento só, aceita valor começando com --); na forma com espaço,
 valor que começa com -- é aceito (ex.: --proprio '--algo' e
 --proprio '--confirmar-base=<valor>'), e só token EXATAMENTE igual a
@@ -132,16 +136,23 @@ tz=not-informed —, mode=collect|confirm|restore, exit= e output= com a
 saída integral mascarada e escapada numa linha só), inclusive código 0, erro de
 argumento e erro de config — o destino do log é extraído dos
 argumentos/config mesmo quando outro argumento é inválido, e a pasta
-do log é criada se não existir. Casos em que nenhuma linha pode
-existir, declarados: (1) nenhum destino de log foi dado nem é
-extraível (sem --log e config ausente/ilegível sem log); (2) --log sem
-valor; (3) log em destino sem permissão de escrita; (4) log em
-destino protegido (log_self_referential); (5) lista de protegidos
-não enumerável por completo (log_protected_unenumerable) — nos
-casos (4) e (5) o destino protegido fica intacto e nenhuma linha
-é escrita em lugar nenhum nessa rodada. Nesses casos a
-saída é "FALHA ..." código 2 (a falha acorda o agente; silêncio falso
-nunca) e é ela a evidência. Fuso ausente ou inválido (qualquer valor
+do log é criada se não existir. Enumeração única e completa dos
+cinco casos sem linha de log, a mesma em todo lugar que os cita:
+(1) nenhum destino de log dado nem extraível (sem --log e config
+ausente/ilegível sem log); (2) --log sem valor (nunca cai para o
+log da config); (3) log em destino sem permissão de escrita ou não
+regular (log_write_failed); (4) log em destino protegido
+(log_self_referential); (5) lista de protegidos não enumerável por
+completo — superficies ilegível ou ambiguidade de invocação
+(parâmetro/flag repetido, chave duplicada na config, argumento
+desconhecido, valor ausente) — (log_protected_unenumerable). Nos
+casos (4) e (5) o protegido fica intacto e nenhuma linha é escrita
+em lugar nenhum nessa rodada; em todos os cinco, a saída é
+"FALHA ..." código 2 (a falha acorda o agente; silêncio falso
+nunca) e é ela a evidência. O destino do log é validado contra os
+protegidos ANTES de qualquer efeito (trava, pendente ou base):
+log protegido ou protegidos não enumeráveis abortam a rodada
+antes de executar, sem gravar pendente nem base. Fuso ausente ou inválido (qualquer valor
 que não seja IANA válido nem o literal "não informado") também é FALHA
 código 2, com a linha de log carimbada sem deslocamento, rotulada
 tz=missing ou com o fuso inválido nomeado em tz=, com todo
@@ -239,9 +250,12 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   deslocamento (nunca UTC inventado); o literal "não informado" é
   valor explícito válido desse ramo e coleta normalmente.
 - identidade de destino/item é pelo arquivo, não pela grafia:
-  symlink, hardlink, .., pasta pai symlinkada e, em sistema sem
-  distinção de caixa, grafia que só difere na caixa contam como o
-  mesmo arquivo (samefile/inode quando existe). Log que resolve
+  symlink, hardlink, .., pasta pai symlinkada e, em sistema ou
+  pasta sem distinção de caixa (macOS, Windows e também Linux com
+  pasta sem distinção de caixa, detectada por sondagem somente
+  leitura da pasta), grafia que só difere na caixa contam como o
+  mesmo arquivo (samefile/inode quando existe) — inclusive destino
+  ainda inexistente diferindo só na caixa de um protegido. Log que resolve
   para superficies, config, qualquer arquivo monitorado, base,
   pendente, trava/dono ou o próprio script NUNCA recebe a linha —
   e nenhum destino de escrita (superficies, base, pendente, trava,
@@ -268,9 +282,14 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   original (repeated_parameter, duplicate_json_key,
   unknown_argument ou missing_value). --log sem valor é valor
   ausente: nunca cai para o log da config nem escreve linha.
-  nem quando outro argumento é inválido e é essa FALHA que seria
-  logada: sai FALHA reason=log_self_referential código 2 e o
-  destino protegido fica intacto. Gravação de base/pendente não
+  Log em destino protegido nunca recebe a linha, nem quando outro
+  argumento é inválido e é essa FALHA que seria logada: sai FALHA
+  reason=log_self_referential código 2 e o destino protegido fica
+  intacto. E a conferência log × protegidos (monitorados
+  incluídos) acontece antes de qualquer efeito: com destinos
+  resolvidos, log protegido ou protegidos não enumeráveis abortam
+  antes de executar — nenhum pendente/base é gravado nessa rodada.
+  Gravação de base/pendente não
   quebra symlink (grava o alvo, inclusive pendurado, e o link
   fica) nem hardlink (conteúdo novo no mesmo inode; nesse ramo a
   troca é escrita no lugar a partir do temporário conferido, não
@@ -449,16 +468,52 @@ def _dentro(caminho_real, pasta_real):
         pasta_real + os.sep)
 
 
+_CACHE_PASTA_SEM_CAIXA = {}
+
+
+def _pasta_sem_caixa(caminho):
+    """True se a pasta existente mais próxima de caminho não
+    distingue caixa (macOS, Windows, Linux com pasta sem distinção
+    de caixa). Sondagem somente leitura, sem criar nada: a grafia
+    com a caixa trocada do nome da pasta existente resolve para a
+    mesma pasta (samefile) só em sistema/pasta sem distinção; em
+    sistema que distingue, ou ela não existe, ou é outra pasta."""
+    if sys.platform in ("darwin", "win32"):
+        return True
+    pasta = os.path.dirname(os.path.abspath(caminho))
+    while pasta and not os.path.isdir(pasta):
+        pai = os.path.dirname(pasta)
+        if pai == pasta:
+            return False
+        pasta = pai
+    if pasta in _CACHE_PASTA_SEM_CAIXA:
+        return _CACHE_PASTA_SEM_CAIXA[pasta]
+    resultado = False
+    nome = os.path.basename(pasta)
+    trocado = nome.swapcase()
+    if trocado != nome:
+        candidato = os.path.join(os.path.dirname(pasta), trocado)
+        try:
+            resultado = os.path.samefile(pasta, candidato)
+        except OSError:
+            resultado = False
+    _CACHE_PASTA_SEM_CAIXA[pasta] = resultado
+    return resultado
+
+
 def _mesmo_destino(a, b):
     """Mesmo arquivo por qualquer apelido: symlink, hardlink, ..,
-    pasta pai symlinkada e, em sistema de arquivos sem distinção de
-    caixa (macOS/Windows), grafia que só difere na caixa. Em sistema
-    que distingue caixa, A.md e a.md existentes são arquivos
-    distintos (samefile decide pelo inode, não pela grafia)."""
+    pasta pai symlinkada e, em sistema ou pasta sem distinção de
+    caixa (macOS, Windows e Linux com pasta sem distinção, por
+    sondagem somente leitura), grafia que só difere na caixa —
+    inclusive destino ainda inexistente diferindo só na caixa de
+    um protegido. Em sistema que distingue caixa, A.md e a.md
+    existentes são arquivos distintos (samefile decide pelo
+    inode, não pela grafia)."""
     if _real(a) == _real(b):
         return True
-    if sys.platform in ("darwin", "win32") and \
-            _real(a).casefold() == _real(b).casefold():
+    if _real(a).casefold() == _real(b).casefold() and \
+            (_pasta_sem_caixa(a) or _pasta_sem_caixa(b)):
         return True
     try:
         return os.path.samefile(a, b)
@@ -1643,11 +1698,76 @@ def _invocacao_ambigua(argv):
     return _config_com_duplicada(argv)
 
 
+def _modo(argv):
+    """Modo pelo parser de verdade: --confirmar-base/--restabelecer
+    só contam em posição de flag; como valor de --proprio (forma
+    com igual, ex.: --proprio=--confirmar-base) ou de outro
+    parâmetro, são item/valor, nunca o modo da rodada."""
+    confirmar = restabelecer = False
+    i = 0
+    while i < len(argv):
+        bruto = argv[i]
+        nome, igual, _valor = bruto.partition("=")
+        if nome in PARAMETROS_FLAG and not igual:
+            if nome == "--confirmar-base":
+                confirmar = True
+            else:
+                restabelecer = True
+            i += 1
+            continue
+        if nome in PARAMETROS_VALOR and not igual:
+            i += 2  # pula o valor, mesmo se ele for "--confirmar-base"
+            continue
+        i += 1
+    return ("confirm" if confirmar
+            else "restore" if restabelecer else "collect")
+
+
+def _falha_log_antes(destinos):
+    """Valida o destino do log contra os protegidos ANTES de
+    qualquer efeito (trava, pendente, base). Devolve o texto de
+    saída FALHA código 2 quando a rodada deve abortar sem executar
+    e sem linha de log (casos 4 e 5 dos cinco), ou None quando o
+    log pode ser escrito ao final. A falha original é reproduzida
+    só com leitura, sem efeito."""
+    log = destinos["log"]
+    base = destinos["base"]
+    protegidos = _protegidos_do_log([], destinos)
+    if protegidos is None:
+        try:
+            validar_superficies(
+                _ler_json_limitado(destinos["superficies"]))
+            original = "FALHA reason=invalid_surfaces"
+        except ErroColeta as exc:
+            original = exc.linha()
+        except Exception as exc:
+            original = (f"FALHA reason=invalid_surfaces "
+                        f"detail={_q(_detalhe_excecao(exc))}")
+        return ("FALHA reason=log_protected_unenumerable\n"
+                + original + "\n")
+    dentro_trava = _dentro(_real(log), _real(base + ".lock"))
+    if dentro_trava or _algum_mesmo(log, protegidos):
+        original = "FALHA reason=coincident_destinations"
+        try:
+            arquivos, _urls = validar_superficies(
+                _ler_json_limitado(destinos["superficies"]))
+            for item in arquivos:
+                caminho_item = item if os.path.isabs(item) else \
+                    os.path.join(destinos["raiz_estado"], item)
+                if _mesmo_destino(log, caminho_item):
+                    original = ErroColeta(
+                        "self_referential_item", item).linha()
+                    break
+        except Exception:
+            pass
+        return "FALHA reason=log_self_referential\n" + original + "\n"
+    return None
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
-    modo = ("confirm" if "--confirmar-base" in argv
-            else "restore" if "--restabelecer" in argv else "collect")
+    modo = _modo(argv)
     destinos = None
     saida = io.StringIO()
     try:
@@ -1664,6 +1784,12 @@ def main(argv=None):
         if erro_fuso:
             codigo = 2
             saida.write(erro_fuso.linha() + "\n")
+        elif (falha_log := _falha_log_antes(destinos)) is not None:
+            # Log protegido ou protegidos não enumeráveis: aborta
+            # antes de qualquer efeito (trava/pendente/base) e sem
+            # linha de log; a saída FALHA é a evidência.
+            print(sanitizar(falha_log), end="")
+            return 2
         else:
             try:
                 with contextlib.redirect_stdout(saida):
