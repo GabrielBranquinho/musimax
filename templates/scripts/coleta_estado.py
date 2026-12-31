@@ -80,7 +80,15 @@ saída é "FALHA ..." código 2 (a falha acorda o agente; silêncio falso
 nunca) e é ela a evidência. Fuso ausente ou inválido (qualquer valor
 que não seja IANA válido nem o literal "não informado") também é FALHA
 código 2, com a linha de log carimbada sem deslocamento, rotulada
-sem-fuso ou com o fuso inválido nomeado — nunca em UTC inventado. O
+sem-fuso ou com o fuso inválido nomeado — nunca em UTC inventado.
+Exceção nomeada, ramo sem-tzdata: fuso com forma IANA válida num
+sistema sem base de fusos local (ZoneInfo sem tzdata — comum em
+Windows sem o pacote tzdata) NÃO é FALHA permanente: coleta, base e
+log funcionam, o carimbo sai pela leitura do relógio local sem
+deslocamento, rotulado fuso=<fuso>-sem-tzdata, e a pendência de
+instalar tzdata/corrigir o ambiente fica declarada nesse rótulo. Com
+tzdata presente e o nome ausente dela, continua FALHA de fuso
+inválido; sem tzdata, nome sem forma IANA também é FALHA. O
 literal "não informado" não é falha: é o ramo fechado sem fuso
 governante (B3 não legível e sem resposta, B3 não aprovado, ou fuso
 respondido não-IANA citado como pendente na instalação); com ele a
@@ -92,7 +100,16 @@ Concorrência: a trava é o diretório <base>.lock/ ao lado da base
 encontra a trava sai FALHA código 2 sem tocar base/pendente — nunca
 duas coletas gravando ao mesmo tempo. Trava com mais de 15 minutos é
 declarada obsoleta na FALHA, mas NÃO é roubada pelo script: quem
-recupera é o agente, conferindo se há coleta viva. Gravação de
+recupera é o agente, conferindo se há coleta viva. Trava sem
+dono/heartbeat legível (caiu entre criar o diretório e gravar o dono)
+segue o mesmo critério do outbox, mtime+espera: idade pelo mtime mais
+recente entre a trava e qualquer arquivo dentro dela, mtime no futuro
+é trava viva; menos de 5 minutos espera, 5–15 é janela de espera
+relendo a cada minuto, e só com mais de 15 minutos e duas leituras
+separadas por pelo menos 2 minutos com mtime/conteúdo inalterados o
+agente recupera — dono/heartbeat fresco ou mtime mudado depois da
+renomeação significa trava viva: não recuperar, restaurar se o lugar
+estiver livre ou registrar a evidência e esperar a vigente. Gravação de
 base/pendente usa arquivo temporário único na mesma pasta + rename
 atômico, nunca um .tmp fixo compartilhado.
 
@@ -116,7 +133,16 @@ Validação de entrada (tudo que não passa é FALHA código 2):
 - config/destinos: superficies, base, raiz_estado, log e fuso são
   obrigatórios e explícitos (config completa e/ou parâmetros; parâmetro
   vence config). Config vazia/incompleta, destino ausente, destinos de
-  arquivo coincidentes ou raiz inexistente são FALHA código 2 — nenhum
+  arquivo coincidentes ou raiz inexistente são FALHA código 2. Os
+  destinos derivados da base — pendente (<base>.pendente.json), trava
+  (<base>.lock/) e dono.txt dentro dela — também são destinos: precisam
+  ser distintos de superficies/base/log/config e não conter nenhum
+  deles; log, superficies ou config dentro da trava é FALHA. Arquivo
+  monitorado que resolve para base, pendente, log ou para dentro da
+  trava é autorreferência e sai FALHA código 2 nomeando o item — base,
+  pendente, log e trava nunca entram em "arquivos" (mudam a cada
+  disparo e gerariam novidade perpétua); superficies.json, a config e
+  o próprio script podem ser monitorados. Nenhum
   destino padrão silencioso, nenhum log omitido por omissão, nenhum
   fuso local presumido: fuso ausente/inválido é FALHA com carimbo sem
   deslocamento (nunca UTC inventado); o literal "não informado" é
@@ -493,14 +519,35 @@ def resolver_destinos(argv):
             "destinos da coleta incompletos, falta explícito: "
             + ", ".join(faltantes)
             + "; nenhum destino padrão silencioso é usado")
+    destinos["config"] = (_absoluto(valores["config"], os.getcwd())
+                          if "config" in valores else None)
+    # Destinos derivados da base também são destinos: pendente, trava e
+    # dono.txt precisam ser distintos dos demais e não conter nenhum.
+    pendente = destinos["base"] + ".pendente.json"
+    trava = destinos["base"] + ".lock"
+    dono = os.path.join(trava, "dono.txt")
     arquivos_destino = [destinos[c] for c in ("superficies", "base", "log")]
-    if "config" in valores:
-        arquivos_destino.append(_absoluto(valores["config"], os.getcwd()))
+    if destinos["config"]:
+        arquivos_destino.append(destinos["config"])
+    arquivos_destino += [pendente, dono]
     normalizados = [os.path.normpath(c) for c in arquivos_destino]
     if len(set(normalizados)) != len(normalizados):
         raise ValueError(
             "destinos da coleta coincidentes (superficies/base/log/config "
-            "precisam ser arquivos distintos)")
+            "e os derivados pendente/trava/dono.txt precisam ser "
+            "arquivos distintos)")
+    trava_norm = os.path.normpath(trava)
+    for caminho in normalizados:
+        if caminho == trava_norm or caminho.startswith(trava_norm + os.sep):
+            if caminho != os.path.normpath(dono):
+                raise ValueError(
+                    "destino da coleta dentro da trava derivada da base "
+                    f"({trava}): {caminho}; log, superficies, config, "
+                    "base e pendente ficam fora da trava")
+    if os.path.normpath(destinos["raiz_estado"]) == trava_norm:
+        raise ValueError(
+            "raiz_estado coincide com a trava derivada da base: "
+            f"{trava}")
     for chave in ("superficies", "base", "log"):
         if os.path.isdir(destinos[chave]):
             raise ValueError(
@@ -552,6 +599,27 @@ def extrair_log(argv):
     return None
 
 
+def extrair_base(argv):
+    """Destino da base mesmo com argumento/config inválido (best-effort)."""
+    for i, nome in enumerate(argv):
+        if nome == "--base" and i + 1 < len(argv) and argv[i + 1].strip():
+            return _absoluto(argv[i + 1], os.getcwd())
+    for i, nome in enumerate(argv):
+        if nome == "--config" and i + 1 < len(argv):
+            try:
+                caminho = _absoluto(argv[i + 1], os.getcwd())
+                with open(caminho, encoding="utf-8") as f:
+                    config = json.load(f)
+                if isinstance(config, dict) \
+                        and isinstance(config.get("base"), str) \
+                        and config["base"].strip():
+                    return _absoluto(config["base"],
+                                     os.path.dirname(caminho))
+            except Exception:
+                return None
+    return None
+
+
 FUSO_NAO_INFORMADO = "não informado"
 
 
@@ -575,6 +643,21 @@ def carimbo(destinos):
         from zoneinfo import ZoneInfo
         zona = ZoneInfo(fuso)
     except Exception:
+        # Ramo nomeado sem-tzdata: sistema sem base de fusos local não
+        # transforma fuso IANA válido em FALHA permanente. Com tzdata
+        # presente e nome ausente dela, é fuso inválido de verdade.
+        zonas = set()
+        try:
+            from zoneinfo import available_timezones
+            zonas = available_timezones()
+        except Exception:
+            zonas = set()
+        forma_iana = bool(re.fullmatch(
+            r"[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)+", fuso)) \
+            or fuso in ("UTC", "Etc/UTC", "GMT", "Etc/GMT")
+        if forma_iana and (not zonas or fuso in zonas):
+            return (datetime.datetime.now().isoformat(timespec="seconds"),
+                    f"{sanitizar(fuso)}-sem-tzdata", None)
         return (datetime.datetime.now().isoformat(timespec="seconds"),
                 sanitizar(fuso),
                 f"fuso aprovado inválido: {sanitizar(fuso)}")
@@ -659,6 +742,31 @@ def coletar(destinos):
     with open(destinos["superficies"], encoding="utf-8") as f:
         arquivos, urls = validar_superficies(json.load(f))
     atual, falhados, problemas = {}, set(), []
+    # Autorreferência: base, pendente, log e trava mudam a cada disparo;
+    # monitorá-los geraria novidade perpétua. FALHA nomeando o item.
+    proibidos = {os.path.normpath(destinos["base"]),
+                 os.path.normpath(destinos["base"] + ".pendente.json"),
+                 os.path.normpath(destinos["log"])}
+    trava_norm = os.path.normpath(destinos["base"] + ".lock")
+    resolvidos = {}
+    for item in arquivos:
+        caminho_resolvido = os.path.normpath(
+            item if os.path.isabs(item) else os.path.join(
+                destinos["raiz_estado"], item))
+        if caminho_resolvido in proibidos or \
+                caminho_resolvido == trava_norm or \
+                caminho_resolvido.startswith(trava_norm + os.sep):
+            raise ValueError(
+                "arquivo monitorado autorreferente: "
+                f"{sanitizar(item)} resolve para base, pendente, log "
+                "ou dentro da trava derivada da base; esses destinos "
+                "nunca entram em \"arquivos\"")
+        if caminho_resolvido in resolvidos:
+            raise ValueError(
+                "arquivo monitorado duplicado por caminhos diferentes: "
+                f"{sanitizar(resolvidos[caminho_resolvido])} e "
+                f"{sanitizar(item)} resolvem para o mesmo arquivo")
+        resolvidos[caminho_resolvido] = item
     for item in arquivos:
         chave = f"arquivo:{sanitizar(item)}"
         caminho = item if os.path.isabs(item) else os.path.join(
@@ -884,6 +992,25 @@ def main(argv=None):
                             f"{sanitizar(exc)}\n")
     texto = sanitizar(saida.getvalue())
     log = (destinos.get("log") if destinos else None) or extrair_log(argv)
+    if log:
+        # Log autorreferente (base, pendente ou dentro da trava) nunca
+        # recebe a linha: escrever ali corromperia o pendente/base.
+        base_extraida = (destinos.get("base") if destinos else None) \
+            or extrair_base(argv)
+        if base_extraida:
+            log_norm = os.path.normpath(log)
+            trava_norm = os.path.normpath(base_extraida + ".lock")
+            if log_norm in (os.path.normpath(base_extraida),
+                            os.path.normpath(
+                                base_extraida + ".pendente.json")) \
+                    or log_norm == trava_norm \
+                    or log_norm.startswith(trava_norm + os.sep):
+                print("FALHA log autorreferente: o destino do log "
+                      "coincide com base, pendente ou trava derivada "
+                      "da base; nenhuma linha foi gravada ali")
+                if texto.strip():
+                    print(texto, end="" if texto.endswith("\n") else "\n")
+                return 2
     if log:
         try:
             os.makedirs(os.path.dirname(os.path.abspath(log)),
