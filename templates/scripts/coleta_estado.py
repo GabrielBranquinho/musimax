@@ -16,7 +16,7 @@ public host): fetches the body with no login and signs success HTTP
 status + bytes read + body sha256 + masked final URL after validated
 redirects + truncated yes/no.
 
-IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-<n>, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores do script para esse campo (glosa traduzível, fora dos tokens), PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado", .corrompido-<data>, unico, "atual", "removidos", chave, versao_esperada, criado_em, heartbeat, executor, pid=, start=, heartbeat= — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os comentários e as docstrings internas em português do script copiado verbatim (scripts/coleta_estado.py não se traduz na instalação em outro idioma: traduzir o código quebraria a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: SOUL.md, IDENTITY.md, MEMORY.md, AGENTS.md, ESTADO-FRENTE.md, OUTBOX.md, INDICE-ESTADO.md, metodo-operacional.md, agente-de-especificacao.md, como-funciona-junto.md, instalacao-e-primeira-semana.md, evidencias.md, musimax-estado/, INDICE.md, frentes/<slug>/ESTADO.md, metodo/, coerencia/ROTEIRO.md, auditorias/, evidencias/, outbox.md, superficies.json, scripts/coleta_estado.py, scripts/coleta-config.json, estado-coleta.json, estado-coleta.json.pendente.json, estado-coleta.json.lock/, coleta-disparos.log, INVENTARIO.md, automacoes/<slug>/CONFIG.md, outbox.lock/, outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/, musimax-metodo/, musimax-auditorias/, musimax-evidencias/, musimax-dados-aprovados.md, backup-antes-do-musimax-AAAA-MM-DD/, rotina-monitoramento.md, coerencia/rotina-auditoria-mensal.md, evidencias-teste/arquivo-teste-executor.md, dono.txt, frente-<n>, instalacao-musimax, automacao-<posição>, "arquivos", "urls", musimax-monitoramento-diario, musimax-auditoria-coerencia-mensal, musimax-coleta-diaria, musimax-automacao-<slug>, musimax-vigia-<slug>, trabalho, formacao, objetivos, projetos, como-aprende, estudos, financas, familia-saude-valores, equipamentos, conteudo-publico, automacoes, superficies, base, raiz_estado, log, fuso, --superficies, --base, --raiz-estado, --log, --fuso, --config, --confirmar-base, --restabelecer, --proprio, SEM_NOVIDADE, NOVIDADE, FALHA, BASE_CONFIRMADA, BASE_RESTABELECIDA, reason=, item=, detail=, tz=, mode=, exit=, output=, file:, url: e os valores do script para esse campo, mais os valores neutros de mode=/reason= enumerados na docstring do script e o campo token= do dono.txt (exceção técnica declarada, fora da contagem de tokens; glosa traduzível, fora dos tokens), PENDENTE, EXECUTANDO, CONFIRMADO, INCERTO, acao, alvo, conteudo_sha256, discriminador, frente, "não informado", .corrompido-<data>, unico, "atual", "removidos", chave, versao_esperada, criado_em, heartbeat, executor, pid=, start=, heartbeat= — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os comentários e as docstrings internas em português do script copiado verbatim (scripts/coleta_estado.py não se traduz na instalação em outro idioma: traduzir o código quebraria a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo escrevível desse ramo é ~/workspace/musimax-dados-aprovados.md, e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
 
 Protocolo de saída (tokens neutros, iguais em qualquer idioma da
 instalação — a decisão é pelo CÓDIGO, nunca pelo texto; nenhuma
@@ -29,7 +29,7 @@ campo, mascarado se for credencial/token):
 - código 0, "BASE_CONFIRMADA" / "BASE_RESTABELECIDA": a base foi
   gravada pelo modo de confirmação/restabelecimento (abaixo).
 - código 2, uma linha "NOVIDADE reason=new_item|changed|removed_item|
-  changed_since_pending|external_not_absorbed item=..." ou
+  changed_since_pending|external_not_absorbed|own_not_absorbed item=..." ou
   "FALHA `reason=<código>` ..." por item: mudou, é item novo/removido, ou
   a leitura não aconteceu. Falha nunca vira "tudo bem" por omissão.
   Códigos de FALHA: unknown_argument, missing_value,
@@ -406,12 +406,14 @@ import ipaddress
 import json
 import os
 import re
+import secrets
 import socket
 import stat
 import sys
 import threading
 import time
 import tempfile
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -435,29 +437,40 @@ _SEGMENTOS_SENSIVEIS = {
     "authorization", "credential", "credentials", "session", "cookie",
     "key", "sig", "signature", "jwt", "bearer", "otp", "code",
     "private", "apikey", "accesskey", "clientsecret", "accesstoken",
-    "oauth",
+    "oauth", "oauth2", "senha", "senhas", "clave", "contrasena",
+    "passwort", "parola", "palavrapasse", "motdepasse",
     "refreshtoken", "idtoken", "privatekey", "sessionid", "authkey",
 }
 _PADRAO_SEGREDO = re.compile(
     r"((?:token|access_token|refresh_token|id_token|api[_-]?key|"
     r"access[_-]?key|auth[_-]?key|private[_-]?key|secret|client_secret|"
-    r"password|passwd|pwd|signature|sig|auth|authorization|credential|"
+    r"password|passwd|pwd|senha|senhas|clave|contrase(?:n|\u00f1)a|"
+    r"passwort|parola|palavra[-_ ]?passe|mot[-_ ]de[-_ ]passe|"
+    r"signature|sig|auth|authorization|oauth2?|credential|"
     r"session|cookie|jwt|bearer|otp|code|key)"
-    r"\s*[=:]\s*)[^\s&;\"']+", re.IGNORECASE)
+    r"\s*[=:]\s*)(?:\"[^\"]*\"|'[^']*'|[^\s&;\"']+)",
+    re.IGNORECASE)
 # Nomes fortes para token no caminho (path): /token/<valor>,
-# /auth/<valor> e /oauth/<valor> rejeitam e mascaram
-# (auth/authorization/oauth são fortes, mesmo que /auth/login
-# também caia); /code/<id> não é token.
+# /auth/<valor>, /oauth/<valor> e /oauth2/<valor> rejeitam e
+# mascaram (auth/authorization/oauth/oauth2 são fortes, mesmo
+# que /auth/login também caia); /code/<id> não é token.
 _SEGMENTOS_FORTES = {
     "token", "secret", "password", "passwd", "pwd", "credential",
     "credentials", "session", "cookie", "jwt", "bearer", "otp",
     "private", "signature", "sig", "apikey", "accesskey", "authkey",
-    "auth", "authorization", "oauth",
+    "auth", "authorization", "oauth", "oauth2", "senha", "senhas",
+    "clave", "contrasena", "passwort", "parola", "palavrapasse",
+    "motdepasse",
     "privatekey", "clientsecret", "accesstoken", "refreshtoken",
     "idtoken", "sessionid",
 }
 _PADRAO_JWT = re.compile(r"^eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"
                          r"\.[A-Za-z0-9_-]{8,}$")
+# JWT aninhado: em valor de query/fragmento de QUALQUER chave
+# (next=, redirect=, state=...), em qualquer posição do valor
+# decodificado, rejeita sem baixar e mascara.
+_PADRAO_JWT_EMBUTIDO = re.compile(
+    r"eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}")
 # Nomes IANA de um segmento só (base tz), válidos mesmo sem tzdata.
 _FUSOS_SEM_BARRA = {
     "CET", "CST6CDT", "EET", "EST", "EST5EDT", "Factory", "GMT",
@@ -489,6 +502,10 @@ def _q(valor):
 def _detalhe_excecao(exc):
     errno = getattr(exc, "errno", None)
     return f"{type(exc).__name__}:{errno}" if errno else type(exc).__name__
+
+
+def _nfc(texto):
+    return unicodedata.normalize("NFC", str(texto))
 
 
 def _real(caminho):
@@ -571,9 +588,9 @@ def _pasta_distinque_caixa(pasta):
 
 def _prova_distincao_entre(a_real, b_real):
     """Prova da pasta pai do primeiro componente que difere só na
-    caixa entre dois caminhos reais de mesmo casefold."""
-    comp_a = a_real.split(os.sep)
-    comp_b = b_real.split(os.sep)
+    caixa entre dois caminhos reais de mesmo casefold (NFC)."""
+    comp_a = _nfc(a_real).split(os.sep)
+    comp_b = _nfc(b_real).split(os.sep)
     for i, (ca, cb) in enumerate(zip(comp_a, comp_b)):
         if ca != cb and ca.casefold() == cb.casefold():
             pai = os.sep.join(comp_a[:i]) or os.sep
@@ -582,14 +599,19 @@ def _prova_distincao_entre(a_real, b_real):
 
 
 def _dentro(caminho_real, pasta_real):
-    if caminho_real == pasta_real or caminho_real.startswith(
-            pasta_real + os.sep):
+    # Contenção em NFC: grafia NFD dentro de pasta NFC (e o
+    # inverso) é dentro, fail-closed — mount que não distingue
+    # normalização (APFS e afins) trataria como o mesmo destino;
+    # sem prova de distinção de normalização, nunca "fora".
+    caminho_nfc, pasta_nfc = _nfc(caminho_real), _nfc(pasta_real)
+    if caminho_nfc == pasta_nfc or caminho_nfc.startswith(
+            pasta_nfc + os.sep):
         return True
     # Contenção diferindo só na caixa: fail-closed, salvo prova da
     # pasta pai do componente que difere (irmã legítima em pasta
     # que distingue não é falso positivo por a trava estar vazia).
-    dobrado = caminho_real.casefold()
-    pasta_dobrada = pasta_real.casefold()
+    dobrado = caminho_nfc.casefold()
+    pasta_dobrada = pasta_nfc.casefold()
     if dobrado == pasta_dobrada or dobrado.startswith(
             pasta_dobrada + os.sep):
         return not _prova_distincao_entre(caminho_real, pasta_real)
@@ -612,7 +634,12 @@ def _mesmo_destino(a, b):
         return True
     if _mesmo_arquivo(a, b):
         return True
-    if _real(a).casefold() == _real(b).casefold():
+    # NFC × NFD do mesmo nome: mesmo destino fail-closed (mount
+    # insensível a normalização funde os dois; vale para log,
+    # monitorado e destino corrigido, que passam por aqui).
+    if _nfc(_real(a)) == _nfc(_real(b)):
+        return True
+    if _nfc(_real(a)).casefold() == _nfc(_real(b)).casefold():
         if os.path.lexists(a) and os.path.lexists(b):
             return False
         return not _prova_distincao_entre(_real(a), _real(b))
@@ -657,6 +684,8 @@ def _segmentos(nome):
         if decodificado == texto:
             break
         texto = decodificado
+    texto = "".join(c for c in unicodedata.normalize("NFD", texto)
+                    if not unicodedata.combining(c))
     texto = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", texto)
     return [s for s in re.split(r"[^A-Za-z0-9]+", texto.lower()) if s]
 
@@ -678,7 +707,7 @@ def _trecho_sensivel(trecho):
             if nova == decodificada:
                 break
             decodificada = nova
-        if _PADRAO_JWT.match(decodificada):
+        if _PADRAO_JWT_EMBUTIDO.search(decodificada):
             return True
         if "=" in decodificada or ":" in decodificada:
             m = re.match(r"^([^=:]+)[=:](.*)$", decodificada)
@@ -707,9 +736,12 @@ def _chave_sensivel(nome):
         if decodificado == texto:
             break
         texto = decodificado
+    texto = "".join(c for c in unicodedata.normalize("NFD", texto)
+                    if not unicodedata.combining(c))
     texto = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", texto)
     segmentos = [s for s in re.split(r"[^A-Za-z0-9]+", texto.lower()) if s]
-    return any(s in _SEGMENTOS_SENSIVEIS for s in segmentos)
+    return any(s in _SEGMENTOS_SENSIVEIS for s in segmentos) or \
+        "".join(segmentos) in _SEGMENTOS_SENSIVEIS
 
 
 def mascarar_url(url):
@@ -733,7 +765,14 @@ def mascarar_url(url):
         for par in re.split(r"[&;]", texto):
             if "=" in par:
                 nome, valor = par.split("=", 1)
-                if _chave_sensivel(nome):
+                decodificado = valor
+                for _ in range(3):
+                    nova = urllib.parse.unquote(decodificado)
+                    if nova == decodificado:
+                        break
+                    decodificado = nova
+                if _chave_sensivel(nome) or \
+                        _PADRAO_JWT_EMBUTIDO.search(decodificado):
                     valor = "***"
                 pares.append(f"{nome}={valor}")
             elif par and _chave_sensivel(par):
@@ -777,8 +816,12 @@ def _mascarar_trecho(trecho):
             if nova == decodificada:
                 break
             decodificada = nova
-        if _PADRAO_JWT.match(decodificada):
-            saida.append("***")
+        if _PADRAO_JWT_EMBUTIDO.search(decodificada):
+            m = re.match(r"^([^=:]+)([=:])(.*)$", parte)
+            if m:
+                saida.append(f"{m.group(1)}{m.group(2)}***")
+            else:
+                saida.append("***")
             continue
         m = re.match(r"^([^=:]+)([=:])(.*)$", parte)
         if m and m.group(3) and _chave_sensivel(m.group(1)):
@@ -798,25 +841,68 @@ def _mascarar_trecho(trecho):
 
 
 def sanitizar(texto):
-    """Mascara credencial/token em qualquer texto antes de imprimir/gravar."""
+    """Mascara credencial/token em qualquer texto antes de imprimir/gravar.
+
+    Família inteira: Authorization com QUALQUER esquema
+    (Basic/Token/Bearer/Digest/... ou sem esquema) mascara o
+    valor, inclusive entre aspas; Bearer/Token soltos idem;
+    nome sensível percent-codificado (%6f%61uth = oauth) é
+    decodificado antes de conferir; senha= e equivalentes
+    (clave/contraseña/passwort/parola/palavra-passe) mascaram.
+    """
     texto = str(texto)
     texto = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^/@\s]+@",
                    r"\1***@", texto)
-    # Authorization: Bearer <valor> — mascara o valor, não só Bearer.
-    texto = re.sub(r"(?i)(authorization\s*:\s*)(?:bearer\s+)?[^\s\"',;]+",
-                   r"\1***", texto)
-    texto = re.sub(r"(?i)\b(bearer)\s+[^\s\"',;]+", r"\1 ***", texto)
+    # Authorization: <esquema> <valor> — mascara esquema+valor,
+    # valor entre aspas incluído; sem esquema, mascara o valor.
+    texto = re.sub(
+        r"(?i)(authorization\s*:\s*)"
+        r"(?:[A-Za-z][A-Za-z0-9+.-]*\s+)?"
+        r"(?:\"[^\"]*\"|'[^']*'|[^\s,;]+)",
+        r"\1***", texto)
+    texto = re.sub(
+        r"(?i)\b(bearer|token)\s+"
+        r"(?:\"[^\"]*\"|'[^']*'|[^\s,;]+)",
+        r"\1 ***", texto)
+    # Nome sensível percent-codificado seguido de /valor ou
+    # =valor/:valor: decodifica o nome antes de conferir.
+    # Varredura sem consumir o valor de nome não sensível: em
+    # exemplo.com/%6f%61uth/<valor>, o nome sensível é o segundo
+    # segmento, não o host.
+    padrao_par = re.compile(
+        r"([A-Za-z0-9_%.~-]+)([/=:])"
+        r"(?:\"[^\"]*\"|'[^']*'|[^/\s&;\"']+)")
+    saida, pos = [], 0
+    while True:
+        m = padrao_par.search(texto, pos)
+        if not m:
+            saida.append(texto[pos:])
+            break
+        decodificado = m.group(1)
+        for _ in range(3):
+            nova = urllib.parse.unquote(decodificado)
+            if nova == decodificado:
+                break
+            decodificado = nova
+        if _nome_forte(decodificado) or \
+                _chave_sensivel(decodificado):
+            saida.append(texto[pos:m.start()])
+            saida.append(m.group(1) + m.group(2) + "***")
+            pos = m.end()
+        else:
+            saida.append(texto[pos:m.start() + len(m.group(1))])
+            pos = m.start() + len(m.group(1))
+    texto = "".join(saida)
     texto = _PADRAO_SEGREDO.sub(r"\1***", texto)
     # token no caminho em texto solto: nome forte/<valor>
     texto = re.sub(
-        r"((?:token|secret|password|passwd|pwd|credential|session|"
-        r"cookie|jwt|bearer|otp|auth|authorization|oauth|api[_-]?key|"
-        r"access[_-]?token|"
+        r"((?:token|secret|password|passwd|pwd|senha|clave|"
+        r"credential|session|cookie|jwt|bearer|otp|auth|"
+        r"authorization|oauth2?|api[_-]?key|access[_-]?token|"
         r"refresh[_-]?token|client[_-]?secret|private[_-]?key)/)"
         r"[^/\s&;\"']+",
         r"\1***", texto, flags=re.IGNORECASE)
-    texto = re.sub(r"eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"
-                   r"\.[A-Za-z0-9_-]{8,}", "***", texto)
+    texto = _PADRAO_JWT_EMBUTIDO.sub("***", texto)
     return texto
 
 
@@ -855,9 +941,20 @@ def validar_url(url):
     if partes.username or partes.password:
         raise ErroColeta("url_embedded_credential")
     for trecho in (partes.query, partes.fragment):
-        for nome, _valor in urllib.parse.parse_qsl(
+        for nome, valor in urllib.parse.parse_qsl(
                 trecho.replace(";", "&"), keep_blank_values=True):
             if _chave_sensivel(nome):
+                raise ErroColeta("url_sensitive_parameter")
+            # JWT aninhado no valor de qualquer chave (next=,
+            # redirect=, state=...), mesmo percent-codificado
+            # em camadas: rejeita sem baixar.
+            decodificado = valor
+            for _ in range(3):
+                nova = urllib.parse.unquote(decodificado)
+                if nova == decodificado:
+                    break
+                decodificado = nova
+            if _PADRAO_JWT_EMBUTIDO.search(decodificado):
                 raise ErroColeta("url_sensitive_parameter")
         for par in re.split(r"[&;]", trecho):
             if par and "=" not in par and _chave_sensivel(par):
@@ -955,7 +1052,8 @@ def validar_superficies(config):
         for item in valor:
             if not isinstance(item, str) or item == "":
                 raise ErroColeta("surfaces_bad_item", chave)
-        if len(set(valor)) != len(valor):
+        if len(set(valor)) != len(valor) or \
+                len({_nfc(v) for v in valor}) != len(valor):
             raise ErroColeta("surfaces_duplicate_item", chave)
         listas[chave] = list(valor)
     if not listas["arquivos"] and not listas["urls"]:
@@ -1275,7 +1373,11 @@ def gravar_atomico(caminho, objeto):
     nesse ramo a troca não é rename atômico, é escrita no lugar a
     partir do temporário já conferido, com fsync; o limite é
     declarado. Sem symlink/hardlink: temporário único na mesma
-    pasta + rename atômico, preservando o modo do arquivo anterior.
+    pasta + rename atômico, preservando o modo do arquivo anterior
+    e, quando o sistema permite, dono e atributos estendidos
+    (xattr) do alvo; ACL não é garantida no ramo rename — limite
+    declarado, nunca prometido. No ramo hardlink o inode é o
+    mesmo, então dono/ACL/xattr ficam por construção.
     Alvo existente não regular (FIFO/dispositivo/diretório) é
     FALHA sem abrir.
     """
@@ -1313,6 +1415,16 @@ def gravar_atomico(caminho, objeto):
         else:
             if info is not None:
                 os.chmod(temporario, stat.S_IMODE(info.st_mode))
+                try:
+                    os.chown(temporario, info.st_uid, info.st_gid)
+                except OSError:
+                    pass  # dono não preservável: limite declarado
+                try:
+                    for nome_x in os.listxattr(alvo):
+                        os.setxattr(temporario, nome_x,
+                                    os.getxattr(alvo, nome_x))
+                except (OSError, AttributeError):
+                    pass  # xattr não preservável: limite declarado
             os.replace(temporario, alvo)
     except Exception:
         try:
@@ -1332,14 +1444,36 @@ class Trava:
         self._parar_heartbeat = threading.Event()
         self._fio_heartbeat = None
         self._inicio = None
+        # Token único de posse: renovar/soltar só com o token
+        # conferido no dono.txt e a identidade do diretório
+        # igual à da aquisição — nunca escrever dono.txt alheio
+        # nem remover trava alheia.
+        self._token = secrets.token_hex(16)
+        self._identidade_trava = None
 
-    def _gravar_dono(self):
+    def _posse_conferida(self):
+        if not self.adquirida or os.path.islink(self.caminho):
+            return False
+        if _identidade(self.caminho, seguir=False) != \
+                self._identidade_trava:
+            return False
+        dono = os.path.join(self.caminho, "dono.txt")
+        try:
+            with open(dono, encoding="utf-8") as f:
+                conteudo = f.read()
+        except OSError:
+            return False
+        return f"token={self._token}" in conteudo.split()
+
+    def _gravar_dono(self, primeira=False):
+        if not primeira and not self._posse_conferida():
+            raise OSError("lock ownership lost")
         iso, rotulo, _erro = carimbo(self.destinos)
         if self._inicio is None:
             self._inicio = iso
         texto = (f"pid={os.getpid()} mode={self.modo} "
                  f"start={self._inicio} heartbeat={iso} "
-                 f"tz={rotulo}\n")
+                 f"tz={rotulo} token={self._token}\n")
         dono = os.path.join(self.caminho, "dono.txt")
         fd = os.open(dono, os.O_WRONLY | os.O_CREAT | os.O_TRUNC
                      | getattr(os, "O_NOFOLLOW", 0), 0o644)
@@ -1374,8 +1508,10 @@ class Trava:
                 raise ErroColeta("lock_stale", self.caminho)
             raise ErroColeta("lock_held", self.caminho)
         self.adquirida = True
+        self._identidade_trava = _identidade(self.caminho,
+                                             seguir=False)
         try:
-            self._gravar_dono()
+            self._gravar_dono(primeira=True)
         except OSError:
             pass
         self._fio_heartbeat = threading.Thread(
@@ -1395,7 +1531,12 @@ class Trava:
         if fio is not None and fio is not threading.current_thread():
             fio.join(timeout=35)
         self._fio_heartbeat = None
-        if os.path.islink(self.caminho):
+        # Soltar só a própria trava: token e identidade
+        # conferidos; posse perdida/trocada = não tocar em nada.
+        self.adquirida = True  # _posse_conferida exige adquirida
+        posse = self._posse_conferida()
+        self.adquirida = False
+        if not posse:
             return
         try:
             os.unlink(os.path.join(self.caminho, "dono.txt"))
@@ -1656,7 +1797,13 @@ def executar(destinos):
                       f"detail={_q(_detalhe_excecao(exc))}")
             for linha in problemas + externas:
                 print(linha)
-            print(_linha_novidade("external_not_absorbed"))
+            # Rótulo exato: external_not_absorbed só havendo
+            # novidade externa não absorvida; falha/novidade só
+            # do próprio item é own_not_absorbed, nunca external.
+            if externas:
+                print(_linha_novidade("external_not_absorbed"))
+            else:
+                print(_linha_novidade("own_not_absorbed"))
             return 2
         if pendente is not None:
             try:
@@ -1874,6 +2021,39 @@ def _falha_log_antes(destinos):
     return None
 
 
+def _escrever_log(log, linha):
+    """Acrescenta UMA linha ao log sem corrida de symlink e sem
+    intercalar com outro processo.
+
+    Symlink para destino não protegido é seguido pelo alvo
+    conferido: abre o alvo real com O_NOFOLLOW e confere a
+    identidade (dev+inode) do fd contra a do alvo antes de
+    escrever — troca conferência→open vira FALHA, nunca escrita
+    no destino trocado. Arquivo comum/inexistente: O_NOFOLLOW
+    (symlink plantado na corrida falha, não é seguido).
+    O_APPEND + uma única escrita da linha inteira: linhas de
+    processos concorrentes não se intercalam.
+    """
+    alvo = os.path.realpath(log) if os.path.islink(log) else log
+    identidade_antes = _identidade(alvo)
+    flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | \
+        getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(alvo, flags, 0o644)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
+            raise OSError("log not regular")
+        if identidade_antes is not None and \
+                (info.st_dev, info.st_ino) != identidade_antes:
+            raise OSError("log identity changed")
+        dados = linha.encode("utf-8")
+        escritos = os.write(fd, dados)
+        if escritos != len(dados):
+            raise OSError("log short write")
+    finally:
+        os.close(fd)
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
@@ -1953,12 +2133,9 @@ def main(argv=None):
                         exist_ok=True)
             iso, rotulo, _erro = carimbo(
                 destinos or {"fuso": extrair_fuso(argv)})
-            # O_NOFOLLOW quando o log é o próprio arquivo; symlink
-            # para destino não protegido é seguido de propósito
-            # (o alvo foi conferido acima contra os protegidos).
-            with open(log, "a", encoding="utf-8") as f:
-                f.write(f"{iso} tz={rotulo} mode={modo} "
-                        f"exit={codigo} output={texto.strip()!r}\n")
+            _escrever_log(log, f"{iso} tz={rotulo} mode={modo} "
+                          f"exit={codigo} "
+                          f"output={texto.strip()!r}\n")
         except Exception as exc:
             print(f"FALHA reason=log_write_failed "
                   f"detail={_q(_detalhe_excecao(exc))}")
