@@ -8,7 +8,9 @@
 Este documento é a parte do **sistema MusiMax** que explica esse portão. Na
 instalação, ele é copiado para o destino persistente
 `~/workspace/musimax-estado/metodo/agente-de-especificacao.md` (junto do
-método completo e do como-funciona-junto, na mesma pasta). O comportamento
+método completo, do como-funciona-junto e do guia de instalação/primeira
+semana, na mesma pasta; placeholders preenchidos e links ajustados na
+cópia). O comportamento
 não depende de lembrar deste documento: a **regra resumida completa do
 portão — gatilhos da seção 2, ficha da seção 3 e travas da seção 4 — fica
 escrita no `AGENTS.md` instalado, regra 16**, e o `SOUL.md` instalado
@@ -255,7 +257,8 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
    consultá-la antes de delegar ou executar tarefa média/grande, e este
    documento copiado para
    `~/workspace/musimax-estado/metodo/agente-de-especificacao.md` (junto do
-   método completo e do como-funciona-junto). Na mão, copie os três para
+   método completo, do como-funciona-junto e do guia). Na mão, copie os
+   quatro para
    esses destinos e escreva a regra 16 no seu `AGENTS.md` — sem a regra no
    arquivo lido sempre e sem destino persistente, o portão é só uma ideia
    na conversa.

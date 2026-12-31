@@ -117,9 +117,13 @@ significado é trabalho do agente. Misturar os dois gasta token e gera erro.
    fonte, detectar mudança de estado — vira **script**. Julgamento — responder,
    decidir texto, avaliar contexto, triar com leitura completa — continua do
    **agente**.
-2. Script coleta e compara; **sem novidade, silêncio** e zero tokens gastos.
-3. Script nunca decide significado: novidade, divergência ou falha **acorda o
-   agente** com o fato coletado.
+2. Script coleta e compara; **sem novidade, silêncio para a pessoa**.
+   Custo honesto, sem absoluto: com hook/executor que rode o script antes de acordar o agente, instalado e conferido, sem novidade o agente nem acorda; sem esse mecanismo, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. A decisão silêncio × reportar
+   é pelo **código de saída** do script (0 = sem novidade; 2 = novidade
+   ou falha), nunca pelo texto da saída.
+3. Script nunca decide significado: novidade, divergência ou falha **chega
+   ao agente** com o fato coletado (pelo hook conferido, se houver;
+   senão, na rodada do horário aprovado).
 4. **Falha de leitura do script é novidade**, nunca vira "tudo bem" por
    omissão. Fonte que não abriu é um fato a reportar, não um zero disfarçado.
 5. O agente audita os scripts na auditoria mensal de coerência (dia 1º às
@@ -131,17 +135,17 @@ significado é trabalho do agente. Misturar os dois gasta token e gera erro.
    coleta (`superficies.json`, se tiver URL pública) e no roteiro de coerência
    **no mesmo ciclo** em que é criada.
 7. URL pública é coletada de verdade: o script baixa o corpo sem credencial e
-   assina status/tamanho/hash, então mudança externa acorda o agente no
-   monitoramento diário. Limite declarado: comentário/número atrás de login
+   assina status/tamanho/hash, então mudança externa chega ao agente no
+   monitoramento diário (pelo hook conferido ou na rodada do horário). Limite declarado: comentário/número atrás de login
    ou renderizado por JavaScript o script não coleta — fica no roteiro como
    não coletável automaticamente, para leitura do agente na auditoria mensal
    (sem acesso: declarado não lido, nunca "coerente"). Página muito dinâmica
    pode gerar novidade frequente por byte sem significado; quem julga é o
-   agente acordado.
+   agente, quando chamado.
 
 *Exemplo fictício:* um script confere todo dia a página pública de preços do
 estúdio (URL registrada, download sem credencial, hash do corpo). Sem mudança
-= silêncio. Página editada ou fora do ar = o agente acorda com o fato, lê a
+= silêncio para a Marina. Página editada ou fora do ar = o fato chega ao agente, que lê a
 página, confere o preço contra a fonte de verdade e decide a correção com
 Marina. O perfil do estúdio, que só abre com login, não entra na coleta: fica
 no roteiro de coerência e é lido na auditoria mensal.
@@ -292,7 +296,9 @@ Divergência de número ou texto entre arquivos é defeito:
 (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico.
 
 Além das 6, só as adicionais que a pessoa responder no bloco único
-(`{{EXCECOES_ADICIONAIS}}`; padrão: nenhuma adicional). Pastas protegidas
+(adicionais aprovadas: {{EXCECOES_ADICIONAIS}}; padrão: nenhuma adicional —
+na cópia instalada este placeholder é preenchido com o aprovado, nunca
+copiado cru). Pastas protegidas
 são declaradas à parte (padrão: nenhuma declarada) e não mudam a contagem.
 
 Fora das exceções, a regra é o inverso: **autorizado = executar**, com
@@ -322,9 +328,11 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    padrões** (A1–A11, cada um com "se não responder, uso X": método, as 6
    exceções, idioma/tom, nome/papel/áreas, autonomia e frase de parada,
    pastas protegidas, fontes de verdade com destino nomeado, as duas
-   rotinas (diária 21h coletando arquivo + URL pública, com o limite do
-   que está atrás de login declarado; mensal de coerência dia 1º 13h com
-   roteiro), estilo, jeito de aprender/decidir, automação); **B — dados**
+   rotinas (diária no horário aprovado — padrão 21h — coletando arquivo +
+   URL pública, com o limite do que está atrás de login declarado e o
+   modo de custo declarado: hook conferido ou despertar curto; mensal de
+   coerência no dia/horário aprovados — padrão dia 1º 13h — com roteiro),
+   estilo, jeito de aprender/decidir, automação); **B — dados**
    (B1–B18: nome, agente, cidade/fuso, idiomas, situação, formação,
    objetivo, **frentes com estado, pendências, superfícies e regras
    próprias**, pendências gerais, jeito
@@ -348,9 +356,11 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    completa do portão fica no AGENTS (regra 16) e o SOUL manda consultá-la.
 4. **Mecanismos criados nos destinos nomeados:** índice em
    `~/workspace/musimax-estado/INDICE.md`; método completo, Agente de
-   Especificação e como-funciona-junto copiados para
-   `~/workspace/musimax-estado/metodo/` (destino persistente do método — o
-   AGENTS aponta para lá); uma ficha `frentes/<slug>/ESTADO.md` por frente
+   Especificação, como-funciona-junto e o guia instalação-e-primeira-semana
+   copiados para o local de estado aprovado, em `metodo/` (destino
+   persistente do método — o AGENTS aponta para lá), com placeholders
+   preenchidos pelos valores aprovados e links ajustados para destinos
+   existentes; uma ficha `frentes/<slug>/ESTADO.md` por frente
    respondida (com superfícies e regras próprias do B8, ou "nenhuma
    registrada"), mais a ficha `instalacao-musimax`; Detail Files em
    `~/memory/topics/` só para tema/frente com dado, listados na MEMORY só
@@ -360,16 +370,19 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    não entra em `urls`, entra só no roteiro); roteiro de coerência em
    `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, derivado das
    superfícies registradas, incluindo a revisão mensal dos scripts; script
-   `scripts/coleta_estado.py` copiado, rodado uma vez e com a saída
-   registrada na ficha de instalação; pasta `auditorias/` com a regra do
+   `scripts/coleta_estado.py` copiado e rodado (primeira execução grava a
+   linha de base: "NOVIDADE novo item"/código 2 é o esperado, não falha;
+   "FALHA" é leitura que não aconteceu); pasta `auditorias/` com a regra do
    auditor separado. Mecanismo citado sem destino criado não está
    instalado.
 5. **As duas rotinas criadas e conferidas:** `musimax-monitoramento-diario`,
-   todo dia às 21h no fuso da pessoa, rodando o script primeiro (arquivo
-   local + URL pública, sem credencial) — sem novidade e sem falha,
-   silêncio; com novidade ou falha, uma mensagem curta com o fato e o
-   resumo do dia junto; e `musimax-auditoria-coerencia-mensal`, dia 1º às
-   13h no mesmo fuso, seguindo o roteiro de coerência — leitura letra por
+   todo dia no horário aprovado (padrão 21h) no fuso da pessoa, rodando o
+   script primeiro (arquivo local + URL pública, sem credencial) — sem
+   novidade e sem falha, silêncio para a pessoa (hook conferido: o agente
+   nem acorda; sem hook: despertar curto sem mensagem); com novidade ou
+   falha (código 2), uma mensagem curta com o fato e o resumo do dia
+   junto; e `musimax-auditoria-coerencia-mensal`, no dia/horário aprovados
+   (padrão dia 1º às 13h) no mesmo fuso, seguindo o roteiro de coerência — leitura letra por
    letra das superfícies registradas, números contra a fonte, revisão dos
    scripts, registro em `auditorias/` com amostragem declarada. A
    conferência é listar os agendamentos e ler nome/horário/fuso dos dois
@@ -377,27 +390,42 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    instruções ficam gravadas (`rotina-monitoramento.md` e
    `coerencia/rotina-auditoria-mensal.md`) e a pendência é declarada —
    nunca "de pé" sem evidência.
-6. **Automação pedida/colada é construída depois do ambiente:** ficha,
+6. **Propagação e linha de base final.** Valor corrigido no bloco (destino,
+   horários, idioma/tom, pronomes, frase de parada, fontes) substitui o
+   padrão em **todas** as ocorrências nos arquivos instalados e nos
+   agendamentos; o auditor confere contra os valores aprovados, não contra
+   os padrões originais. Depois da última escrita nos arquivos monitorados
+   (incluída a automação do item seguinte), o script roda de novo para
+   restabelecer a linha de base e outra vez esperando SEM_NOVIDADE/código
+   0 (teste de silêncio), com a evidência registrada em `auditorias/` —
+   sem isso, a própria instalação vira "novidade" no dia seguinte.
+7. **Automação pedida/colada é construída depois do ambiente:** ficha,
    configuração aprovada, teste em leitura/simulação quando o efeito é
    externo, agendamento próprio conferido, outbox antes de efeito real e
    evidência da primeira execução na ficha. Falta de acesso já conectado
    ou de dado só da pessoa vira bloqueio exato registrado — a automação
    fica declarada pendente, nunca fingida de pé.
-7. **Auditor separado confere a instalação** (placeholders, dado inventado,
+8. **Auditor separado confere a instalação** (zero placeholder e links
+   íntegros em **todos** os arquivos instalados, não só nos 4 principais;
+   dado inventado,
    exceções idênticas, backup, preservação na fusão, destinos existentes,
-   teste do script, agendamento listado, automação com evidência ou
+   teste de silêncio do script, agendamento listado contra os valores
+   aprovados, sobrevivência de objetivo (B7) e projetos (B8) quando
+   estudo (B11)/conteúdo (B15) foram apagados, automação com evidência ou
    bloqueio; incluindo regra 16 do portão no AGENTS, roteiro de coerência
    e os dois agendamentos ou pendência declarada). Erro corrige e reaudita.
    Sem agente separado, o relatório
    declara "instalação não auditada e pendente de auditoria" — leitura de
    volta do executor não é auditoria.
-8. **Relatório final sem pergunta nova.** A instalação conclui nos 2
+9. **Relatório final sem pergunta nova.** A instalação conclui nos 2
    comandos; correção posterior da pessoa é tarefa nova, não um terceiro
    comando de onboarding.
 
 Contagem honesta: 2 comandos da pessoa, perguntas agrupadas numa mensagem
-só (partes A/B/C numeradas), tempo total de 30 a 60 minutos com cerca de
-15 de atenção da pessoa na resposta ao bloco. Cada resposta vira registro;
+só (partes A/B/C numeradas), tempo total **estimado** de 30 a 60 minutos, com cerca de
+15 de atenção da pessoa na resposta ao bloco — estimativa do autor, sem
+medição pública em instalações de terceiros; varia com o tamanho dos
+arquivos existentes e com quanto a pessoa escreve no bloco. Cada resposta vira registro;
 nada respondido é reperguntado.
 
 ---
@@ -423,4 +451,4 @@ nada respondido é reperguntado.
 
 ---
 
-<sub>Parte do [MusiMax](../README.md) — ambiente primeiro, automação depois.</sub>
+<sub>Parte do [MusiMax](https://github.com/GabrielBranquinho/musimax) — ambiente primeiro, automação depois.</sub>

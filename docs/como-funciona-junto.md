@@ -166,10 +166,11 @@ queima orçamento mesmo quando nada aconteceu.
 - **Profundidade quando a tarefa exige:** análise, decisão, documento público
   e risco alto recebem o texto completo, com evidência e limites. Economia não
   é brevidade universal; é gastar onde o retorno está.
-- **Acordar só com evento:** monitoramento e espera usam, sempre que possível,
-  um mecanismo que percebe a mudança (script que observa estado, coleta
-  programada que compara) e só chama o agente quando há novidade,
-  divergência ou falha. Sem novidade = silêncio e custo zero de conversa.
+- **Acordar só com evento, quando a plataforma permite:** monitoramento e
+  espera usam, sempre que possível, um mecanismo que percebe a mudança
+  (script que observa estado, coleta programada que compara) e só chama o
+  agente quando há novidade, divergência ou falha. Sem novidade =
+  silêncio para a pessoa. Custo honesto: com hook/executor que rode o script antes de acordar o agente, instalado e conferido, sem novidade o agente nem acorda; sem esse mecanismo, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto.
 - **Contexto limpo por assunto** (seção 6): chat misturado obriga o agente a
   reler tudo e aumenta a chance de confundir frentes.
 
@@ -253,18 +254,20 @@ mesmo tempo, script que decide significado erra sem entender o que errou.
 **Solução.** Divisão de trabalho por tipo de tarefa:
 
 - **Regra fixa vira script:** coletar, contar, comparar, detectar mudança.
-  Sem novidade, o script fica em silêncio e o custo é zero.
+  Sem novidade, silêncio para a pessoa; custo: com hook/executor que rode o script antes de acordar o agente, instalado e conferido, sem novidade o agente nem acorda; sem esse mecanismo, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto. Decisão pelo
+  código de saída (0 silêncio, 2 novidade/falha), nunca pelo texto.
 - **Julgamento fica com o agente:** responder, decidir texto, avaliar
   contexto, triar lendo por completo.
-- **Script nunca decide significado.** Novidade, divergência ou falha acordam
-  o agente **com o fato coletado**; quem interpreta é ele.
+- **Script nunca decide significado.** Novidade, divergência ou falha chegam
+  ao agente **com o fato coletado** (pelo hook conferido, se houver; senão,
+  na rodada do horário aprovado); quem interpreta é ele.
 - **Falha de leitura é novidade.** Script que não conseguiu ler a fonte
   reporta a falha — nunca vira "tudo bem" por omissão. Silêncio só significa
   "conferi e não mudou", nunca "não consegui conferir".
 - **URL pública é coletada de verdade:** o script baixa o corpo da página
   sem credencial e assina status, tamanho e hash; mudança externa (página
   editada, número trocado no HTML, página fora do ar) vira NOVIDADE/FALHA e
-  acorda o agente no monitoramento diário — não fica invisível até alguém
+  chega ao agente no monitoramento diário — não fica invisível até alguém
   olhar. Arquivo local é assinado do mesmo jeito, por hash do conteúdo.
 - **Superfície nova entra na coleta e no roteiro de coerência**
   (`~/workspace/musimax-estado/coerencia/ROTEIRO.md`) **no mesmo ciclo** em
@@ -296,16 +299,18 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
 
 **Solução.** Dois ritmos complementares:
 
-- **Monitoramento leve e frequente** (instalado: diário às 21h no seu fuso,
-  agendamento `musimax-monitoramento-diario`): o script coleta de verdade o
-  que é coletável sem credencial — hash de arquivo local e status/tamanho/
-  hash do corpo de cada URL pública registrada em `superficies.json` — e
-  acorda o agente em mudança ou falha de leitura; é o agente acordado que
-  confere números e estado contra a fonte de verdade. Sem novidade e sem
-  falha, silêncio (seções 5 e 8). Comentário/número atrás de login ou
+- **Monitoramento leve e frequente** (instalado: diário no horário
+  aprovado — padrão 21h — no seu fuso, agendamento
+  `musimax-monitoramento-diario`): o script coleta de verdade o que é
+  coletável sem credencial — hash de arquivo local e status/tamanho/hash
+  do corpo de cada URL pública registrada em `superficies.json` — e a
+  mudança ou falha de leitura chega ao agente (hook conferido ou rodada
+  do horário); é o agente que confere números e estado contra a fonte de
+  verdade. Sem novidade e sem falha, silêncio para a pessoa (seções 5 e 8). Comentário/número atrás de login ou
   renderizado por JavaScript o script não coleta — limite declarado, não
   promessa escondida.
-- **Auditoria profunda periódica** (instalada: mensal, dia 1º às 13h no seu
+- **Auditoria profunda periódica** (instalada: mensal, no dia/horário
+  aprovados — padrão dia 1º às 13h — no seu
   fuso, agendamento `musimax-auditoria-coerencia-mensal`): segue o roteiro
   em `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, criado na instalação
   a partir das superfícies registradas — leitura letra por letra de cada
@@ -380,7 +385,7 @@ AGENTS (convenções) ─┘        │
                               ├─ coordenador → executor → verificador independente
                               ├─ estado externo: número só da fonte, "não conferido" declarado
                               ├─ correção sua vira regra registrada (sistêmica)
-                              ├─ token gasto onde importa; acordar só com evento
+                              ├─ token gasto onde importa; silêncio sem novidade
                               ├─ chat por assunto, roteio curto
                               ├─ autonomia ampla dentro das 6 exceções permanentes
                               ├─ script confere regra fixa; agente julga
@@ -405,11 +410,14 @@ Onde cada mecanismo mora depois de instalado: os 4 arquivos na raiz
 (`~/SOUL.md`, `~/IDENTITY.md`, `~/MEMORY.md`, `~/AGENTS.md` — com a regra
 resumida completa do portão na regra 16 do AGENTS e o SOUL mandando
 consultá-la), o estado em `~/workspace/musimax-estado/` (índice, método
-completo com os 3 documentos em `metodo/`, ficha por frente, outbox,
+completo com os 4 documentos em `metodo/` (método, portão, como funciona
+junto e guia de instalação/primeira semana, placeholders preenchidos e
+links íntegros), ficha por frente, outbox,
 superfícies, roteiro de coerência em `coerencia/ROTEIRO.md`, script de
 coleta, auditorias), Detail Files em `~/memory/topics/` e os dois
-agendamentos no seu fuso (diário às 21h e auditoria mensal no dia 1º às
-13h, conferidos na lista; sem suporte ou sem fuso, pendência declarada) —
+agendamentos no seu fuso (diário e auditoria mensal nos horários
+aprovados — padrão 21h e dia 1º às 13h — conferidos na lista contra os
+valores aprovados; sem suporte ou sem fuso, pendência declarada) —
 tudo criado e conferido na instalação de 2 comandos, não só descrito.
 
 O detalhamento operacional de cada portão — ambiente primeiro, estado externo,

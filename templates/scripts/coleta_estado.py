@@ -7,18 +7,29 @@ mudaram desde a última coleta.
 - Arquivo local: assinatura sha256 do conteúdo.
 - URL pública (http/https, sem credencial, sem cookie): baixa o corpo da
   resposta e assina status HTTP + tamanho lido + sha256 do corpo + URL
-  final após redirecionamentos. Mudança em qualquer um desses é NOVIDADE
-  e acorda o agente — é assim que uma mudança externa (página editada,
+  final após redirecionamentos. Mudança em qualquer um desses é NOVIDADE (código 2)
+  — é assim que uma mudança externa (página editada,
   número trocado no HTML, página que saiu do ar) chega ao agente, em vez
   de ficar invisível até alguém olhar.
 
-Sem novidade e sem falha: imprime "SEM_NOVIDADE" e sai 0 — a rotina
-diária fica em silêncio. Novidade ou falha de leitura: imprime uma linha
-"NOVIDADE ..." ou "FALHA ..." por item e sai 2, para acordar o agente
-com o fato coletado. Falha de leitura (arquivo ilegível, DNS, timeout,
+Sem novidade e sem falha: imprime "SEM_NOVIDADE" e sai 0 — silêncio
+para a pessoa. Novidade ou falha de leitura: imprime uma linha
+"NOVIDADE ..." ou "FALHA ..." por item e sai 2, com o fato coletado.
+
+A decisão é pelo CÓDIGO DE SAÍDA, nunca pelo texto (exit code decides,
+never the text): 0 = no news / sem novidade; 2 = news or read failure /
+novidade ou falha. Quem lê a saída em outro idioma usa o código.
+
+Custo honesto, sem absoluto: este script sozinho não acorda nem deixa
+de acordar agente nenhum. Se a plataforma suportar hook/executor que
+rode o script ANTES de acordar o agente, e isso estiver instalado e
+conferido, sem novidade (código 0) o agente nem acorda. Sem esse
+mecanismo, a rotina diária acorda o agente no horário, ele roda este
+script primeiro e, com código 0, encerra sem mensagem para a pessoa —
+custo mínimo de um despertar curto, nunca "zero tokens" absoluto. Falha de leitura (arquivo ilegível, DNS, timeout,
 HTTP 4xx/5xx, esquema que não é http/https) é novidade a reportar,
 nunca vira "tudo bem" por omissão — e a linha de base do item que
-falhou é preservada, para a falha continuar acordando o agente nas
+falhou é preservada, para a falha continuar sendo reportada nas
 rodadas seguintes até ser resolvida.
 
 Como usar (instalação): copie para
@@ -27,8 +38,17 @@ Como usar (instalação): copie para
 {"arquivos": ["caminho/relativo-ao-musimax-estado-ou-absoluto", ...],
  "urls": ["https://pagina-publica...", ...]}
 e rode uma vez para gravar a linha de base em estado-coleta.json, ao
-lado deste script. A rotina diária das 21h roda este script primeiro;
-só chama o agente se a saída não for SEM_NOVIDADE.
+lado deste script. Na primeira execução, item ainda sem linha de base
+sai como "NOVIDADE novo item monitorado" com código 2 — isso é a
+gravação da base, não falha; "FALHA ..." é outra coisa (leitura que
+não aconteceu). Ao fim da instalação, depois da última escrita nos
+arquivos monitorados, rode de novo para restabelecer a linha de base
+e rode uma terceira vez esperando SEM_NOVIDADE/código 0 (teste de
+silêncio) — sem isso, a própria instalação vira "novidade" no dia
+seguinte. A rotina diária (horário aprovado na instalação; padrão
+21h) roda este script primeiro; com hook/executor conferido, código 2
+é o que acorda o agente; sem hook, o agente acorda no horário, roda o
+script e cala para a pessoa se o código for 0.
 
 Limites honestos (o que este script NÃO coleta):
 - Só o corpo que o servidor devolve sem login. Comentário, número ou
@@ -40,7 +60,7 @@ Limites honestos (o que este script NÃO coleta):
   acesso que ele tiver — nunca declarada conferida sem leitura.
 - Hash detecta mudança de byte, não significado: página dinâmica
   (contador, anúncio, horário embutido) pode mudar a cada coleta e
-  gerar NOVIDADE frequente. Quem julga é o agente acordado; se a
+  gerar NOVIDADE frequente. Quem julga é o agente, quando chamado; se a
   novidade for só ruído, ele registra e troca a URL por uma estável
   (ou remove da lista declarando o motivo no roteiro).
 - Corpo lido até 5.000.000 de bytes por URL; acima disso a assinatura

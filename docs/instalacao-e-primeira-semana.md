@@ -2,7 +2,7 @@
 
 > **Rótulo:** este é o guia da instalação **manual (alternativa)** e da
 > primeira semana. O caminho principal é o prompt único do
-> [README](../README.md) — colar, responder uma vez, pronto. Use este
+> [README](https://github.com/GabrielBranquinho/musimax) — colar, responder uma vez, pronto. Use este
 > guia se preferir copiar arquivo por arquivo, ou para os testes da
 > primeira semana depois de instalar por qualquer caminho.
 
@@ -11,9 +11,10 @@
 > semana testa, de propósito, as três coisas que fazem o sistema valer a pena:
 > discordância fundamentada, delegação com ficha e correção que vira regra.
 
-Tempo estimado de instalação: 30 a 60 minutos no total, cerca de 15 de
-atenção sua na resposta ao bloco único; o resto é leitura, escrita e
-conferência do agente. Não precisa saber programar. No caminho principal
+Tempo de instalação **estimado** (estimativa do autor, sem medição pública
+em instalações de terceiros; varia com seus arquivos e respostas): 30 a
+60 minutos no total, cerca de 15 de atenção sua na resposta ao bloco
+único; o resto é leitura, escrita e conferência do agente. Não precisa saber programar. No caminho principal
 são exatamente 2 comandos seus: colar o prompt do README e responder uma
 vez ao bloco único. Se travar em algum passo, o erro mais
 comum de cada etapa está listado na seção 6.
@@ -32,7 +33,7 @@ porquê.
   programa separado, é o conteúdo e as regras dentro deles.
 - **Os templates deste repositório** (pasta `templates/`), baixados ou abertos
   para copiar.
-- **Cerca de 15 minutos de atenção** para responder ao bloco único. Não instale com pressa entre
+- **Atenção para responder ao bloco único** (estimativa: cerca de 15 minutos). Não instale com pressa entre
   duas reuniões: a qualidade da MEMORY inicial decide quanto o agente vai
   acertar na primeira semana.
 
@@ -74,8 +75,9 @@ Passo a passo:
    semana inteira de "o agente está estranho" por arquivo trocado.
 4. **Crie os destinos dos mecanismos** (sem eles, você instalou só os
    princípios): `~/workspace/musimax-estado/INDICE.md` a partir de
-   `templates/INDICE-ESTADO.md`; método completo, Agente de Especificação e
-   como-funciona-junto copiados para `~/workspace/musimax-estado/metodo/`
+   `templates/INDICE-ESTADO.md`; método completo, Agente de Especificação, como-funciona-junto e este
+   guia copiados para `~/workspace/musimax-estado/metodo/` (ou local
+   aprovado), placeholders preenchidos e links ajustados
    (e a regra resumida completa do portão escrita no seu `AGENTS.md`, regra
    16, com o `SOUL.md` mandando consultá-la); uma ficha por frente em
    `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md` a partir de
@@ -87,14 +89,18 @@ Passo a passo:
    superfície só com login fica só no roteiro; roteiro de coerência em
    `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, derivado das
    superfícies registradas; script em
-   `~/workspace/musimax-estado/scripts/coleta_estado.py`, rodado uma vez
-   com a saída registrada na ficha de instalação; pasta `auditorias/`.
-5. **Agende as duas rotinas e confira na lista:** monitoramento diário às
-   21h no seu fuso, nome `musimax-monitoramento-diario`, rodando o script
-   primeiro (arquivo local + URL pública, sem credencial; sem
-   novidade/falha = silêncio; com novidade/falha = uma mensagem curta com o
-   fato e o resumo do dia junto); e auditoria mensal de coerência no dia 1º
-   às 13h no mesmo fuso, nome `musimax-auditoria-coerencia-mensal`, seguindo
+   `~/workspace/musimax-estado/scripts/coleta_estado.py` (primeira execução
+   grava a linha de base — "NOVIDADE novo item"/código 2 é esperado, não
+   falha; ao fim, depois da última escrita nos arquivos monitorados, rodar
+   de novo e outra vez esperando SEM_NOVIDADE/código 0, evidência em
+   `auditorias/`); pasta `auditorias/`.
+5. **Agende as duas rotinas e confira na lista:** monitoramento diário no
+   horário aprovado (padrão 21h) no seu fuso, nome
+   `musimax-monitoramento-diario`, rodando o script primeiro (arquivo local
+   + URL pública, sem credencial; decisão pelo código de saída: 0 =
+   silêncio para você, 2 = uma mensagem curta com o fato e o resumo do dia
+   junto; com hook/executor que rode o script antes de acordar o agente, instalado e conferido, sem novidade o agente nem acorda; sem esse mecanismo, a rotina acorda o agente no horário aprovado, ele roda o script primeiro e encerra sem mensagem — custo mínimo de um despertar curto, nunca "zero tokens" absoluto); e auditoria mensal de coerência no dia/horário
+   aprovados (padrão dia 1º às 13h) no mesmo fuso, nome `musimax-auditoria-coerencia-mensal`, seguindo
    `coerencia/ROTEIRO.md` (leitura letra por letra das superfícies
    registradas, revisão dos scripts, registro em `auditorias/`). Liste os
    agendamentos e confira nome/horário/fuso dos dois. Sem suporte a
@@ -120,7 +126,7 @@ com o plausível e nunca se copia o exemplo fictício como fato seu.
 
 | Placeholder / campo | Fonte no bloco único | Se ficar em branco |
 |---|---|---|
-| Nome e como ser chamado | B1 (ou arquivo atual/documento) | Título da MEMORY sem nome, tratamento "você" |
+| Nome, pronomes e como ser chamado | B1 (ou arquivo atual/documento) | Título da MEMORY sem nome, padrão neutro "você", sem gênero atribuído; com pronomes respondidos, o corpo dos templates é ajustado a eles |
 | Nome/tom/emoji do agente, papel, traços | B2; padrões A3/A4 | Nome existente ou "Muse", direto/analítico/pragmático, sem emoji, assistente intelectual e operacional |
 | Cidade/UF e fuso horário | B3 (fuso da conta/sistema mostrado no bloco para corrigir) | Silêncio aceita o fuso mostrado; sem fuso legível nem resposta, "não informado" e as rotinas (21h diária e mensal dia 1º 13h) **não** são agendadas |
 | Idiomas e nível real | B4; padrão A3 | Português brasileiro, nenhum outro registrado |
@@ -128,7 +134,7 @@ com o plausível e nunca se copia o exemplo fictício como fato seu.
 | **Frentes/projetos, estado, pendências, superfícies e regras próprias** | **B8** (nome, objetivo, estado com data, pendências, onde mora, superfícies com URL pública se houver, regras próprias; superfície/regra em branco: "nenhuma registrada" na ficha) | Nenhuma frente inventada; só a ficha `instalacao-musimax`; "Projetos" = "não informado". Situação/pendências/áreas **nunca** são derivadas de frente não respondida |
 | Pendências gerais | B9 | Nenhuma registrada |
 | Como aprende/decide, o que não quer | B10; padrão A10 | Fundamentos antes de decorar, exemplo concreto, decisão por prazo/custo/risco/reversibilidade/evidência, sem motivação genérica |
-| Estudo, finanças, família/saúde/valores | B11, B12, B13 | Seção **apagada** da MEMORY |
+| Estudo, finanças, família/saúde/valores | B11, B12, B13 | Só a seção da fonte vazia **apagada** da MEMORY (B11 apagada preserva Objetivo B7; B15 apagado preserva Projetos B8) |
 | Equipamentos/limitações | B14 | "Não informado" |
 | Conteúdo público e estilo | B15 (URL pública entra na coleta diária; conta só com login, só no roteiro de coerência); padrão A9 | Nenhum registrado; estilo direto como você fala |
 | Pastas protegidas e fontes de verdade | B16; padrões A6/A7 | "Nenhuma declarada"; destinos nomeados em `~/workspace/musimax-estado/` etc. |
@@ -151,13 +157,14 @@ avisar quando o projeto acabar.
 **Ambiente primeiro, automação depois.** A sequência é: ler repositório e
 arquivos atuais da pessoa → bloco único → backup datado com inventário
 conferido → 4 arquivos mesclados → mecanismos criados nos destinos nomeados
-(índice, método com os 3 documentos, fichas, Detail Files com dado, outbox,
-superfícies, roteiro de coerência, script testado, auditorias) → as duas
+(índice, método com os 4 documentos preenchidos, fichas, Detail Files com
+dado, outbox, superfícies, roteiro de coerência, script com linha de base
+final e teste de silêncio, auditorias) → as duas
 rotinas agendadas e conferidas na lista → automação
 pedida/colada construída e testada → auditor separado confere a instalação
 → relatório final sem pergunta nova. O prompt completo, com os itens
 A1–A11, B1–B18 e o plano de fusão (parte C), está no
-[README](../README.md) — ele é a fonte única do texto de instalação; este
+[README](https://github.com/GabrielBranquinho/musimax) — ele é a fonte única do texto de instalação; este
 guia não repete uma segunda versão para não divergir.
 
 O que esperar — e o que cobrar:
@@ -179,15 +186,18 @@ O que esperar — e o que cobrar:
   MEMORY contamina tudo depois; campo sem fonte é "não informado" ou
   seção apagada.
 - **Mecanismo prometido = destino criado e conferido.** Índice, método com
-  os 3 documentos em `~/workspace/musimax-estado/metodo/`, regra 16 do
+  os 4 documentos em `~/workspace/musimax-estado/metodo/` (placeholders
+  preenchidos, links íntegros), regra 16 do
   portão no AGENTS com o SOUL mandando consultá-la, ficha por frente,
   outbox, `superficies.json` no formato declarado, roteiro de coerência
-  derivado das superfícies registradas, script rodado uma vez com saída
-  registrada, os dois agendamentos listados com fuso certo (ou pendência
+  derivado das superfícies registradas, script com linha de base final +
+  teste de silêncio registrados em `auditorias/`, os dois agendamentos
+  listados contra os valores aprovados (ou pendência
   declarada), automação com evidência ou bloqueio exato. Sem essa
   evidência, o relatório declara a pendência — não afirma que está de pé.
 - **Auditor separado da instalação.** Quem instalou não se audita: um
-  agente separado confere placeholders, exceções idênticas onde listadas,
+  agente separado confere zero placeholder e links íntegros em todos os
+  arquivos instalados, exceções idênticas onde listadas,
   regra 16 do portão, backup contra o inventário, preservação, destinos
   (incluindo roteiro de coerência), script, os dois agendamentos e
   automação. Sem auditor
@@ -305,8 +315,9 @@ O sistema foi feito para mudar — com método, para a mudança não virar bagun
    hora — não "quando der". Superfície só com login entra só no roteiro,
    como não coletável automaticamente. O que ninguém observa envelhece em
    silêncio.
-5. **Auditoria mensal enxuga e confere.** É a rotina instalada do dia 1º às
-   13h (`musimax-auditoria-coerencia-mensal`): segue o roteiro, lê cada
+5. **Auditoria mensal enxuga e confere.** É a rotina instalada no
+   dia/horário aprovados (padrão dia 1º às 13h;
+   `musimax-auditoria-coerencia-mensal`): segue o roteiro, lê cada
    superfície registrada letra por letra, confere números contra a fonte,
    revisa os scripts de coleta e registra em `auditorias/`. Na mesma
    passada, os quatro arquivos: fato velho sai ou ganha data, regra

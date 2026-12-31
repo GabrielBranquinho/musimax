@@ -1,14 +1,15 @@
 <!--
 COMO USAR: copie para ~/workspace/musimax-estado/INDICE.md na instalação e
 preencha {{DATA_DA_INSTALACAO}} (data do dia), {{CAMINHO_DO_BACKUP}}
-(backup datado da parte C, com INVENTARIO.md: existente com tamanho ou "inexistente na instalação"), {{FUSO_HORARIO}} (B3) e
-{{EXCECOES_ADICIONAIS}} (B18; padrão: nenhuma adicional). Preencha com os caminhos reais criados. É o mapa que qualquer agente abre
+(backup datado da parte C, com INVENTARIO.md: existente com tamanho ou "inexistente na instalação"), {{FUSO_HORARIO}} (B3), os valores aprovados (idioma/tom, pronomes/tratamento, local de estado, horários, modo de monitoramento, frase de parada — corrigidos valem no lugar dos padrões) e
+{{EXCECOES_ADICIONAIS}} (B18; padrão: nenhuma adicional). Preencha com os caminhos reais criados; caminho corrigido substitui o padrão em todas as linhas. É o mapa que qualquer agente abre
 primeiro para saber onde cada mecanismo mora. Apague este bloco da cópia.
 -->
 
 # Índice do estado — onde cada mecanismo do MusiMax mora
 
 Instalado em {{DATA_DA_INSTALACAO}} a partir do bloco único aprovado.
+Valores aprovados que governam esta instalação (correção sua substitui o padrão em todas as ocorrências — propagação): idioma/tom {{IDIOMA_E_TOM}}; pronomes/tratamento {{PRONOMES_E_TRATAMENTO}}; local de estado {{LOCAL_DO_ESTADO}}; monitoramento {{HORARIO_MONITORAMENTO}} ({{MODO_MONITORAMENTO}}); auditoria {{DIA_HORARIO_AUDITORIA}}; frase de parada "{{FRASE_DE_PARADA}}". Auditor confere contra ESTES valores, não contra os padrões originais do repositório.
 Backup dos arquivos anteriores: `{{CAMINHO_DO_BACKUP}}`.
 
 | Mecanismo | Onde mora (caminho real) | Como conferir que existe |
@@ -17,16 +18,17 @@ Backup dos arquivos anteriores: `{{CAMINHO_DO_BACKUP}}`.
 | Identidade | `~/IDENTITY.md` | ler o arquivo; nenhum `{{...}}` restante |
 | Memória | `~/MEMORY.md` + `~/memory/topics/*.md` | ler; seção sem dado foi apagada ou marcada "não informado" |
 | Convenções (inclui auditor, registro, outbox e portão de especificação) | `~/AGENTS.md` | ler as regras 12–16; a 16 é a regra resumida completa do portão |
-| Método operacional completo | `~/workspace/musimax-estado/metodo/metodo-operacional.md` | arquivo existe e é a cópia do repositório |
-| Agente de Especificação (portão) | `~/workspace/musimax-estado/metodo/agente-de-especificacao.md` | arquivo existe e é a cópia do repositório |
-| Como funciona junto (o conjunto) | `~/workspace/musimax-estado/metodo/como-funciona-junto.md` | arquivo existe e é a cópia do repositório |
+| Método operacional completo | `~/workspace/musimax-estado/metodo/metodo-operacional.md` | arquivo existe, placeholders preenchidos com os valores aprovados, links íntegros |
+| Agente de Especificação (portão) | `~/workspace/musimax-estado/metodo/agente-de-especificacao.md` | arquivo existe, placeholders preenchidos com os valores aprovados, links íntegros |
+| Como funciona junto (o conjunto) | `~/workspace/musimax-estado/metodo/como-funciona-junto.md` | arquivo existe, placeholders preenchidos, links íntegros |
+| Instalação e primeira semana (guia) | `~/workspace/musimax-estado/metodo/instalacao-e-primeira-semana.md` | arquivo existe, placeholders preenchidos, links íntegros |
 | Ficha de cada frente | `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md` | uma ficha por frente respondida + `instalacao-musimax` |
 | Outbox | `~/workspace/musimax-estado/outbox.md` | tabela com estados PENDENTE/CONFIRMADO/INCERTO |
 | Superfícies monitoradas | `~/workspace/musimax-estado/superficies.json` | formato {"arquivos": [...], "urls": [URLs públicas]}; lido pelo script de coleta |
 | Roteiro de coerência | `~/workspace/musimax-estado/coerencia/ROTEIRO.md` | uma entrada por superfície registrada (arquivo/URL pública/só-login), fonte e números a conferir |
-| Script de coleta (regra fixa) | `~/workspace/musimax-estado/scripts/coleta_estado.py` | coleta arquivo local + URL pública (status/tamanho/hash, sem credencial); rodar uma vez, saída registrada na ficha de instalação |
-| Rotina diária das 21h | agendamento `musimax-monitoramento-diario` (21h, {{FUSO_HORARIO}}) | listar os agendamentos e conferir nome/horário/fuso |
-| Auditoria mensal de coerência | agendamento `musimax-auditoria-coerencia-mensal` (dia 1º, 13h, {{FUSO_HORARIO}}) | listar os agendamentos e conferir nome/horário/fuso; segue o roteiro e revisa os scripts |
+| Script de coleta (regra fixa) | `~/workspace/musimax-estado/scripts/coleta_estado.py` | coleta arquivo local + URL pública (status/tamanho/hash, sem credencial); decisão pelo código de saída (0 silêncio, 2 novidade/falha); linha de base final + teste de silêncio (SEM_NOVIDADE/0) registrados em `auditorias/` |
+| Rotina diária | agendamento `musimax-monitoramento-diario` ({{HORARIO_MONITORAMENTO}}, {{FUSO_HORARIO}}; modo: {{MODO_MONITORAMENTO}}) | listar os agendamentos e conferir nome/horário/fuso contra os valores aprovados; modo hook só vale com teste registrado, senão é despertar curto no horário |
+| Auditoria mensal de coerência | agendamento `musimax-auditoria-coerencia-mensal` ({{DIA_HORARIO_AUDITORIA}}, {{FUSO_HORARIO}}) | listar os agendamentos e conferir nome/horário/fuso; segue o roteiro e revisa os scripts |
 | Auditorias | `~/workspace/musimax-estado/auditorias/` | um registro por auditoria; sem auditor = "não auditado e pendente" |
 | Automação instalada (se houver) | ficha da frente dela + agendamento próprio | evidência da primeira execução ou bloqueio exato na ficha |
 

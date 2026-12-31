@@ -17,11 +17,16 @@ COMO PREENCHER (cada placeholder tem fonte ou destino no bloco único da
 instalação — README, partes A/B; nenhum fica órfão):
   1. Preencha cada {{...}} só com: sua resposta no bloco (B1–B18), o que já
      existia nos seus arquivos, o documento anexado ou o padrão A1–A11.
-  2. Seção opcional sem dado (estudo B11, finanças B12, família/saúde B13,
-     conteúdo público B15) é APAGADA. Campo essencial sem fonte vira
+  2. Seção/subseção opcional sem dado (estudo B11, finanças B12,
+     família/saúde B13, conteúdo público B15) é APAGADA — só ela. As
+     fontes ficam em seções separadas de propósito: objetivo (B7) não
+     mora com estudo (B11), projetos (B8) não moram com conteúdo
+     público (B15). Apagar B11 nunca apaga B7; apagar B15 nunca apaga
+     B8. Ponteiro de Detail File segue a mesma regra: sai só o
+     ponteiro do tema sem dado, os demais ficam. Campo essencial sem fonte vira
      "não informado — perguntar antes de presumir". Nunca complete com o
      plausível, nunca copie o exemplo fictício como fato seu.
-  3. Mapa dos placeholders descritivos: nome/idade B1, cidade/fuso B3,
+  3. Mapa dos placeholders descritivos: nome/pronomes/tratamento/idade B1 (sem pronomes respondidos: padrão neutro "você", sem gênero atribuído), cidade/fuso B3,
      idiomas B4, situação/tipo de trabalho/o que o agente pode fazer B5,
      formação/trajetória B6+B7, projetos/pendências B8+B9, como aprende B10,
      estudo/como o agente ajuda B11, finanças/contas B12, família/saúde/
@@ -63,7 +68,7 @@ Detalhes em Detail Files (arquivos de tema, listados no fim); abrir o tema antes
 
 > **Exemplo fictício de preenchimento:** todos os trechos marcados com *(exemplo fictício)* descrevem uma pessoa inventada — Marina, 28 anos, designer em Curitiba — e servem só como referência de formato. Substitua pelos seus fatos reais e apague a marcação.
 
-- **Fuso horário:** {{FUSO_HORARIO}} (fonte: B3 — fuso mostrado no bloco a partir da conta/sistema e aceito, ou respondido; sem fonte, "não informado" e as rotinas (diária 21h e mensal dia 1º 13h) não são agendadas). Toda rotina, prazo e "amanhã" usa este fuso.
+- **Fuso horário:** {{FUSO_HORARIO}} (fonte: B3 — fuso mostrado no bloco a partir da conta/sistema e aceito, ou respondido; sem fonte, "não informado" e as rotinas (diária e mensal, nos horários aprovados; padrão 21h e dia 1º 13h) não são agendadas). Toda rotina, prazo e "amanhã" usa este fuso.
 - **Frentes ativas:** {{FRENTES_ATIVAS}} (fonte: B8, uma linha por frente com estado e pendência; ficha de cada uma em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md`; sem frente respondida, "não informado" e nenhuma frente inventada).
 
 ## Quem é e como aprende
@@ -96,17 +101,23 @@ Detalhes em `~/memory/topics/{{TEMA_TRABALHO}}.md`.
 
 *(Exemplo fictício: Estúdio próprio de identidade visual (desde 01/2024), 3 clientes recorrentes. Agente pode pesquisar referências e montar propostas; preço e prazo quem fecha é Marina; nenhum e-mail a cliente sai sem aprovação do texto. Pendência: proposta para cliente fictício enviada em 02/2026, aguardando retorno.)*
 
-## Objetivos e estudos
+## Objetivos
 
-{{OBJETIVO_PRINCIPAL_E_PRAZO: o que você quer alcançar e até quando, em uma frase verificável.}}
+{{OBJETIVO_PRINCIPAL_E_PRAZO: o que você quer alcançar e até quando, em uma frase verificável. Fonte: B7. Esta seção NÃO é apagada quando o estudo (B11) está em branco.}}
+
+*(Exemplo fictício: Objetivo: dobrar a receita recorrente do estúdio até 12/2026 sem contratar.)*
+
+## Estudos
+
+> Subseção de fonte única (B11): se B11 estiver em branco, apague ESTA seção inteira — e só ela. A seção Objetivos (B7) acima e o ponteiro dela ficam.
 
 {{ESTUDO_EM_CURSO: o que está estudando, com que material, em que ritmo real (não o ritmo desejado), e onde está o gargalo conhecido.}}
 
 {{COMO_O_AGENTE_AJUDA: material pronto para executar, plano, exercícios com gabarito, revisão espaçada — o formato que funciona para você, declarado aqui para ele não improvisar outro.}}
 
-Detalhes em `~/memory/topics/{{TEMA_ESTUDOS}}.md`.
+Detalhes em `~/memory/topics/{{TEMA_ESTUDOS}}.md` (ponteiro só existe se B11 tiver dado; B11 em branco apaga esta seção e este ponteiro, preservando Objetivos/B7 e o ponteiro de objetivos na lista final, se criado).
 
-*(Exemplo fictício: Objetivo: dobrar a receita recorrente do estúdio até 12/2026 sem contratar. Estudo: precificação e vendas para criativos, 3 blocos de 1h por semana; gargalo é constância, não material. Agente entrega material pronto por subtema, com exercício e gabarito; Marina só abre, lê e executa.)*
+*(Exemplo fictício: Estudo: precificação e vendas para criativos, 3 blocos de 1h por semana; gargalo é constância, não material. Agente entrega material pronto por subtema, com exercício e gabarito; Marina só abre, lê e executa.)*
 
 ## Finanças
 
@@ -136,9 +147,9 @@ Detalhes em `~/memory/topics/{{TEMA_FINANCAS}}.md`.
 
 {{EQUIPAMENTOS_RELEVANTES: computador, celular e limitações que afetam o que o agente pode propor.}}
 
-{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário às 21h no fuso acima (agendamento musimax-monitoramento-diario; script ~/workspace/musimax-estado/scripts/coleta_estado.py primeiro, coletando arquivo local e URL pública sem credencial; silêncio sem novidade; novidade/falha vira uma mensagem com resumo do dia junto) e auditoria mensal de coerência no dia 1º às 13h (agendamento musimax-auditoria-coerencia-mensal, roteiro em ~/workspace/musimax-estado/coerencia/ROTEIRO.md, registro em auditorias/); superfície só com login não é coletada pelo script, fica no roteiro para leitura na auditoria mensal; mais a automação de B17 se construída com evidência na ficha dela; rotina/automação pendente ou bloqueada se declara com o bloqueio exato, nunca como de pé.}}
+{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário no horário aprovado (padrão 21h) no fuso acima (agendamento musimax-monitoramento-diario; script de coleta no local de estado aprovado primeiro, coletando arquivo local e URL pública sem credencial; decisão pelo código de saída — 0 silêncio para a pessoa, 2 novidade/falha vira uma mensagem com resumo do dia junto; modo registrado: hook/executor conferido que roda o script antes de acordar o agente, ou despertar curto no horário sem mensagem quando não há novidade — nunca "zero tokens" absoluto) e auditoria mensal de coerência no dia/horário aprovados (padrão dia 1º às 13h) (agendamento musimax-auditoria-coerencia-mensal, roteiro em ~/workspace/musimax-estado/coerencia/ROTEIRO.md, registro em auditorias/); superfície só com login não é coletada pelo script, fica no roteiro para leitura na auditoria mensal; mais a automação de B17 se construída com evidência na ficha dela; rotina/automação pendente ou bloqueada se declara com o bloqueio exato, nunca como de pé.}}
 
-Limites permanentes — sempre decisão sua, exatamente estas 6 exceções: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada). Frase de parada: "{{FRASE_DE_PARADA}}" (padrão: PARAR TUDO) suspende execuções e agendamentos.
+Limites permanentes — sempre decisão sua, exatamente estas 6 exceções: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada). Frase de parada: "{{FRASE_DE_PARADA}}" (padrão no idioma aprovado: PARAR TUDO; em inglês, STOP EVERYTHING) suspende execuções e agendamentos.
 
 {{FONTES_DE_VERDADE: onde mora cada tipo de informação — código, arquivos, gestão, registros, entrada. Divergência entre fontes se resolve pela fonte única e é sinalizada.}}
 
@@ -146,15 +157,21 @@ Detalhes em `~/memory/topics/{{TEMA_AUTOMACOES}}.md`.
 
 *(Exemplo fictício: Notebook com 16 GB de RAM; celular Android. Rotinas: resumo semanal de clientes às segundas; backup dos arquivos do estúdio aos domingos. Limites: nunca gastar, nunca responder cliente sem aprovação, nunca apagar arquivo de projeto. "PARAR TUDO" suspende as rotinas.)*
 
-## Projetos e conteúdo
+## Projetos
 
 {{PROJETOS_ATIVOS: nome, objetivo em uma frase, estado atual com data, onde fica o registro (repositório, pasta, espaço). Projeto encerrado sai daqui ou vira uma linha de histórico no Detail File.}}
 
-{{CONTEUDO_PUBLICO_SE_HOUVER: contas, cadência, regras de aprovação antes de publicar, o que nunca aparece (rosto, endereço, dado pessoal). Publicação em seu nome só após aprovação do texto/peça exatos, salvo autonomia registrada por escrito.}}
-
 Detalhes em `~/memory/topics/{{TEMA_PROJETOS}}.md`.
 
-*(Exemplo fictício: Projeto ativo: portfólio novo do estúdio, em construção desde 01/2026, registro no repositório fictício do estúdio. Conteúdo: perfil profissional com 2 publicações por semana; toda publicação passa por aprovação da Marina antes de sair; nada de bastidor com dado de cliente.)*
+*(Exemplo fictício: Projeto ativo: portfólio novo do estúdio, em construção desde 01/2026, registro no repositório fictício do estúdio.)*
+
+## Conteúdo público
+
+> Subseção de fonte única (B15): se B15 estiver em branco, apague ESTA seção inteira — e só ela. A seção Projetos (B8) acima e o ponteiro dela ficam.
+
+{{CONTEUDO_PUBLICO_SE_HOUVER: contas, cadência, regras de aprovação antes de publicar, o que nunca aparece (rosto, endereço, dado pessoal). Publicação em seu nome só após aprovação do texto/peça exatos, salvo autonomia registrada por escrito.}}
+
+*(Exemplo fictício: Conteúdo: perfil profissional com 2 publicações por semana; toda publicação passa por aprovação da Marina antes de sair; nada de bastidor com dado de cliente.)*
 
 ## Detail Files
 
@@ -170,7 +187,8 @@ Detail Files são os arquivos de tema que guardam o detalhe que não cabe — e 
 Estrutura sugerida (crie e liste só os temas com dado; apague da lista os demais):
 
 - `~/memory/topics/{{TEMA_TRABALHO}}.md` — trabalho, clientes/candidaturas, pendências e regras de contato com terceiros; abrir antes de proposta, candidatura ou mensagem em seu nome.
-- `~/memory/topics/{{TEMA_ESTUDOS}}.md` — objetivos, plano de estudo, material e gargalos; abrir antes de montar plano ou recomendar material.
+- `~/memory/topics/{{TEMA_OBJETIVOS}}.md` — objetivo principal (B7), prazo e decisões dele; sobrevive mesmo se Estudos (B11) for apagada.
+- `~/memory/topics/{{TEMA_ESTUDOS}}.md` — plano de estudo (B11), material e gargalos; abrir antes de montar plano ou recomendar material. B11 em branco: esta linha e a seção Estudos saem, a de objetivos fica.
 - `~/memory/topics/{{TEMA_FINANCAS}}.md` — plano, metas e decisões financeiras com data; abrir antes de qualquer recomendação de alocação.
 - `~/memory/topics/{{TEMA_AUTOMACOES}}.md` — automações, rotinas, conectores e limites; abrir antes de criar ou alterar automação.
 - `~/memory/topics/{{TEMA_PROJETOS}}.md` — projetos ativos, estado e histórico; abrir antes de mexer em projeto ou publicar conteúdo.
