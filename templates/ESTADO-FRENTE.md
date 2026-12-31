@@ -2,9 +2,12 @@
 COMO USAR: copie para ~/workspace/musimax-estado/frentes/<slug-da-frente>/ESTADO.md
 uma vez por frente respondida no bloco único da instalação (e uma ficha
 "instalacao-musimax" sempre, mesmo se nenhuma frente for respondida).
-Preencha cada {{...}} com o dado respondido, com o que já existia nos
-arquivos da pessoa ou com o documento anexado. Sem fonte para um campo,
-escreva "não informado — perguntar antes de presumir"; nunca invente.
+Preencha cada {{...}} com o dado respondido no item B8 do bloco único
+(objetivo, estado, pendências, onde mora/fonte, superfícies com URL
+pública se houver e regras próprias da frente), com o que já existia
+nos arquivos da pessoa ou com o documento anexado. Superfície ou regra
+sem resposta em B8: escreva "nenhuma registrada" — nunca invente.
+Outro campo sem fonte: "não informado — perguntar antes de presumir".
 Apague este bloco de instrução da cópia instalada.
 -->
 
@@ -16,6 +19,7 @@ Apague este bloco de instrução da cópia instalada.
 - **Fonte de verdade desta frente (onde conferir número/status):** {{FONTE_DE_VERDADE_DA_FRENTE}}
 - **Superfícies (páginas/perfis/publicações desta frente):** {{SUPERFICIES_DA_FRENTE}}
 - **Regras próprias desta frente:** {{REGRAS_DA_FRENTE}}
+- **Exceções permanentes (sempre decisão da pessoa, as mesmas 6 em todos os arquivos que governam comportamento):** (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais registradas no AGENTS.md, se houver.
 
 ## Registro (delta) — mais recente primeiro
 

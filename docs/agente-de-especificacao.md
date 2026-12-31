@@ -8,9 +8,12 @@
 Este documento é a parte do **sistema MusiMax** que explica esse portão. Na
 instalação, ele é copiado para o destino persistente
 `~/workspace/musimax-estado/metodo/agente-de-especificacao.md` (junto do
-método completo, em `metodo-operacional.md` na mesma pasta), e o `AGENTS.md`
-instalado aponta para lá — é esse arquivo local que o agente consulta antes
-de delegar. A versão viva e completa da skill, com histórico e medição,
+método completo e do como-funciona-junto, na mesma pasta). O comportamento
+não depende de lembrar deste documento: a **regra resumida completa do
+portão — gatilhos da seção 2, ficha da seção 3 e travas da seção 4 — fica
+escrita no `AGENTS.md` instalado, regra 16**, e o `SOUL.md` instalado
+(seção 8 e regra 11 da seção 14) **manda consultar** essa regra e este
+arquivo local antes de delegar ou executar tarefa média/grande. A versão viva e completa da skill, com histórico e medição,
 mora na biblioteca de projetos:
 <https://github.com/GabrielBranquinho/projetos-muse> (projeto **012**); se
 os dois textos divergirem, a biblioteca manda para a skill, e a cópia local
@@ -235,21 +238,27 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
   reduzir retrabalho, bloqueio e pergunta tardia, **simplifique ou aposente**
   e registre o motivo. Mecanismo que não se paga não merece ficar.
 - **Ele não substitui aprovação.** Ficha preenchida não é autorização para
-  gastar, publicar ou falar por você onde as suas regras exigem decisão sua
-  (veja as exceções permanentes em
-  [como-funciona-junto.md](como-funciona-junto.md)).
+  furar exceção permanente — sempre decisão sua, exatamente estas 6, com o
+  mesmo texto nos arquivos que governam comportamento (SOUL, IDENTITY,
+  AGENTS, MEMORY, índice, fichas, outbox e estes documentos):
+  (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais que você responder no bloco único da
+  instalação (padrão: nenhuma adicional).
 - **Ele não garante o resultado, garante o processo.** Critério conferível +
   verificação independente + parada declarada reduzem o erro silencioso; não
   eliminam erro de julgamento sobre o que vale a pena fazer.
 
 ## 8. Como adotar no seu agente
 
-1. Na instalação do MusiMax isto já vem feito: regra resumida no `AGENTS.md`
-   (gatilhos da seção 2, ficha da seção 3, travas da seção 4) e este
+1. Na instalação do MusiMax isto já vem feito: regra resumida completa no
+   `AGENTS.md`, regra 16 (gatilhos da seção 2, ficha da seção 3, travas da
+   seção 4, com o mesmo conteúdo destas seções), o `SOUL.md` mandando
+   consultá-la antes de delegar ou executar tarefa média/grande, e este
    documento copiado para
-   `~/workspace/musimax-estado/metodo/agente-de-especificacao.md`. Na mão,
-   copie os dois para esses destinos — sem destino persistente, o portão é
-   só uma ideia na conversa.
+   `~/workspace/musimax-estado/metodo/agente-de-especificacao.md` (junto do
+   método completo e do como-funciona-junto). Na mão, copie os três para
+   esses destinos e escreva a regra 16 no seu `AGENTS.md` — sem a regra no
+   arquivo lido sempre e sem destino persistente, o portão é só uma ideia
+   na conversa.
 2. Na primeira semana, peça a ficha **explícita** em toda tarefa média/alta e
    leia as seis linhas antes de aprovar. É assim que você calibra o que o
    agente presume por você.

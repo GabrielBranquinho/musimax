@@ -30,10 +30,10 @@ instalação — README, partes A/B; nenhum fica órfão):
      {{TEMA_*}} são o slug do Detail File criado para tema com dado
      (ex.: trabalho -> ~/memory/topics/trabalho.md); tema sem dado não
      cria arquivo nem linha na lista.
-  3. Escreva fato vigente, com data quando o fato muda com o tempo
+  4. Escreva fato vigente, com data quando o fato muda com o tempo
      (ex.: "trabalho atual (desde 03/2025): ..."). Fato velho sem data
      vira erro silencioso meses depois.
-  4. O exemplo preenchido usa uma pessoa INVENTADA ("Marina, 28,
+  5. O exemplo preenchido usa uma pessoa INVENTADA ("Marina, 28,
      designer em Curitiba"). É só referência de formato e profundidade:
      nenhum dado dela é real, e nenhum dado seu deve ficar parecido
      com o dela por preguiça de preencher.
@@ -63,7 +63,7 @@ Detalhes em Detail Files (arquivos de tema, listados no fim); abrir o tema antes
 
 > **Exemplo fictício de preenchimento:** todos os trechos marcados com *(exemplo fictício)* descrevem uma pessoa inventada — Marina, 28 anos, designer em Curitiba — e servem só como referência de formato. Substitua pelos seus fatos reais e apague a marcação.
 
-- **Fuso horário:** {{FUSO_HORARIO}} (fonte: B3 — fuso mostrado no bloco a partir da conta/sistema e aceito, ou respondido; sem fonte, "não informado" e a rotina das 21h não é agendada). Toda rotina, prazo e "amanhã" usa este fuso.
+- **Fuso horário:** {{FUSO_HORARIO}} (fonte: B3 — fuso mostrado no bloco a partir da conta/sistema e aceito, ou respondido; sem fonte, "não informado" e as rotinas (diária 21h e mensal dia 1º 13h) não são agendadas). Toda rotina, prazo e "amanhã" usa este fuso.
 - **Frentes ativas:** {{FRENTES_ATIVAS}} (fonte: B8, uma linha por frente com estado e pendência; ficha de cada uma em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md`; sem frente respondida, "não informado" e nenhuma frente inventada).
 
 ## Quem é e como aprende
@@ -86,9 +86,9 @@ Detalhes em Detail Files (arquivos de tema, listados no fim); abrir o tema antes
 
 ## Trabalho
 
-{{SITUACAO_ATUAL_COM_DATA: cargo/função, onde, desde quando; ou "em transição desde {{DATA}}, buscando {{TIPO_DE_TRABALHO}}"}}.
+{{SITUACAO_ATUAL_COM_DATA: cargo/função, onde, desde quando; ou "em transição desde a data declarada, buscando o tipo de trabalho declarado"}}.
 
-{{O_QUE_O_AGENTE_PODE_E_NAO_PODE_FAZER_NESTE_TEMA: ex.: pode triar vagas e preparar candidaturas; formulário só com dado factual conhecido; pergunta subjetiva, teste ou dado sensível vira pergunta para você, nunca invenção; nunca falar com recrutador/cliente sem aprovação do texto exato.}}
+{{O_QUE_O_AGENTE_PODE_E_NAO_PODE_FAZER_NESTE_TEMA — fonte: B5 do bloco único; em branco, vale o padrão escrito aqui: só leitura e preparar rascunho; nenhuma ação externa em seu nome sem aprovação do texto exato; formulário só com dado factual conhecido; pergunta subjetiva, teste ou dado sensível vira pergunta para você, nunca invenção.}}
 
 {{PENDENCIAS_VIGENTES_COM_DATA: o que está aberto, aguardando quem, desde quando. Pendência resolvida sai daqui no mesmo ciclo em que resolve.}}
 
@@ -136,7 +136,7 @@ Detalhes em `~/memory/topics/{{TEMA_FINANCAS}}.md`.
 
 {{EQUIPAMENTOS_RELEVANTES: computador, celular e limitações que afetam o que o agente pode propor.}}
 
-{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário às 21h no fuso acima (agendamento musimax-monitoramento-diario; script ~/workspace/musimax-estado/scripts/coleta_estado.py primeiro; silêncio sem novidade; novidade/falha vira uma mensagem com resumo do dia junto), mais a automação de B17 se construída com evidência na ficha dela; automação pendente/bloqueada se declara com o bloqueio exato, nunca como de pé.}}
+{{AUTOMACOES_E_ROTINAS_VIGENTES: fonte B17 + padrão A8 — monitoramento diário às 21h no fuso acima (agendamento musimax-monitoramento-diario; script ~/workspace/musimax-estado/scripts/coleta_estado.py primeiro, coletando arquivo local e URL pública sem credencial; silêncio sem novidade; novidade/falha vira uma mensagem com resumo do dia junto) e auditoria mensal de coerência no dia 1º às 13h (agendamento musimax-auditoria-coerencia-mensal, roteiro em ~/workspace/musimax-estado/coerencia/ROTEIRO.md, registro em auditorias/); superfície só com login não é coletada pelo script, fica no roteiro para leitura na auditoria mensal; mais a automação de B17 se construída com evidência na ficha dela; rotina/automação pendente ou bloqueada se declara com o bloqueio exato, nunca como de pé.}}
 
 Limites permanentes — sempre decisão sua, exatamente estas 6 exceções: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — mais as adicionais: {{EXCECOES_ADICIONAIS}} (padrão: nenhuma adicional). Pastas protegidas: {{PASTAS_PROTEGIDAS}} (padrão: nenhuma declarada). Frase de parada: "{{FRASE_DE_PARADA}}" (padrão: PARAR TUDO) suspende execuções e agendamentos.
 

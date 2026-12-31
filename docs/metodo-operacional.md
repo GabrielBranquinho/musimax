@@ -92,7 +92,12 @@ abrir múltiplas frentes, o pedido é transformado em ficha com: resultado
 esperado, fora do escopo, critério de pronto verificável, ordem de execução,
 limites (tempo, custo, autonomia) e o que fazer se bloquear. Risco é avaliado
 por nível: tarefa reversível e interna executa direto; escrita externa,
-irreversível ou com o seu nome passa pelo portão. Detalhe completo em
+irreversível ou com o seu nome passa pelo portão. Isto é comportamento
+instalado, não documento guardado: a regra resumida completa (gatilhos, ficha
+de 6 campos, travas) fica escrita no `AGENTS.md` instalado, regra 16, e o
+`SOUL.md` instalado manda consultá-la — e o detalhe em
+`~/workspace/musimax-estado/metodo/agente-de-especificacao.md` — antes de
+delegar ou executar tarefa média/grande. Detalhe completo em
 [`agente-de-especificacao.md`](agente-de-especificacao.md).
 
 *Exemplo fictício:* "divulga a revisão de freio" vira ficha: publicar em quais
@@ -117,15 +122,29 @@ significado é trabalho do agente. Misturar os dois gasta token e gera erro.
    agente** com o fato coletado.
 4. **Falha de leitura do script é novidade**, nunca vira "tudo bem" por
    omissão. Fonte que não abriu é um fato a reportar, não um zero disfarçado.
-5. O agente audita os scripts na revisão periódica: se o formato da fonte
-   mudou, o script é corrigido — e a correção vira regra registrada (seção 5).
+5. O agente audita os scripts na auditoria mensal de coerência (dia 1º às
+   13h, roteiro em `~/workspace/musimax-estado/coerencia/ROTEIRO.md`): se o
+   formato da fonte mudou, o script é corrigido, testado (mudança detectada,
+   sem mudança silêncio, falha vira novidade) — e a correção vira regra
+   registrada (seção 5).
 6. Superfície nova (página, perfil, publicação, repositório) entra no script de
-   coleta **no mesmo ciclo** em que é criada, junto com o roteiro de coerência.
+   coleta (`superficies.json`, se tiver URL pública) e no roteiro de coerência
+   **no mesmo ciclo** em que é criada.
+7. URL pública é coletada de verdade: o script baixa o corpo sem credencial e
+   assina status/tamanho/hash, então mudança externa acorda o agente no
+   monitoramento diário. Limite declarado: comentário/número atrás de login
+   ou renderizado por JavaScript o script não coleta — fica no roteiro como
+   não coletável automaticamente, para leitura do agente na auditoria mensal
+   (sem acesso: declarado não lido, nunca "coerente"). Página muito dinâmica
+   pode gerar novidade frequente por byte sem significado; quem julga é o
+   agente acordado.
 
-*Exemplo fictício:* um script confere todo dia se o preço de um serviço no site e
-na rede social do estúdio continuam iguais. Igual = silêncio. Diferente, ou
-site fora do ar = o agente acorda com o fato ("site diz X, rede diz Y") e
-decide a correção com Marina.
+*Exemplo fictício:* um script confere todo dia a página pública de preços do
+estúdio (URL registrada, download sem credencial, hash do corpo). Sem mudança
+= silêncio. Página editada ou fora do ar = o agente acorda com o fato, lê a
+página, confere o preço contra a fonte de verdade e decide a correção com
+Marina. O perfil do estúdio, que só abre com login, não entra na coleta: fica
+no roteiro de coerência e é lido na auditoria mensal.
 
 ---
 
@@ -266,7 +285,8 @@ pedir; na cerca, para e a decisão é sua — sempre, nem por efeito colateral d
 outra tarefa.
 
 **As 6 exceções permanentes** — o mesmo texto no prompt do README, nos
-templates SOUL/AGENTS/MEMORY, no índice do estado e nestes documentos.
+templates SOUL/IDENTITY/AGENTS/MEMORY/ESTADO-FRENTE/OUTBOX, no índice do
+estado e nestes documentos (os arquivos que governam comportamento).
 Divergência de número ou texto entre arquivos é defeito:
 
 (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico.
@@ -301,10 +321,13 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
 2. **Um bloco único numerado, numa mensagem só**, em três partes: **A —
    padrões** (A1–A11, cada um com "se não responder, uso X": método, as 6
    exceções, idioma/tom, nome/papel/áreas, autonomia e frase de parada,
-   pastas protegidas, fontes de verdade com destino nomeado, rotina das
-   21h, estilo, jeito de aprender/decidir, automação); **B — dados**
+   pastas protegidas, fontes de verdade com destino nomeado, as duas
+   rotinas (diária 21h coletando arquivo + URL pública, com o limite do
+   que está atrás de login declarado; mensal de coerência dia 1º 13h com
+   roteiro), estilo, jeito de aprender/decidir, automação); **B — dados**
    (B1–B18: nome, agente, cidade/fuso, idiomas, situação, formação,
-   objetivo, **frentes com estado e pendências**, pendências gerais, jeito
+   objetivo, **frentes com estado, pendências, superfícies e regras
+   próprias**, pendências gerais, jeito
    de aprender, estudo, finanças, família/saúde/valores, equipamentos,
    conteúdo público, pastas/fontes reais, automação desejada, exceções
    adicionais) — já preenchidos a partir dos arquivos existentes/documento
@@ -312,33 +335,48 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
    branco com destino escrito ("não informado" ou seção apagada); **C —
    plano de fusão** baseado na leitura do passo 1 (o que existe, o que se
    preserva, backup datado em
-   `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/`, fato/regra da pessoa
-   vencendo o template). A resposta única ("aprovado" + correções/dados
+   `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/` com `INVENTARIO.md`
+   listando os 4 arquivos como existente com tamanho ou "inexistente na
+   instalação" — arquivo que não existe não é copiado nem inventado —,
+   fato/regra da pessoa vencendo o template). A resposta única ("aprovado" + correções/dados
    pelos números) aprova padrões, dados e fusão juntos.
-3. **Backup conferido, depois os 4 arquivos** mesclados e preenchidos só
-   com resposta, conteúdo anterior, documento anexado e padrões A1–A11.
-   Seção opcional sem dado é apagada; exemplo fictício sai; nenhum
-   `{{...}}` resta; as 6 exceções entram com o mesmo texto em
-   SOUL/AGENTS/MEMORY.
+3. **Backup conferido contra o inventário, depois os 4 arquivos** mesclados
+   e preenchidos só com resposta, conteúdo anterior, documento anexado e
+   padrões A1–A11. Seção opcional sem dado é apagada; exemplo fictício sai;
+   nenhum `{{...}}` resta; as 6 exceções entram com o mesmo texto em
+   SOUL/IDENTITY/AGENTS/MEMORY, índice, fichas e outbox; a regra resumida
+   completa do portão fica no AGENTS (regra 16) e o SOUL manda consultá-la.
 4. **Mecanismos criados nos destinos nomeados:** índice em
-   `~/workspace/musimax-estado/INDICE.md`; método completo e Agente de
-   Especificação copiados para `~/workspace/musimax-estado/metodo/`
-   (destino persistente do método — o AGENTS aponta para lá); uma ficha
-   `frentes/<slug>/ESTADO.md` por frente respondida, mais a ficha
-   `instalacao-musimax`; Detail Files em `~/memory/topics/` só para
-   tema/frente com dado, listados na MEMORY só os criados; outbox em
-   `~/workspace/musimax-estado/outbox.md`; superfícies em
-   `superficies.json`; script `scripts/coleta_estado.py` copiado, rodado
-   uma vez e com a saída registrada na ficha de instalação; pasta
-   `auditorias/` com a regra do auditor separado. Mecanismo citado sem
-   destino criado não está instalado.
-5. **Rotina criada e conferida:** agendamento
-   `musimax-monitoramento-diario`, todo dia às 21h no fuso da pessoa,
-   rodando o script primeiro — sem novidade e sem falha, silêncio; com
-   novidade ou falha, uma mensagem curta com o fato e o resumo do dia
-   junto. A conferência é listar os agendamentos e ler nome/horário/fuso
-   de volta. Sem suporte a agendamento ou sem fuso informado, a instrução
-   fica gravada e a pendência é declarada — nunca "de pé" sem evidência.
+   `~/workspace/musimax-estado/INDICE.md`; método completo, Agente de
+   Especificação e como-funciona-junto copiados para
+   `~/workspace/musimax-estado/metodo/` (destino persistente do método — o
+   AGENTS aponta para lá); uma ficha `frentes/<slug>/ESTADO.md` por frente
+   respondida (com superfícies e regras próprias do B8, ou "nenhuma
+   registrada"), mais a ficha `instalacao-musimax`; Detail Files em
+   `~/memory/topics/` só para tema/frente com dado, listados na MEMORY só
+   os criados; outbox em `~/workspace/musimax-estado/outbox.md`;
+   superfícies em `superficies.json` no formato
+   `{"arquivos": [...], "urls": [URLs públicas]}` (superfície só com login
+   não entra em `urls`, entra só no roteiro); roteiro de coerência em
+   `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, derivado das
+   superfícies registradas, incluindo a revisão mensal dos scripts; script
+   `scripts/coleta_estado.py` copiado, rodado uma vez e com a saída
+   registrada na ficha de instalação; pasta `auditorias/` com a regra do
+   auditor separado. Mecanismo citado sem destino criado não está
+   instalado.
+5. **As duas rotinas criadas e conferidas:** `musimax-monitoramento-diario`,
+   todo dia às 21h no fuso da pessoa, rodando o script primeiro (arquivo
+   local + URL pública, sem credencial) — sem novidade e sem falha,
+   silêncio; com novidade ou falha, uma mensagem curta com o fato e o
+   resumo do dia junto; e `musimax-auditoria-coerencia-mensal`, dia 1º às
+   13h no mesmo fuso, seguindo o roteiro de coerência — leitura letra por
+   letra das superfícies registradas, números contra a fonte, revisão dos
+   scripts, registro em `auditorias/` com amostragem declarada. A
+   conferência é listar os agendamentos e ler nome/horário/fuso dos dois
+   de volta. Sem suporte a agendamento ou sem fuso informado, as
+   instruções ficam gravadas (`rotina-monitoramento.md` e
+   `coerencia/rotina-auditoria-mensal.md`) e a pendência é declarada —
+   nunca "de pé" sem evidência.
 6. **Automação pedida/colada é construída depois do ambiente:** ficha,
    configuração aprovada, teste em leitura/simulação quando o efeito é
    externo, agendamento próprio conferido, outbox antes de efeito real e
@@ -348,7 +386,9 @@ agente, e cada mecanismo prometido ganha um destino criado e conferido.
 7. **Auditor separado confere a instalação** (placeholders, dado inventado,
    exceções idênticas, backup, preservação na fusão, destinos existentes,
    teste do script, agendamento listado, automação com evidência ou
-   bloqueio). Erro corrige e reaudita. Sem agente separado, o relatório
+   bloqueio; incluindo regra 16 do portão no AGENTS, roteiro de coerência
+   e os dois agendamentos ou pendência declarada). Erro corrige e reaudita.
+   Sem agente separado, o relatório
    declara "instalação não auditada e pendente de auditoria" — leitura de
    volta do executor não é auditoria.
 8. **Relatório final sem pergunta nova.** A instalação conclui nos 2
@@ -373,8 +413,10 @@ nada respondido é reperguntado.
 - **Estado externo só funciona se for lido.** Ficha que ninguém abre antes de
   agir é arquivo morto. O portão é: tarefa com estado começa pela ficha da
   frente, mesmo parecendo pequena.
-- **Script quebra quando a fonte muda.** Por isso falha de leitura é novidade
-  (seção 3) e a revisão periódica audita os scripts.
+- **Script quebra quando a fonte muda — e não vê atrás de login.** Por isso
+  falha de leitura é novidade (seção 3), a auditoria mensal audita os
+  scripts e lê as superfícies só-login declaradas no roteiro, e coleta
+  externa promete só o que baixa sem credencial.
 - **Outbox não torna efeito externo reversível.** Ele impede duplicar e sumir;
   desfazer o que já foi publicado continua sendo outra operação, às vezes
   impossível. Por isso o portão de especificação vem antes.

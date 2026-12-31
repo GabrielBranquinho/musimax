@@ -57,10 +57,13 @@ diferente:
 
 Passo a passo:
 
-1. **Faça backup do que já existe.** Se a sua conta já tem esses arquivos com
-   conteúdo seu, copie os atuais para `~/workspace/backup-antes-do-musimax/`
-   (com a data no nome da pasta). Instalação boa é reversível: se não gostar,
-   você volta atrás em um minuto.
+1. **Faça backup do que já existe.** Copie os arquivos atuais que existirem
+   para `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/` (data do dia da
+   instalação) e grave um `INVENTARIO.md` na pasta listando os 4
+   (SOUL/IDENTITY/MEMORY/AGENTS) como existente (com tamanho) ou
+   "inexistente na instalação" — arquivo que não existe não é copiado nem
+   inventado, e a ausência fica registrada. Instalação boa é reversível: se
+   não gostar, você volta atrás em um minuto.
 2. **Copie um template de cada vez** para o destino da tabela. Se já houver
    conteúdo seu no destino, preserve e mescle em vez de substituir
    apagando (backup do passo 1 antes; nada seu sai sem a sua aprovação). Não misture: não cole o SOUL dentro da MEMORY "para ficar tudo
@@ -71,22 +74,34 @@ Passo a passo:
    semana inteira de "o agente está estranho" por arquivo trocado.
 4. **Crie os destinos dos mecanismos** (sem eles, você instalou só os
    princípios): `~/workspace/musimax-estado/INDICE.md` a partir de
-   `templates/INDICE-ESTADO.md`; método completo e Agente de Especificação
-   copiados para `~/workspace/musimax-estado/metodo/`; uma ficha por frente
-   em `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md` a partir de
+   `templates/INDICE-ESTADO.md`; método completo, Agente de Especificação e
+   como-funciona-junto copiados para `~/workspace/musimax-estado/metodo/`
+   (e a regra resumida completa do portão escrita no seu `AGENTS.md`, regra
+   16, com o `SOUL.md` mandando consultá-la); uma ficha por frente em
+   `~/workspace/musimax-estado/frentes/<slug>/ESTADO.md` a partir de
    `templates/ESTADO-FRENTE.md` (mais `frentes/instalacao-musimax/`);
    Detail Files em `~/memory/topics/` só para tema com dado; outbox em
-   `~/workspace/musimax-estado/outbox.md`; `superficies.json` listando
-   fichas e superfícies; script em
+   `~/workspace/musimax-estado/outbox.md`; `superficies.json` no formato
+   `{"arquivos": ["frentes/<slug>/ESTADO.md", ...], "urls": ["https://...",
+   ...]}` — só URL pública em `urls`, que o script baixa sem credencial;
+   superfície só com login fica só no roteiro; roteiro de coerência em
+   `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, derivado das
+   superfícies registradas; script em
    `~/workspace/musimax-estado/scripts/coleta_estado.py`, rodado uma vez
    com a saída registrada na ficha de instalação; pasta `auditorias/`.
-5. **Agende a rotina e confira na lista:** monitoramento diário às 21h no
-   seu fuso, nome `musimax-monitoramento-diario`, rodando o script primeiro
-   (sem novidade/falha = silêncio; com novidade/falha = uma mensagem curta
-   com o fato e o resumo do dia junto). Liste os agendamentos e confira
-   nome/horário/fuso. Sem suporte a agendamento ou sem fuso informado,
-   grave a instrução em `rotina-monitoramento.md` e declare a pendência —
-   nunca afirme que a rotina está de pé sem essa evidência.
+5. **Agende as duas rotinas e confira na lista:** monitoramento diário às
+   21h no seu fuso, nome `musimax-monitoramento-diario`, rodando o script
+   primeiro (arquivo local + URL pública, sem credencial; sem
+   novidade/falha = silêncio; com novidade/falha = uma mensagem curta com o
+   fato e o resumo do dia junto); e auditoria mensal de coerência no dia 1º
+   às 13h no mesmo fuso, nome `musimax-auditoria-coerencia-mensal`, seguindo
+   `coerencia/ROTEIRO.md` (leitura letra por letra das superfícies
+   registradas, revisão dos scripts, registro em `auditorias/`). Liste os
+   agendamentos e confira nome/horário/fuso dos dois. Sem suporte a
+   agendamento ou sem fuso informado, grave as instruções em
+   `rotina-monitoramento.md` e `coerencia/rotina-auditoria-mensal.md` e
+   declare a pendência — nunca afirme que as rotinas estão de pé sem essa
+   evidência.
 6. **Automação só depois do ambiente** (passos 1–5): ficha própria,
    configuração, teste em leitura/simulação, agendamento conferido,
    outbox antes de efeito externo e evidência da primeira execução — ou
@@ -107,19 +122,19 @@ com o plausível e nunca se copia o exemplo fictício como fato seu.
 |---|---|---|
 | Nome e como ser chamado | B1 (ou arquivo atual/documento) | Título da MEMORY sem nome, tratamento "você" |
 | Nome/tom/emoji do agente, papel, traços | B2; padrões A3/A4 | Nome existente ou "Muse", direto/analítico/pragmático, sem emoji, assistente intelectual e operacional |
-| Cidade/UF e fuso horário | B3 (fuso da conta/sistema mostrado no bloco para corrigir) | Silêncio aceita o fuso mostrado; sem fuso legível nem resposta, "não informado" e a rotina das 21h **não** é agendada |
+| Cidade/UF e fuso horário | B3 (fuso da conta/sistema mostrado no bloco para corrigir) | Silêncio aceita o fuso mostrado; sem fuso legível nem resposta, "não informado" e as rotinas (21h diária e mensal dia 1º 13h) **não** são agendadas |
 | Idiomas e nível real | B4; padrão A3 | Português brasileiro, nenhum outro registrado |
-| Situação atual, formação, objetivo | B5, B6, B7 | "Não informado"; diploma/experiência nunca atribuídos sem declaração |
-| **Frentes/projetos, estado e pendências** | **B8** (nome, objetivo, estado com data, pendências, onde mora) | Nenhuma frente inventada; só a ficha `instalacao-musimax`; "Projetos" = "não informado". Situação/pendências/áreas **nunca** são derivadas de frente não respondida |
+| Situação atual e o que o agente pode/não pode fazer no tema; formação; objetivo | B5 (pode/não pode em branco: só leitura e rascunho, nenhuma ação externa sem aprovação do texto exato), B6, B7 | "Não informado"; diploma/experiência nunca atribuídos sem declaração |
+| **Frentes/projetos, estado, pendências, superfícies e regras próprias** | **B8** (nome, objetivo, estado com data, pendências, onde mora, superfícies com URL pública se houver, regras próprias; superfície/regra em branco: "nenhuma registrada" na ficha) | Nenhuma frente inventada; só a ficha `instalacao-musimax`; "Projetos" = "não informado". Situação/pendências/áreas **nunca** são derivadas de frente não respondida |
 | Pendências gerais | B9 | Nenhuma registrada |
 | Como aprende/decide, o que não quer | B10; padrão A10 | Fundamentos antes de decorar, exemplo concreto, decisão por prazo/custo/risco/reversibilidade/evidência, sem motivação genérica |
 | Estudo, finanças, família/saúde/valores | B11, B12, B13 | Seção **apagada** da MEMORY |
 | Equipamentos/limitações | B14 | "Não informado" |
-| Conteúdo público e estilo | B15; padrão A9 | Nenhum registrado; estilo direto como você fala |
+| Conteúdo público e estilo | B15 (URL pública entra na coleta diária; conta só com login, só no roteiro de coerência); padrão A9 | Nenhum registrado; estilo direto como você fala |
 | Pastas protegidas e fontes de verdade | B16; padrões A6/A7 | "Nenhuma declarada"; destinos nomeados em `~/workspace/musimax-estado/` etc. |
-| Automação desejada | B17 ou prompt colado; padrão A11 | Nenhuma além do monitoramento das 21h |
-| Exceções permanentes | Padrão A2 + adicionais B18 | As mesmas 6 em todos os arquivos: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico; nenhuma adicional |
-| Autonomia, frase de parada, rotina | Padrões A5/A8 | Leitura livre + reversível dentro do aprovado; "PARAR TUDO"; monitoramento diário 21h, silêncio sem novidade |
+| Automação desejada | B17 ou prompt colado; padrão A11 | Nenhuma além das rotinas A8 (diária 21h + mensal de coerência) |
+| Exceções permanentes | Padrão A2 + adicionais B18 | As mesmas 6, com o mesmo texto, nos arquivos que governam comportamento: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico; nenhuma adicional |
+| Autonomia, frase de parada, rotinas | Padrões A5/A8 | Leitura livre + reversível dentro do aprovado; "PARAR TUDO"; monitoramento diário 21h (coleta arquivo + URL pública, silêncio sem novidade) e auditoria mensal de coerência dia 1º 13h com roteiro |
 | Detail Files (`~/memory/topics/`) | Temas/frentes com dado em B5–B15 | Arquivo só é criado e listado na MEMORY se o tema tiver dado; ponteiro para arquivo inexistente é defeito |
 
 Na instalação manual, use esta mesma tabela como roteiro de preenchimento:
@@ -134,10 +149,11 @@ avisar quando o projeto acabar.
 ## 4. Calibração: bloco único numerado, 2 comandos no total
 
 **Ambiente primeiro, automação depois.** A sequência é: ler repositório e
-arquivos atuais da pessoa → bloco único → backup datado conferido → 4
-arquivos mesclados → mecanismos criados nos destinos nomeados (índice,
-método, fichas, Detail Files com dado, outbox, superfícies, script testado,
-auditorias) → rotina das 21h agendada e conferida na lista → automação
+arquivos atuais da pessoa → bloco único → backup datado com inventário
+conferido → 4 arquivos mesclados → mecanismos criados nos destinos nomeados
+(índice, método com os 3 documentos, fichas, Detail Files com dado, outbox,
+superfícies, roteiro de coerência, script testado, auditorias) → as duas
+rotinas agendadas e conferidas na lista → automação
 pedida/colada construída e testada → auditor separado confere a instalação
 → relatório final sem pergunta nova. O prompt completo, com os itens
 A1–A11, B1–B18 e o plano de fusão (parte C), está no
@@ -154,21 +170,27 @@ O que esperar — e o que cobrar:
 - **Leitura antes da fusão.** O plano de fusão (parte C) só aparece depois
   de o agente ler seus arquivos atuais, dizendo o que existe e o que será
   preservado. Backup datado em
-  `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/`, seu fato/regra
+  `~/workspace/backup-antes-do-musimax-AAAA-MM-DD/` com inventário
+  (existente com tamanho ou "inexistente na instalação"), seu fato/regra
   vencendo o template, nada seu apagado — tudo aprovado no mesmo
   "aprovado", sem comando extra.
 - **Ele escreve só o que tem fonte.** Resposta sua, arquivo anterior,
   documento anexado ou padrão do bloco. Fato "completado" sem fonte na
   MEMORY contamina tudo depois; campo sem fonte é "não informado" ou
   seção apagada.
-- **Mecanismo prometido = destino criado e conferido.** Índice, método em
-  `~/workspace/musimax-estado/metodo/`, ficha por frente, outbox, script
-  rodado uma vez com saída registrada, agendamento das 21h listado com
-  fuso certo, automação com evidência ou bloqueio exato. Sem essa
+- **Mecanismo prometido = destino criado e conferido.** Índice, método com
+  os 3 documentos em `~/workspace/musimax-estado/metodo/`, regra 16 do
+  portão no AGENTS com o SOUL mandando consultá-la, ficha por frente,
+  outbox, `superficies.json` no formato declarado, roteiro de coerência
+  derivado das superfícies registradas, script rodado uma vez com saída
+  registrada, os dois agendamentos listados com fuso certo (ou pendência
+  declarada), automação com evidência ou bloqueio exato. Sem essa
   evidência, o relatório declara a pendência — não afirma que está de pé.
 - **Auditor separado da instalação.** Quem instalou não se audita: um
-  agente separado confere placeholders, exceções idênticas, backup,
-  preservação, destinos, script, agendamento e automação. Sem auditor
+  agente separado confere placeholders, exceções idênticas onde listadas,
+  regra 16 do portão, backup contra o inventário, preservação, destinos
+  (incluindo roteiro de coerência), script, os dois agendamentos e
+  automação. Sem auditor
   disponível, o relatório diz "instalação não auditada e pendente de
   auditoria".
 - **Exceções em voz alta no relatório:** as mesmas 6 — (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico —
@@ -277,13 +299,18 @@ O sistema foi feito para mudar — com método, para a mudança não virar bagun
    nova ou automação nova: entra, roda por um período definido, é medida
    (retrabalho, erro, tempo economizado) e só então vira permanente. O que
    não se paga é simplificado ou aposentado, com o motivo anotado.
-4. **Superfície nova entra no monitoramento no mesmo ciclo.** Criou página,
-   perfil ou publicação nova? Ela entra na lista de coerência e na coleta de
-   estado na hora — não "quando der". O que ninguém observa envelhece em
+4. **Superfície nova entra no roteiro e no monitoramento no mesmo ciclo.**
+   Criou página, perfil ou publicação nova? Ela entra em
+   `coerencia/ROTEIRO.md` e, se tiver URL pública, no `superficies.json` na
+   hora — não "quando der". Superfície só com login entra só no roteiro,
+   como não coletável automaticamente. O que ninguém observa envelhece em
    silêncio.
-5. **Revisão periódica enxuga e confere.** Uma vez por mês (ou no seu ritmo),
-   leia os quatro arquivos letra por letra: fato velho sai ou ganha data,
-   regra duplicada vira uma só, contradição é resolvida decidindo qual vale.
+5. **Auditoria mensal enxuga e confere.** É a rotina instalada do dia 1º às
+   13h (`musimax-auditoria-coerencia-mensal`): segue o roteiro, lê cada
+   superfície registrada letra por letra, confere números contra a fonte,
+   revisa os scripts de coleta e registra em `auditorias/`. Na mesma
+   passada, os quatro arquivos: fato velho sai ou ganha data, regra
+   duplicada vira uma só, contradição é resolvida decidindo qual vale.
    Amostragem declarada é aceitável; declarar "tudo conferido" sem ter lido,
    não.
 6. **Correção continua virando regra.** A evolução do sistema é, na maior
@@ -294,7 +321,7 @@ O sistema foi feito para mudar — com método, para a mudança não virar bagun
 ## 8. Resumo da primeira semana
 
 ```text
-Dia 0   backup → copiar 4 templates → preencher obrigatórios → calibração
+Dia 0   backup datado c/ inventário → 4 templates → preencher → calibração
 Dia 1–2 teste 1: discordância fundamentada
 Dia 3–4 teste 2: delegação com ficha e conferência item a item
 Dia 5–7 teste 3: correção que vira regra registrada e aplicada sozinha

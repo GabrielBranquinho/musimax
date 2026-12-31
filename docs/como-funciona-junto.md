@@ -61,8 +61,11 @@ a tarefa está.
 diferentes:
 
 1. **Coordenador** (o agente que conversa com você): entende a ordem, aplica o
-   [portão de especificação](agente-de-especificacao.md) quando o risco pede,
-   delega com ficha e recebe o relatório.
+   [portão de especificação](agente-de-especificacao.md) quando o risco pede
+   — a regra resumida completa (gatilhos, ficha de 6 campos, travas) mora no
+   `AGENTS.md` instalado, regra 16, e o `SOUL.md` manda consultá-la antes de
+   delegar ou executar tarefa média/grande —, delega com ficha e recebe o
+   relatório.
 2. **Executor** (subagente focado): recebe uma tarefa só, com resultado, fora
    de escopo, critério de pronto e limite — e executa sem abrir frentes novas
    por conta própria.
@@ -217,7 +220,8 @@ gasto feito, mensagem enviada, compromisso assumido em seu nome.
 permanentes** que nunca entram na autonomia, por mais que o agente acerte
 — a mesma lista do README, do método operacional e do template AGENTS:
 
-As mesmas 6, com o mesmo texto em todos os arquivos:
+As mesmas 6, com o mesmo texto nos arquivos que governam comportamento
+(SOUL, IDENTITY, AGENTS, MEMORY, índice, fichas, outbox e estes documentos):
 
 (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico.
 
@@ -257,17 +261,31 @@ mesmo tempo, script que decide significado erra sem entender o que errou.
 - **Falha de leitura é novidade.** Script que não conseguiu ler a fonte
   reporta a falha — nunca vira "tudo bem" por omissão. Silêncio só significa
   "conferi e não mudou", nunca "não consegui conferir".
-- **Superfície nova entra na coleta no mesmo ciclo** em que é criada (seção 9):
-  o que o script não observa, ninguém monitora.
+- **URL pública é coletada de verdade:** o script baixa o corpo da página
+  sem credencial e assina status, tamanho e hash; mudança externa (página
+  editada, número trocado no HTML, página fora do ar) vira NOVIDADE/FALHA e
+  acorda o agente no monitoramento diário — não fica invisível até alguém
+  olhar. Arquivo local é assinado do mesmo jeito, por hash do conteúdo.
+- **Superfície nova entra na coleta e no roteiro de coerência**
+  (`~/workspace/musimax-estado/coerencia/ROTEIRO.md`) **no mesmo ciclo** em
+  que é criada (seção 9): o que o script não observa e o roteiro não lista,
+  ninguém monitora.
 - **O agente audita os scripts** na revisão periódica: formato da fonte mudou,
   o script é corrigido — script desatualizado que cala é pior que nenhum
   script, porque fabrica confiança.
 
 **Limite honesto.** Script é código que precisa de manutenção e pode quebrar
 em silêncio se ninguém auditar; por isso a falha ser tratada como novidade e a
-auditoria periódica fazem parte do mecanismo, não são extras. E nem tudo que
-parece mecânico é: "contar comentários novos" é script; "este comentário pede
-resposta?" é julgamento.
+auditoria mensal (seção 9) fazem parte do mecanismo, não são extras. E a
+fronteira da coleta é declarada, não disfarçada: o script só vê o corpo que o
+servidor devolve sem login — comentário ou número atrás de login, ou conteúdo
+montado por JavaScript no navegador, ele **não** coleta; essa superfície fica
+no roteiro de coerência como não coletável automaticamente e é lida pelo
+agente na auditoria mensal, declarada não lida quando não houver acesso.
+Página muito dinâmica também pode gerar novidade frequente por mudança de
+byte sem significado. Nem tudo que parece mecânico é: "a página pública
+mudou" é script; "este comentário pede resposta?" é julgamento — e comentário
+atrás de login, o script nem vê.
 
 ## 9. Auditoria e coerência periódica das superfícies públicas
 
@@ -278,22 +296,37 @@ Quem chega de fora vê a incoerência antes de ver a qualidade.
 
 **Solução.** Dois ritmos complementares:
 
-- **Monitoramento leve e frequente** (padrão instalado: diário às 21h no
-  seu fuso, agendamento `musimax-monitoramento-diario`): script coleta estado e números de cada superfície contra a fonte de
-  verdade; o agente só entra quando há novidade, divergência ou falha
-  (seções 5 e 8).
-- **Auditoria profunda periódica** (mensal é um bom padrão): leitura letra por
-  letra de todas as superfícies — coerência de números e termos, links,
-  padrão de linguagem (fácil para quem chega, precisa para quem entende),
-  exemplo preenchido onde promete exemplo, limites declarados onde promete
-  resultado. Script conta e confere primeiro; o agente lê e julga depois.
+- **Monitoramento leve e frequente** (instalado: diário às 21h no seu fuso,
+  agendamento `musimax-monitoramento-diario`): o script coleta de verdade o
+  que é coletável sem credencial — hash de arquivo local e status/tamanho/
+  hash do corpo de cada URL pública registrada em `superficies.json` — e
+  acorda o agente em mudança ou falha de leitura; é o agente acordado que
+  confere números e estado contra a fonte de verdade. Sem novidade e sem
+  falha, silêncio (seções 5 e 8). Comentário/número atrás de login ou
+  renderizado por JavaScript o script não coleta — limite declarado, não
+  promessa escondida.
+- **Auditoria profunda periódica** (instalada: mensal, dia 1º às 13h no seu
+  fuso, agendamento `musimax-auditoria-coerencia-mensal`): segue o roteiro
+  em `~/workspace/musimax-estado/coerencia/ROTEIRO.md`, criado na instalação
+  a partir das superfícies registradas — leitura letra por letra de cada
+  uma (a só-login, com o acesso que houver; sem acesso, declarada não lida),
+  coerência de números e termos contra a fonte de verdade, links, padrão de
+  linguagem (fácil para quem chega, precisa para quem entende), exemplo
+  preenchido onde promete exemplo, limites declarados onde promete
+  resultado — **e a revisão dos scripts de coleta** (formato da fonte mudou,
+  o script é corrigido e testado: mudança detectada, sem mudança silêncio,
+  falha vira novidade). Registro em `~/workspace/musimax-estado/auditorias/`.
   Amostragem, se houver, é **declarada**, com o que ficou fora nomeado —
-  nunca declarar perfeito o que não foi lido.
+  nunca declarar perfeito o que não foi lido. Sem suporte a agendamento ou
+  sem fuso informado, a instrução fica gravada em
+  `coerencia/rotina-auditoria-mensal.md` e a pendência é declarada — nunca
+  "de pé" sem evidência na lista de agendamentos.
 
-E a regra que impede o buraco nascer: **superfície nova entra na coerência e
-no monitoramento no mesmo ciclo em que é criada**, sem você precisar lembrar.
-Quem cria a página, o perfil ou o artigo registra a entrada nos dois lugares
-antes de declarar pronto.
+E a regra que impede o buraco nascer: **superfície nova entra no roteiro de
+coerência e no monitoramento (`superficies.json`, se tiver URL pública) no
+mesmo ciclo em que é criada**, sem você precisar lembrar. Quem cria a página,
+o perfil ou o artigo registra a entrada nos dois lugares antes de declarar
+pronto.
 
 Fora do ciclo, a auditoria não é desculpa para esperar: achou algo fora do
 padrão em qualquer momento, corrige-se no mesmo ciclo dentro da autonomia —
@@ -357,7 +390,9 @@ AGENTS (convenções) ─┘        │
                               │  interativo testado fisicamente, cobertura declarada
                               ├─ outbox: intenção com chave única antes do efeito
                               │  externo, confirmação depois, INCERTO visível
-                              └─ monitoramento leve + auditoria periódica de coerência
+                              └─ monitoramento diário (script coleta arquivo +
+                                 URL pública) + auditoria mensal de coerência
+                                 com roteiro de superfícies e revisão de scripts
 ```
 
 Nenhum mecanismo isolado faz o trabalho: arquivo sem verificação vira
@@ -367,11 +402,15 @@ peça pode ser adotada, medida e, se não se pagar, simplificada ou aposentada
 com o motivo registrado. Sistema bom é o que continua merecendo existir.
 
 Onde cada mecanismo mora depois de instalado: os 4 arquivos na raiz
-(`~/SOUL.md`, `~/IDENTITY.md`, `~/MEMORY.md`, `~/AGENTS.md`), o estado em
-`~/workspace/musimax-estado/` (índice, método completo, ficha por frente,
-outbox, superfícies, script de coleta, auditorias), Detail Files em
-`~/memory/topics/` e o agendamento diário das 21h no seu fuso — tudo criado
-e conferido na instalação de 2 comandos, não só descrito.
+(`~/SOUL.md`, `~/IDENTITY.md`, `~/MEMORY.md`, `~/AGENTS.md` — com a regra
+resumida completa do portão na regra 16 do AGENTS e o SOUL mandando
+consultá-la), o estado em `~/workspace/musimax-estado/` (índice, método
+completo com os 3 documentos em `metodo/`, ficha por frente, outbox,
+superfícies, roteiro de coerência em `coerencia/ROTEIRO.md`, script de
+coleta, auditorias), Detail Files em `~/memory/topics/` e os dois
+agendamentos no seu fuso (diário às 21h e auditoria mensal no dia 1º às
+13h, conferidos na lista; sem suporte ou sem fuso, pendência declarada) —
+tudo criado e conferido na instalação de 2 comandos, não só descrito.
 
 O detalhamento operacional de cada portão — ambiente primeiro, estado externo,
 script × agente, erro vira regra, registro antes da entrega, auditor separado
