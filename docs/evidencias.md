@@ -3,14 +3,26 @@
 > **PT:** esta página publica o critério, as contagens, as datas e os
 > resultados dos testes do MusiMax por agentes frios — inclusive as
 > reprovações. Ela não afirma aprovação que não aconteceu: a versão
-> atual aguarda reteste por agente frio independente, e o resultado
-> entra aqui quando existir, seja qual for.
+> atual (correção de legibilidade e formato de 2027-01-01) foi
+> publicada **sem** reteste frio executável aprovado — o reteste foi
+> bloqueado pelo sistema de segurança três vezes seguidas, mesmo com
+> autorização expressa do autor, e a publicação aconteceu por decisão
+> registrada do autor aceitando a prova existente, com a exceção
+> registrada nesta página (seção "Correção de legibilidade e exceção
+> registrada"). Se um reteste frio executável acontecer, o resultado
+> entra aqui, seja qual for.
 >
 > **EN:** this page publishes the criterion, counts, dates, and results
 > of MusiMax cold-agent tests — including failures. It claims no
-> approval that did not happen: the current version awaits an
-> independent cold-agent retest, and the result will be recorded here
-> when it exists, whatever it is.
+> approval that did not happen: the current version (the 2027-01-01
+> readability and format fix) was published **without** an approved
+> executable cold-agent retest — the retest was blocked by the safety
+> system three times in a row, even with the author's express
+> authorization, and publication happened by the author's recorded
+> decision accepting the existing proof, with the exception recorded
+> on this page (section "Readability fix and recorded exception").
+> If an executable cold-agent retest happens, its result will be
+> recorded here, whatever it is.
 
 ## Critério público
 
@@ -186,6 +198,119 @@ docstrings, never output, log, or field names, which follow the neutral tokens i
 | 2026-12-31 | commit `a1333a345b8c911ea27fbd2a96cae2619f846d0c` (25th structural fix, direct child of `7477bbd`; the version to retest is this hash, not the evidence-only HEAD) | executor + real-form tests + PT+EN sweep | Fixes applied by composition to the auditor and the cold agent from the 24th: credentials with uppercase/lowercase homoglyphs normalized before checking in text, URL, and filename, XML namespaces in tags and attributes, `password.<secret>`/`secret.<secret>` files with separators in every path and URL component (a valueless `password.txt` stays), and the value on the first following non-empty line with an explicit limit; the lock owner created, renewed, and removed only through the fd pinned at acquisition, the lock born as a unique temporary folder renamed without replacing (diverging identity fails with no effect on the victim), and pending-file removal rechecking possession in every mode, restore included; a 60-second URL deadline and the remaining total at every open and redirect hop, with a slow redirect server as a deadline FAILURE; the final baseline in the method, the guide, and the manual path carrying the no-monitored-writing branch the same as the prompt everywhere; rendering with the correct CommonMark backtick escape in the 8 occurrences, a code-span pairing sweep, and the step-6 partial code span fixed; minors: the named process-crash window in the exchange, this page's table carrying the current version hash, the docstring's 51 named reason codes + `unexpected_error` enumerating 52, local "no additional exception" requiring B18 and A2, the named manual order with the record before the index, the invented-name limit without tzdata, mandatory `atual`/`removidos` pending keys, and the macOS/Windows case proof equal to the mechanism. Executor real-form tests: 52/52 enumerated below; PT+EN mechanical sweep 0 errors (16 text files, invite once only in each README footer and 0 on this page, A1–A11+B1–B18 block in both READMEs, reason 52, code-span pairing, sanitization with no e-mail/CPF, PT/EN parity of the round's terms). No cold retest by the executor and no final ready: a separate auditor and a new cold agent come next. |
 | 2026-12-31 | commit `a1333a345b8c911ea27fbd2a96cae2619f846d0c` (25th fix) | separate auditor + independent cold agent | **Failed both:** 2 commands ✅, A1–A11+B1–B18+C block ✅, zero serious blunders ❌ — auditor: credential in a filename with an extension before the secret, a short secret as the final extension, separators outside the list, a space in loose text, and minors (Σ/homoglyph table, XML with a colon, path overmasking, the docstring missing the final-baseline branch); cold agent: the README edges (25,930) diverging from the docs' edges (25,177, a 753 difference), and minors (the outbox clause in AGENTS/method diverging from OUTBOX, EN escaping, a name longer than 80 characters, `--proprio` without URL, `dir_fd` on Windows). |
 | 2026-12-31 | commit `1bbb7ea58ca37047d3d9c7602e5de818df5a09c5` (26th structural fix, direct child of `6035d83`; the version to retest is this hash, not the evidence-only HEAD) | executor + real-form tests + PT+EN sweep | Fixes applied by composition to the auditor and the cold agent from the 25th: filename credentials by inverted composition — a sensitive prefix followed by any non-alphanumeric separator masks everything after the first separator, preserving only the known final extension from the valueless list (`password.txt` stays; an extension before the secret, a short secret as the final extension, and an unknown extension all mask), a space in loose text counts the same as a key (`password <phrase>`, `secret.txt <phrase>`), a sensitive name longer than 80 characters masks the same, XML with a colon in any tag/attribute position masks, the homoglyph table complete for the family (Σ and the other Greek/Cyrillic letters that imitate a Latin letter), path/prose overmasking declared (`password-policy.txt` becomes `password-***.txt`, identity by hash), and the docstring carrying the final-baseline branch with no monitored writing; edges byte-identical in the PT README, the method, the guide, and how-it-works-together (27,014 characters, hash checked in all 4) with the 25th clauses propagated and the EN equivalent, the EXECUTANDO outbox clause in AGENTS/method identical to OUTBOX, EN escaping in the same structure as PT, `--proprio` re-establishing a file item and a URL item, and the `dir_fd`/Windows limit declared (`dir_fd` is a POSIX mechanism; on Windows the script exits with a declared FAILURE without promising a lock or atomic writing). Executor real-form tests: 79/79 enumerated below, plus the 25th regression 52/52; PT+EN mechanical sweep 0 errors (16 text files, invite once only in each README footer and 0 on this page, PT edges 4/4 and outbox 3/3 by hash, A1–A11+B1–B18 block in both READMEs, reason 52, code-span pairing, sanitization with no e-mail/CPF). No cold retest by the executor and no final ready: a separate auditor and a new cold agent come next. |
+
+## Correção de legibilidade e exceção registrada (2027-01-01)
+
+Em 2027-01-01 o autor decidiu corrigir o MusiMax para cumprir a
+promessa publicada **sem reduzi-la**: instalação em 1 prompt copiável
+no topo dos READMEs PT/EN, primeira tela
+problema → solução → demonstração → prova com `demo.svg`, glossário em
+linguagem simples antes do bloco de instalação, parágrafo de termos em
+linguagem simples dentro do prompt (só explicação, nenhuma regra nova
+nem removida) e quebra das linhas gigantes dos arquivos de leitura em
+100 colunas preservando as palavras (tabelas Markdown e cercas de
+código intactas, exceções declaradas). O prompt continua um bloco
+copiável único; o texto colado muda só nas quebras de linha e no
+parágrafo de termos. Nenhum item A1–A11/B1–B18, passo ou regra foi
+removido ou reescrito, e a promessa de exatamente 2 comandos da pessoa
+não foi reduzida.
+
+**A exceção, registrada com honestidade:** o reteste frio executável
+desta versão — agente frio independente clonando o repositório e
+tentando instalar, como nas rodadas acima — **não aconteceu**. Ele foi
+bloqueado pelo sistema de segurança no clone três vezes seguidas,
+mesmo depois de o autor autorizar expressamente o processamento e a
+execução (2027-01-01, 15h47, 15h56 e 15h59, horário de São Paulo).
+Portanto esta página **não** afirma reteste aprovado para esta versão,
+e o critério público acima continua valendo como critério: o que falta
+é a prova executável por agente frio, não uma redução da promessa.
+
+O que existe como prova desta versão, sem fingir que é o reteste:
+
+- **Leitura fria parcial, sem gafe grave:** agente frio leu a primeira
+  tela, o glossário, os itens A1–A7, o FAQ e os limites, sem encontrar
+  gafe grave nessa leitura. Leitura parcial não é instalação
+  executável e não substitui o reteste.
+- **Script de coleta executado pelo executor** (não por agente frio),
+  com entrada fictícia declarada e sem dado pessoal, conforme o
+  prometido nos códigos de saída 0/2: primeira coleta
+  `NOVIDADE reason=new_item`, código 2; `--confirmar-base`
+  `BASE_CONFIRMADA`, código 0; coleta seguinte `SEM_NOVIDADE`,
+  código 0; após alterar o arquivo fictício,
+  `NOVIDADE reason=changed`, código 2; argumento inválido
+  `FALHA`, código 2.
+- **Verificação independente liberando a publicação com a exceção
+  registrada no mesmo ciclo:** 17 arquivos,
+  linha máxima dos READMEs 816 (PT) e 1.217 (EN), instalação no topo
+  em 1 prompt, 2 comandos com as exceções declaradas, 29 itens
+  contados A1–A11 + B1–B18 nos READMEs PT e EN, glossário, demonstração,
+  comparação honesta, FAQ, limites, ponte para a biblioteca de
+  projetos e convite só no rodapé (1 ocorrência em cada README),
+  nenhum dado pessoal.
+
+A publicação (merge na `main`) aconteceu por **decisão registrada do
+autor** em 2027-01-01, aceitando a prova atual acima com esta exceção
+registrada, depois de saber que as autorizações repetidas não
+destravaram o reteste. Links e o ZIP que apontam para a `main` passam
+a descrever esta versão a partir desse merge. Se um reteste frio
+executável for feito depois, o resultado entra nesta página seja qual
+for — inclusive se reprovar.
+
+## Readability fix and recorded exception (2027-01-01)
+
+On 2027-01-01 the author decided to fix MusiMax so it fulfills the
+published promise **without reducing it**: installation in 1 copyable
+prompt at the top of the PT/EN READMEs, a first screen of
+problem → solution → demo → proof with `demo.svg`, a plain-language
+glossary before the install block, a plain-language terms paragraph
+inside the prompt (explanation only, no rule added or removed), and
+the giant lines of the reading files wrapped at 100 columns with the
+words preserved (Markdown tables and code fences intact, exceptions
+declared). The prompt remains a single copyable block; the pasted text
+changes only in line breaks and the terms paragraph. No A1–A11/B1–B18
+item, step, or rule was removed or rewritten, and the promise of
+exactly 2 commands from the person was not reduced.
+
+**The exception, recorded honestly:** the executable cold-agent retest
+of this version — an independent cold agent cloning the repository and
+trying to install, as in the rounds above — **did not happen**. It was
+blocked by the safety system at clone time three times in a row, even
+after the author expressly authorized processing and execution
+(2027-01-01, 15:47, 15:56, and 15:59, São Paulo time). This page
+therefore does **not** claim an approved retest for this version, and
+the public criterion above still stands as the criterion: what is
+missing is the executable cold-agent proof, not a reduced promise.
+
+What exists as proof for this version, without pretending it is the
+retest:
+
+- **Partial cold reading, no serious flaw:** a cold agent read the
+  first screen, the glossary, items A1–A7, the FAQ, and the limits,
+  finding no serious flaw in that reading. Partial reading is not an
+  executable install and does not replace the retest.
+- **Collection script run by the executor** (not by a cold agent),
+  with declared fictional input and no personal data, matching the
+  promised 0/2 exit codes: first collection
+  `NOVIDADE reason=new_item`, exit 2; `--confirmar-base`
+  `BASE_CONFIRMADA`, exit 0; next collection `SEM_NOVIDADE`, exit 0;
+  after changing the fictional file, `NOVIDADE reason=changed`,
+  exit 2; invalid argument `FALHA`, exit 2.
+- **Independent verification clearing publication with the exception
+  recorded in the same cycle:** 17 files, README
+  longest line 816 (PT) and 1,217 (EN), installation at the top in
+  1 prompt, 2 commands with the declared exceptions, 29 counted items
+  A1–A11 + B1–B18 in both the PT and EN READMEs, glossary, demo, honest
+  comparison, FAQ, limits, bridge to the project library, and the
+  invite only in the footer (1 occurrence in each README), no personal
+  data.
+
+Publication (merge into `main`) happened by the **author's recorded
+decision** on 2027-01-01, accepting the current proof above with this
+exception recorded, after learning that the repeated authorizations
+did not unblock the retest. Links and the ZIP pointing at `main`
+describe this version from that merge on. If an executable cold-agent
+retest is run later, its result will be recorded on this page whatever
+it is — including if it fails.
 
 ## Testes do script de coleta
 
@@ -989,6 +1114,11 @@ serialization matching the value published in the method.
 - Teste por agente frio avalia o **desenho** (o procedimento escrito
   cumpre a promessa sem ambiguidade), não garante comportamento de
   nenhum modelo específico em nenhuma instalação específica.
+- A versão de 2027-01-01 não tem reteste frio executável aprovado: o
+  reteste foi bloqueado três vezes pelo sistema de segurança e a
+  publicação foi decisão registrada do autor com a exceção acima. A
+  leitura fria parcial e a execução do script pelo executor não
+  provam a instalação por agente frio.
 - O título "Antes o Muse concordava com você. Agora ele fala a
   verdade." é a promessa de desenho do sistema, não garantia absoluta —
   os limites honestos estão no README.
@@ -1001,6 +1131,11 @@ serialization matching the value published in the method.
 - Cold-agent testing judges the **design** (the written procedure
   fulfills the promise unambiguously), not the behavior of any specific
   model in any specific install.
+- The 2027-01-01 version has no approved executable cold-agent
+  retest: the retest was blocked three times by the safety system and
+  publication was the author's recorded decision with the exception
+  above. The partial cold reading and the executor's script run do not
+  prove installation by a cold agent.
 - The title "Before, Muse agreed with you. Now it tells the truth." is
   the system's design promise, not an absolute guarantee — the honest
   limits are in the README.
