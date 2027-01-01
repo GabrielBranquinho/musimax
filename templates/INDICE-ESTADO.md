@@ -1,23 +1,140 @@
 <!--
-IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: `SOUL.md`, `IDENTITY.md`, `MEMORY.md`, `AGENTS.md`, `ESTADO-FRENTE.md`, `OUTBOX.md`, `INDICE-ESTADO.md`, `metodo-operacional.md`, `agente-de-especificacao.md`, `como-funciona-junto.md`, `instalacao-e-primeira-semana.md`, `evidencias.md`, `musimax-estado/`, `INDICE.md`, `frentes/<slug>/ESTADO.md`, `metodo/`, `coerencia/ROTEIRO.md`, `auditorias/`, `evidencias/`, `outbox.md`, `superficies.json`, `scripts/coleta_estado.py`, `scripts/coleta-config.json`, `estado-coleta.json`, `estado-coleta.json.pendente.json`, `estado-coleta.json.lock/`, `coleta-disparos.log`, `INVENTARIO.md`, `automacoes/<slug>/CONFIG.md`, `outbox.lock/`, `outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/`, `musimax-metodo/`, `musimax-auditorias/`, `musimax-evidencias/`, `musimax-dados-aprovados.md`, `backup-antes-do-musimax-AAAA-MM-DD/`, `rotina-monitoramento.md`, `coerencia/rotina-auditoria-mensal.md`, `evidencias-teste/arquivo-teste-executor.md`, `dono.txt`, `frente-<n>`, `instalacao-musimax`, `automacao-<posição>`, `"arquivos"`, `"urls"`, `musimax-monitoramento-diario`, `musimax-auditoria-coerencia-mensal`, `musimax-coleta-diaria`, `musimax-automacao-<slug>`, `musimax-vigia-<slug>`, `trabalho`, `formacao`, `objetivos`, `projetos`, `como-aprende`, `estudos`, `financas`, `familia-saude-valores`, `equipamentos`, `conteudo-publico`, `automacoes`, `superficies`, `base`, `raiz_estado`, `log`, `fuso`, `--superficies`, `--base`, `--raiz-estado`, `--log`, `--fuso`, `--config`, `--confirmar-base`, `--restabelecer`, `--proprio`, `SEM_NOVIDADE`, `NOVIDADE`, `FALHA`, `BASE_CONFIRMADA`, `BASE_RESTABELECIDA`, `reason=`, `item=`, `detail=`, `tz=`, `mode=`, `exit=`, `output=`, `file:`, `url:` e os valores do script para esse campo, mais os valores neutros de mode=/reason= enumerados na docstring do script e o campo token= do dono.txt (exceção técnica declarada, fora da contagem de tokens; glosa traduzível, fora dos tokens), `PENDENTE`, `EXECUTANDO`, `CONFIRMADO`, `INCERTO`, `acao`, `alvo`, `conteudo_sha256`, `discriminador`, `frente`, `"não informado"`, `.corrompido-<data>`, `unico`, `"atual"`, `"removidos"`, `chave`, `versao_esperada`, `criado_em`, `heartbeat`, `executor`, `pid=`, `start=`, `heartbeat=` — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os comentários e as docstrings internas em português do script copiado verbatim (`scripts/coleta_estado.py` não se traduz na instalação em outro idioma: traduzir o código quebraria a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Aprovação só A ou A+B parcial segue o mapa determinístico do passo 3 do prompt: item B aprovado em branco usa o destino de branco do próprio item; item B não aprovado nunca usa destino de branco nem valor presumido — a parte dependente fica como seção pendente nomeada ("Pendente de aprovação — `B<n>` (`<tema>`): nenhum dado, destino de branco ou valor presumido aplicado") nos arquivos governantes indicados no mapa, sem placeholder, sem "nenhuma adicional" (B18), sem "nenhuma declarada" (B16), sem nome inventado (B1/B2), sem seção apagada de B5–B15 não aprovado e sem ficha, Detail File, automação ou fuso de item não aprovado; o auditor usa a variante pendente desse mapa, com zero placeholder também nas seções pendentes. Idioma corrigido na resposta não gera pergunta extra nem frase exata sem aprovação: a frase de parada é a exata escrita pela pessoa, ou o equivalente literal aprovado pela regra do A3, ou a seção pendente nomeada quando não houver equivalente inequívoco; o idioma da resposta, sozinho, não corrige o A3. RAMO SEM PYTHON/SHELL (nomeado e condicionado): só existe se o mecanismo (c) estiver vigente — o que exige (a) vigente; (c) rejeitado, ou caído porque (a) foi rejeitado, o ramo não se aplica: nenhum script, config ou `superficies.json` é instalado por este ramo, nenhuma rotina diária de leitura é criada e nenhuma pendência de Python/shell é declarada. Com (c) vigente e sem interpretador `python3` ou sem shell/executor capaz de rodar o comando exato aprovado, script, config e `superficies.json` são instalados e o comando fica registrado, mas coleta, linha de base, teste de silêncio e teste de executor NÃO são executados nem prometidos; a pendência é nomeada só em destinos existentes nesse ramo (índice, ficha de instalação, MEMORY, AGENTS e relatório — sem (a) não há índice nem ficha, e sem (a) o (c) caiu, logo o ramo nem abre). Novidade sem base não se promete: sem linha de base executada, a rotina diária de despertar, com fuso e canal aprovados, lê as superfícies registradas e compara só contra o último registro manual de referência gravado na ficha de instalação e no índice (superfícies lidas, data/hora e fato observado); na primeira leitura, sem referência anterior, grava essa referência e reporta "referência manual inicial registrada — novidade anterior não aferível", sem alegar novidade nem silêncio; nas seguintes, só reporta diferença contra essa referência ou falha de leitura, atualizando a referência depois de reportar; sem destino gravável para a referência, reporta o estado lido a cada rodada declarando novidade não detectável — nunca silêncio como se fosse `SEM_NOVIDADE`. O auditor confere a pendência nomeada, a referência manual e a ausência de evidência falsa, sem reprovar pela execução ausente; quando houver Python/shell, a linha de base final e o teste de silêncio rodam antes de qualquer alegação de silêncio. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo de destino desse ramo é ~/workspace/musimax-dados-aprovados.md (se ele já existir, antes de acrescer qualquer seção: backup datado com INVENTARIO.md só dele, conferido por leitura de volta — arquivo existente nunca é acrescido sem backup; inexistente, é criado sem backup, porque não há o que perder; o backup desse arquivo é a única outra escrita do ramo), e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos
+arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o
+idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam
+exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: `SOUL.md`,
+`IDENTITY.md`, `MEMORY.md`, `AGENTS.md`, `ESTADO-FRENTE.md`, `OUTBOX.md`, `INDICE-ESTADO.md`,
+`metodo-operacional.md`, `agente-de-especificacao.md`, `como-funciona-junto.md`,
+`instalacao-e-primeira-semana.md`, `evidencias.md`, `musimax-estado/`, `INDICE.md`,
+`frentes/<slug>/ESTADO.md`, `metodo/`, `coerencia/ROTEIRO.md`, `auditorias/`, `evidencias/`,
+`outbox.md`, `superficies.json`, `scripts/coleta_estado.py`, `scripts/coleta-config.json`,
+`estado-coleta.json`, `estado-coleta.json.pendente.json`, `estado-coleta.json.lock/`,
+`coleta-disparos.log`, `INVENTARIO.md`, `automacoes/<slug>/CONFIG.md`, `outbox.lock/`,
+`outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/`, `musimax-metodo/`,
+`musimax-auditorias/`, `musimax-evidencias/`, `musimax-dados-aprovados.md`,
+`backup-antes-do-musimax-AAAA-MM-DD/`, `rotina-monitoramento.md`,
+`coerencia/rotina-auditoria-mensal.md`, `evidencias-teste/arquivo-teste-executor.md`, `dono.txt`,
+`frente-<n>`, `instalacao-musimax`, `automacao-<posição>`, `"arquivos"`, `"urls"`,
+`musimax-monitoramento-diario`, `musimax-auditoria-coerencia-mensal`, `musimax-coleta-diaria`,
+`musimax-automacao-<slug>`, `musimax-vigia-<slug>`, `trabalho`, `formacao`, `objetivos`, `projetos`,
+`como-aprende`, `estudos`, `financas`, `familia-saude-valores`, `equipamentos`, `conteudo-publico`,
+`automacoes`, `superficies`, `base`, `raiz_estado`, `log`, `fuso`, `--superficies`, `--base`,
+`--raiz-estado`, `--log`, `--fuso`, `--config`, `--confirmar-base`, `--restabelecer`, `--proprio`,
+`SEM_NOVIDADE`, `NOVIDADE`, `FALHA`, `BASE_CONFIRMADA`, `BASE_RESTABELECIDA`, `reason=`, `item=`,
+`detail=`, `tz=`, `mode=`, `exit=`, `output=`, `file:`, `url:` e os valores do script para esse
+campo, mais os valores neutros de mode=/reason= enumerados na docstring do script e o campo token=
+do dono.txt (exceção técnica declarada, fora da contagem de tokens; glosa traduzível, fora dos
+tokens), `PENDENTE`, `EXECUTANDO`, `CONFIRMADO`, `INCERTO`, `acao`, `alvo`, `conteudo_sha256`,
+`discriminador`, `frente`, `"não informado"`, `.corrompido-<data>`, `unico`, `"atual"`,
+`"removidos"`, `chave`, `versao_esperada`, `criado_em`, `heartbeat`, `executor`, `pid=`, `start=`,
+`heartbeat=` — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os
+comentários e as docstrings internas em português do script copiado verbatim
+(`scripts/coleta_estado.py` não se traduz na instalação em outro idioma: traduzir o código quebraria
+a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca
+saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado
+citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito
+que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são
+glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Aprovação só A ou A+B parcial segue
+o mapa determinístico do passo 3 do prompt: item B aprovado em branco usa o destino de branco do
+próprio item; item B não aprovado nunca usa destino de branco nem valor presumido — a parte
+dependente fica como seção pendente nomeada ("Pendente de aprovação — `B<n>` (`<tema>`): nenhum
+dado, destino de branco ou valor presumido aplicado") nos arquivos governantes indicados no mapa,
+sem placeholder, sem "nenhuma adicional" (B18), sem "nenhuma declarada" (B16), sem nome inventado
+(B1/B2), sem seção apagada de B5–B15 não aprovado e sem ficha, Detail File, automação ou fuso de
+item não aprovado; o auditor usa a variante pendente desse mapa, com zero placeholder também nas
+seções pendentes. Idioma corrigido na resposta não gera pergunta extra nem frase exata sem
+aprovação: a frase de parada é a exata escrita pela pessoa, ou o equivalente literal aprovado pela
+regra do A3, ou a seção pendente nomeada quando não houver equivalente inequívoco; o idioma da
+resposta, sozinho, não corrige o A3. RAMO SEM PYTHON/SHELL (nomeado e condicionado): só existe se o
+mecanismo (c) estiver vigente — o que exige (a) vigente; (c) rejeitado, ou caído porque (a) foi
+rejeitado, o ramo não se aplica: nenhum script, config ou `superficies.json` é instalado por este
+ramo, nenhuma rotina diária de leitura é criada e nenhuma pendência de Python/shell é declarada. Com
+(c) vigente e sem interpretador `python3` ou sem shell/executor capaz de rodar o comando exato
+aprovado, script, config e `superficies.json` são instalados e o comando fica registrado, mas
+coleta, linha de base, teste de silêncio e teste de executor NÃO são executados nem prometidos; a
+pendência é nomeada só em destinos existentes nesse ramo (índice, ficha de instalação, MEMORY,
+AGENTS e relatório — sem (a) não há índice nem ficha, e sem (a) o (c) caiu, logo o ramo nem abre).
+Novidade sem base não se promete: sem linha de base executada, a rotina diária de despertar, com
+fuso e canal aprovados, lê as superfícies registradas e compara só contra o último registro manual
+de referência gravado na ficha de instalação e no índice (superfícies lidas, data/hora e fato
+observado); na primeira leitura, sem referência anterior, grava essa referência e reporta
+"referência manual inicial registrada — novidade anterior não aferível", sem alegar novidade nem
+silêncio; nas seguintes, só reporta diferença contra essa referência ou falha de leitura,
+atualizando a referência depois de reportar; sem destino gravável para a referência, reporta o
+estado lido a cada rodada declarando novidade não detectável — nunca silêncio como se fosse
+`SEM_NOVIDADE`. O auditor confere a pendência nomeada, a referência manual e a ausência de evidência
+falsa, sem reprovar pela execução ausente; quando houver Python/shell, a linha de base final e o
+teste de silêncio rodam antes de qualquer alegação de silêncio. Sem A aprovado ("só B", "só B1–B8"
+ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo de destino desse ramo é
+~/workspace/musimax-dados-aprovados.md (se ele já existir, antes de acrescer qualquer seção: backup
+datado com INVENTARIO.md só dele, conferido por leitura de volta — arquivo existente nunca é
+acrescido sem backup; inexistente, é criado sem backup, porque não há o que perder; o backup desse
+arquivo é a única outra escrita do ramo), e nenhum template, mecanismo, exceção, tabela ou fusão
+entra.
 
 COMO USAR: copie para ~/workspace/musimax-estado/INDICE.md na instalação e
 preencha {{DATA_DA_INSTALACAO}} (data do dia), {{CAMINHO_DO_BACKUP}}
-(backup datado da parte C, com INVENTARIO.md: existente com tamanho ou "inexistente na instalação"), {{FUSO_HORARIO}} (B3; sem fuso governante, escreva "fuso não informado — script executável, rotina pendente de fuso" e config fuso="não informado" literal, sem agendamento criado), os valores aprovados (idioma/tom, pronomes/tratamento, local de estado, horários, canal das rotinas, modo de monitoramento, frase de parada — corrigidos valem no lugar dos padrões), as tabelas de mecanismos e exceções aprovados (rejeitado só aparece nelas, como não instalado), {{EXCECOES_APROVADAS}} (lista final A2/B18 renumerada), {{EXCECOES_ADICIONAIS}} (B18; "nenhuma adicional" só com A2 aprovado e B18 aprovado em branco (sem A2 ou B18 não aprovado: seção pendente nomeada, nunca essa frase)) e {{PASTAS_PROTEGIDAS}} (A6/B16; "nenhuma declarada" só com os dois explícitos: A6 aprovado e B16 aprovado em branco (um só dos dois, ou qualquer um não aprovado: seção pendente nomeada, nunca essa frase) (não aprovado: seção pendente nomeada)). Mecanismo rejeitado não ganha linha de destino abaixo: a linha dele é removida e fica só na tabela. Arquivo GOVERNANTE: exemplo fictício aqui é apagado na instalação. Preencha também {{CANAL_DESTINO_E_ACESSO}} (destino+acesso do canal fora do chat, ou "chat da instalação"), {{COMANDO_EXATO_COLETA}} (comando absoluto aprovado com --config) e as três tabelas fechadas abaixo. Mecanismo rejeitado: a linha dele sai da tabela de destinos e o trecho correspondente deste índice é removido, não só marcado — sem (f), nenhuma menção a auditor sobra como vigente (autochecagem declarada); sem (c), saem script/config/base/log/monitoramento e o --fuso de coleta; sem (h), saem roteiro e mensal; sem (g), sai outbox; sem (a), este índice não existe e o registro reduzido mora na MEMORY.
+(backup datado da parte C, com INVENTARIO.md: existente com tamanho ou "inexistente na instalação"),
+{{FUSO_HORARIO}} (B3; sem fuso governante, escreva "fuso não informado — script executável, rotina
+pendente de fuso" e config fuso="não informado" literal, sem agendamento criado), os valores
+aprovados (idioma/tom, pronomes/tratamento, local de estado, horários, canal das rotinas, modo de
+monitoramento, frase de parada — corrigidos valem no lugar dos padrões), as tabelas de mecanismos e
+exceções aprovados (rejeitado só aparece nelas, como não instalado), {{EXCECOES_APROVADAS}} (lista
+final A2/B18 renumerada), {{EXCECOES_ADICIONAIS}} (B18; "nenhuma adicional" só com A2 aprovado e B18
+aprovado em branco (sem A2 ou B18 não aprovado: seção pendente nomeada, nunca essa frase)) e
+{{PASTAS_PROTEGIDAS}} (A6/B16; "nenhuma declarada" só com os dois explícitos: A6 aprovado e B16
+aprovado em branco (um só dos dois, ou qualquer um não aprovado: seção pendente nomeada, nunca essa
+frase) (não aprovado: seção pendente nomeada)). Mecanismo rejeitado não ganha linha de destino
+abaixo: a linha dele é removida e fica só na tabela. Arquivo GOVERNANTE: exemplo fictício aqui é
+apagado na instalação. Preencha também {{CANAL_DESTINO_E_ACESSO}} (destino+acesso do canal fora do
+chat, ou "chat da instalação"), {{COMANDO_EXATO_COLETA}} (comando absoluto aprovado com --config) e
+as três tabelas fechadas abaixo. Mecanismo rejeitado: a linha dele sai da tabela de destinos e o
+trecho correspondente deste índice é removido, não só marcado — sem (f), nenhuma menção a auditor
+sobra como vigente (autochecagem declarada); sem (c), saem script/config/base/log/monitoramento e o
+--fuso de coleta; sem (h), saem roteiro e mensal; sem (g), sai outbox; sem (a), este índice não
+existe e o registro reduzido mora na MEMORY.
 {{CANAL_DAS_ROTINAS}} é o canal aprovado (padrão: chat da instalação);
 {{MECANISMOS_APROVADOS_RESUMO}} resume a tabela de mecanismos aprovados
 (vigente/rejeitado/corrigido por letra); {{EXECUTOR_UNICO_OUTBOX}} só é
 preenchido quando a trava do outbox não é garantida na plataforma
 (executor único designado; com trava garantida, escreva "trava
-outbox.lock/ garantida neste sistema de arquivos"). Preencha com os caminhos reais criados; caminho corrigido substitui o padrão em todas as linhas. É o mapa que qualquer agente abre
-primeiro para saber onde cada mecanismo mora. Escape de Markdown deste índice: toda célula de tabela (valores, mecanismos, exceções e destinos) escapa, nesta ordem: barra invertida como `\\`, barra vertical como `\|`, crase como `` \` ``, colchetes como `\[` e `\]`, parênteses sempre como `\(` e `\)` (sem julgamento de se formariam link), exclamação sempre como `\!` e ênfase literal como `\*`, `\_` e `\~` (formas em code span: o que se lê é exatamente o que se escreve; dado literal em célula nunca vira link, imagem nem ênfase), quebra de linha como `<br>` e `<`, `>` e `&` como entidade (`&lt;`, `&gt;`, `&amp;`) quando não é HTML pretendido, com contagem de colunas conferida na leitura de volta; dado dentro de code span usa cerca de crases maior que a maior sequência de crases do conteúdo, barra vertical escapada mesmo dentro do span e nenhum escape de barra invertida dentro do span (dentro é literal); comando exato ou caminho com crase ou quebra de linha nunca vai no code span de uma crase do corpo — vai em bloco cercado com cerca maior que a maior sequência de crases do conteúdo, ou como lista de argumentos JSON, e o placeholder do comando é substituído por essa forma. Apague este bloco da cópia.
+outbox.lock/ garantida neste sistema de arquivos"). Preencha com os caminhos reais criados; caminho
+corrigido substitui o padrão em todas as linhas. É o mapa que qualquer agente abre
+primeiro para saber onde cada mecanismo mora. Escape de Markdown deste índice: toda célula de tabela
+(valores, mecanismos, exceções e destinos) escapa, nesta ordem: barra invertida como `\\`, barra
+vertical como `\|`, crase como `` \` ``, colchetes como `\[` e `\]`, parênteses sempre como `\(` e
+`\)` (sem julgamento de se formariam link), exclamação sempre como `\!` e ênfase literal como `\*`,
+`\_` e `\~` (formas em code span: o que se lê é exatamente o que se escreve; dado literal em célula
+nunca vira link, imagem nem ênfase), quebra de linha como `<br>` e `<`, `>` e `&` como entidade
+(`&lt;`, `&gt;`, `&amp;`) quando não é HTML pretendido, com contagem de colunas conferida na leitura
+de volta; dado dentro de code span usa cerca de crases maior que a maior sequência de crases do
+conteúdo, barra vertical escapada mesmo dentro do span e nenhum escape de barra invertida dentro do
+span (dentro é literal); comando exato ou caminho com crase ou quebra de linha nunca vai no code
+span de uma crase do corpo — vai em bloco cercado com cerca maior que a maior sequência de crases do
+conteúdo, ou como lista de argumentos JSON, e o placeholder do comando é substituído por essa forma.
+Apague este bloco da cópia.
 -->
 
 # Índice do estado — onde cada mecanismo do MusiMax mora
 
 Instalado em {{DATA_DA_INSTALACAO}} a partir do bloco único aprovado.
-Valores aprovados que governam esta instalação (correção sua substitui o padrão em todas as ocorrências — propagação): idioma/tom {{IDIOMA_E_TOM}}; pronomes/tratamento {{PRONOMES_E_TRATAMENTO}}; local de estado {{LOCAL_DO_ESTADO}}; monitoramento {{HORARIO_MONITORAMENTO}} ({{MODO_MONITORAMENTO}}); auditoria {{DIA_HORARIO_AUDITORIA}}; canal das rotinas {{CANAL_DAS_ROTINAS}} (padrão: chat da instalação; destino e acesso: {{CANAL_DESTINO_E_ACESSO}}); comando exato de coleta só no bloco cercado da seção própria abaixo, nunca em code span nesta prosa nem em célula de tabela; frase de parada "{{FRASE_DE_PARADA}}". Quem confere (auditor separado com o mecanismo (f) aprovado; sem (f), o executor por autochecagem declarada) confere contra ESTES valores governantes da tabela abaixo e contra as tabelas de mecanismos/exceções aprovados registradas na ficha de instalação (e resumidas aqui: {{MECANISMOS_APROVADOS_RESUMO}}), não contra os padrões originais do repositório. Caminhos e horários da tabela abaixo são os padrões aprovados; corrigido no bloco, vale o corrigido em todas as linhas.
-Backup dos arquivos anteriores: `{{CAMINHO_DO_BACKUP}}` (INVENTARIO.md com os 4 arquivos da raiz, o estado existente — índice, fichas, outbox, superficies.json, roteiro, metodo/, scripts, evidências, CONFIGs, Detail Files — e a definição dos agendamentos de mesmo nome existentes; estado existente foi preservado/mesclado, agendamento de mesmo nome atualizado sem duplicar).
+Valores aprovados que governam esta instalação (correção sua substitui o padrão em todas as
+ocorrências — propagação): idioma/tom {{IDIOMA_E_TOM}}; pronomes/tratamento
+{{PRONOMES_E_TRATAMENTO}}; local de estado {{LOCAL_DO_ESTADO}}; monitoramento
+{{HORARIO_MONITORAMENTO}} ({{MODO_MONITORAMENTO}}); auditoria {{DIA_HORARIO_AUDITORIA}}; canal das
+rotinas {{CANAL_DAS_ROTINAS}} (padrão: chat da instalação; destino e acesso:
+{{CANAL_DESTINO_E_ACESSO}}); comando exato de coleta só no bloco cercado da seção própria abaixo,
+nunca em code span nesta prosa nem em célula de tabela; frase de parada "{{FRASE_DE_PARADA}}". Quem
+confere (auditor separado com o mecanismo (f) aprovado; sem (f), o executor por autochecagem
+declarada) confere contra ESTES valores governantes da tabela abaixo e contra as tabelas de
+mecanismos/exceções aprovados registradas na ficha de instalação (e resumidas aqui:
+{{MECANISMOS_APROVADOS_RESUMO}}), não contra os padrões originais do repositório. Caminhos e
+horários da tabela abaixo são os padrões aprovados; corrigido no bloco, vale o corrigido em todas as
+linhas.
+Backup dos arquivos anteriores: `{{CAMINHO_DO_BACKUP}}` (INVENTARIO.md com os 4 arquivos da raiz, o
+estado existente — índice, fichas, outbox, superficies.json, roteiro, metodo/, scripts, evidências,
+CONFIGs, Detail Files — e a definição dos agendamentos de mesmo nome existentes; estado existente
+foi preservado/mesclado, agendamento de mesmo nome atualizado sem duplicar).
 
 ## Tabelas governantes (o auditor confere contra elas, não contra os padrões)
 
@@ -58,19 +175,69 @@ Backup dos arquivos anteriores: `{{CAMINHO_DO_BACKUP}}` (INVENTARIO.md com os 4 
 
 ## Comando exato de coleta (formato fechado)
 
-Credencial em qualquer forma real (a mesma regra no README, no método, no guia, nos governantes e no script): nome sem aspas com entidade HTML numérica/nomeada em texto e em pares de URL, separador nomeado `&colon;`/`&equals;`, escape `\x3a`/`\x3d`, dois-pontos/igual de largura total, XML `<password>valor</password>`, namespace (`<ns:password>`, dois-pontos em qualquer posição da tag/atributo (`<:password>`, `<a:password:b>`), atributo sensível em tag comum e `ns:password=`) e equivalentes, valor na primeira linha não vazia seguinte sem indentação (linhas em branco entre não quebram; limite explícito: só essa linha, as seguintes não) quando a linha termina no separador sem valor, homóglifo maiúsculo/minúsculo e tabela de homóglifos completa para a família (Σ e demais gregos/cirílicos que imitam letra latina) normalizados antes da conferência em texto, URL e arquivo e leetspeak no nome (`p4ssword`, `passw0rd`) e arquivo `password-<segredo>`/`password.<segredo>`/`secret.<segredo>` (composição invertida: qualquer separador não-alfanumérico depois de prefixo sensível mascara tudo depois do primeiro separador em todo componente do caminho e da URL, preservando só a extensão final conhecida da lista sem valor — `password.txt` sem valor fica, extensão antes do segredo, segredo curto como extensão final e extensão desconhecida mascaram; espaço em texto solto vale igual a chave, `password <frase>` e `secret.txt <frase>`; nome sensível com mais de 80 caracteres mascara igual; sobremáscara de caminho/prosa declarada, `password-policy.txt` vira `password-***.txt` e a identidade fica pelo hash) mascarado em saída/log e na chave `file:` da base/pendente com hash do item, sem quebrar identidade nem duplicado; `author`, `monkey` e `passaporte` preservados. Limite declarado: segredo opaco sem nome sensível reconhecível não é distinguível de dado público.
+Credencial em qualquer forma real (a mesma regra no README, no método, no guia, nos governantes e no
+script): nome sem aspas com entidade HTML numérica/nomeada em texto e em pares de URL, separador
+nomeado `&colon;`/`&equals;`, escape `\x3a`/`\x3d`, dois-pontos/igual de largura total, XML
+`<password>valor</password>`, namespace (`<ns:password>`, dois-pontos em qualquer posição da
+tag/atributo (`<:password>`, `<a:password:b>`), atributo sensível em tag comum e `ns:password=`) e
+equivalentes, valor na primeira linha não vazia seguinte sem indentação (linhas em branco entre não
+quebram; limite explícito: só essa linha, as seguintes não) quando a linha termina no separador sem
+valor, homóglifo maiúsculo/minúsculo e tabela de homóglifos completa para a família (Σ e demais
+gregos/cirílicos que imitam letra latina) normalizados antes da conferência em texto, URL e arquivo
+e leetspeak no nome (`p4ssword`, `passw0rd`) e arquivo
+`password-<segredo>`/`password.<segredo>`/`secret.<segredo>` (composição invertida: qualquer
+separador não-alfanumérico depois de prefixo sensível mascara tudo depois do primeiro separador em
+todo componente do caminho e da URL, preservando só a extensão final conhecida da lista sem valor —
+`password.txt` sem valor fica, extensão antes do segredo, segredo curto como extensão final e
+extensão desconhecida mascaram; espaço em texto solto vale igual a chave, `password <frase>` e
+`secret.txt <frase>`; nome sensível com mais de 80 caracteres mascara igual; sobremáscara de
+caminho/prosa declarada, `password-policy.txt` vira `password-***.txt` e a identidade fica pelo
+hash) mascarado em saída/log e na chave `file:` da base/pendente com hash do item, sem quebrar
+identidade nem duplicado; `author`, `monkey` e `passaporte` preservados. Limite declarado: segredo
+opaco sem nome sensível reconhecível não é distinguível de dado público.
 
-Pai, corrida e prazo (a mesma regra no README, no método, no guia, nos governantes e no script): pasta pai inexistente só nasce componente a componente por `dir_fd` depois de fixar e conferir cada ancestral contra os proibidos — nunca dentro da trava nem de destino proibido, na gravação atômica, no log e na aquisição da trava; temporário conferido pelo fd (chmod/chown/xattr pelo fd, troca por link/exchange atômico onde o sistema oferece, identidade do alvo conferida depois), hardlink com contenção reconferida antes de truncar, log criado nunca apagado em erro (não leva linha alheia nem a própria durável), posse da trava reconferida antes de cada escrita de pendente/base, janela residual declarada onde o sistema não oferece troca atômica e contenção sem `/proc` (não-Linux) fail-closed; prazo total de 900 segundos desde o disparo, cobrindo resolução, protegidos, trava, base/pendente e coleta, e pasta pai enorme lida por `scandir` limitado em entradas e prazo interno; trava nascida como pasta temporária única renomeada sem substituir, dono criado, renovado e removido só por `dir_fd` fixado na aquisição (identidade divergente na aquisição ou depois falha sem efeito na trava vítima) Limite `dir_fd`/Windows declarado: `dir_fd` fixado é mecanismo POSIX (Linux/macOS); o Python no Windows não suporta `dir_fd` e lá o script sai FALHA declarada sem prometer trava nem escrita atômica — promessa igual ao mecanismo. Remoção do pendente em todo modo (coleta, confirmação e restabelecimento) reconfere a posse antes de remover, URL tem prazo de 60 segundos e o total restante em cada abertura e em cada salto de redirecionamento (timeout da operação é o menor dos dois, recalculado por salto; servidor lento no redirecionamento é FALHA de prazo, nunca espera nova por salto) e a janela de queda do processo no exchange é nomeada: morto depois do exchange e antes de apagar o temporário, sobra `.coleta-*.tmp` com o conteúdo antigo ao lado do alvo novo, sem limpeza automática prometida.
+Pai, corrida e prazo (a mesma regra no README, no método, no guia, nos governantes e no script):
+pasta pai inexistente só nasce componente a componente por `dir_fd` depois de fixar e conferir cada
+ancestral contra os proibidos — nunca dentro da trava nem de destino proibido, na gravação atômica,
+no log e na aquisição da trava; temporário conferido pelo fd (chmod/chown/xattr pelo fd, troca por
+link/exchange atômico onde o sistema oferece, identidade do alvo conferida depois), hardlink com
+contenção reconferida antes de truncar, log criado nunca apagado em erro (não leva linha alheia nem
+a própria durável), posse da trava reconferida antes de cada escrita de pendente/base, janela
+residual declarada onde o sistema não oferece troca atômica e contenção sem `/proc` (não-Linux)
+fail-closed; prazo total de 900 segundos desde o disparo, cobrindo resolução, protegidos, trava,
+base/pendente e coleta, e pasta pai enorme lida por `scandir` limitado em entradas e prazo interno;
+trava nascida como pasta temporária única renomeada sem substituir, dono criado, renovado e removido
+só por `dir_fd` fixado na aquisição (identidade divergente na aquisição ou depois falha sem efeito
+na trava vítima) Limite `dir_fd`/Windows declarado: `dir_fd` fixado é mecanismo POSIX (Linux/macOS);
+o Python no Windows não suporta `dir_fd` e lá o script sai FALHA declarada sem prometer trava nem
+escrita atômica — promessa igual ao mecanismo. Remoção do pendente em todo modo (coleta, confirmação
+e restabelecimento) reconfere a posse antes de remover, URL tem prazo de 60 segundos e o total
+restante em cada abertura e em cada salto de redirecionamento (timeout da operação é o menor dos
+dois, recalculado por salto; servidor lento no redirecionamento é FALHA de prazo, nunca espera nova
+por salto) e a janela de queda do processo no exchange é nomeada: morto depois do exchange e antes
+de apagar o temporário, sobra `.coleta-*.tmp` com o conteúdo antigo ao lado do alvo novo, sem
+limpeza automática prometida.
 
-Horário de verão (regra instalada, a mesma nos governantes, no método e nos templates): horário local inexistente no dia da virada roda uma vez só, no primeiro instante válido depois dele, declarado no relatório/log; horário ambíguo repetido roda uma vez só, na primeira ocorrência, nunca duas — disparo único por rotina e dia aprovado.
+Horário de verão (regra instalada, a mesma nos governantes, no método e nos templates): horário
+local inexistente no dia da virada roda uma vez só, no primeiro instante válido depois dele,
+declarado no relatório/log; horário ambíguo repetido roda uma vez só, na primeira ocorrência, nunca
+duas — disparo único por rotina e dia aprovado.
 
-Slug de frente/automação: no máximo 48 caracteres cortando no último hífen dentro do limite; slug longo sem hífen nos primeiros 48 caracteres tem corte duro em 48, e sufixo de colisão/reserva entra dentro do limite (base encurtada para caber o sufixo em 48).
+Slug de frente/automação: no máximo 48 caracteres cortando no último hífen dentro do limite; slug
+longo sem hífen nos primeiros 48 caracteres tem corte duro em 48, e sufixo de colisão/reserva entra
+dentro do limite (base encurtada para caber o sufixo em 48).
 
-O comando exato aprovado mora só aqui, em bloco cercado — nunca em code span de uma crase em célula de tabela nem em prosa. A cerca tem uma crase a mais que a maior sequência de crases do comando (mínimo três); comando com quebra de linha vai inteiro dentro do bloco, sem resumir nem quebrar em dois comandos.
+O comando exato aprovado mora só aqui, em bloco cercado — nunca em code span de uma crase em célula
+de tabela nem em prosa. A cerca tem uma crase a mais que a maior sequência de crases do comando
+(mínimo três); comando com quebra de linha vai inteiro dentro do bloco, sem resumir nem quebrar em
+dois comandos.
 
 ```text
 {{COMANDO_EXATO_COLETA}}
 ```
 
 
-Exceções permanentes aprovadas (o mesmo texto em todos os arquivos governantes — SOUL, IDENTITY, AGENTS, MEMORY, este índice, cada ficha, outbox, Detail Files e os 4 docs de metodo/ —, sem remissão no lugar do texto): {{EXCECOES_APROVADAS}}. Adicionais: {{EXCECOES_ADICIONAIS}}. Pastas protegidas: {{PASTAS_PROTEGIDAS}}.
+Exceções permanentes aprovadas (o mesmo texto em todos os arquivos governantes — SOUL, IDENTITY,
+AGENTS, MEMORY, este índice, cada ficha, outbox, Detail Files e os 4 docs de metodo/ —, sem remissão
+no lugar do texto): {{EXCECOES_APROVADAS}}. Adicionais: {{EXCECOES_ADICIONAIS}}. Pastas protegidas:
+{{PASTAS_PROTEGIDAS}}.

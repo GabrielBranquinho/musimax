@@ -52,7 +52,46 @@ install MusiMax for a fictional person and is judged against:
    templates, docs, and script; a placeholder with no source or
    default; invented data; a promise with no procedure; a wrong count.
 
-**Lista única de exceções técnicas (critério único do idioma, a mesma no cabeçalho do prompt PT/EN, nos arquivos do passo 1 e no auditor) / Single list of technical exceptions (the one language criterion, the same in the PT/EN prompt header, in the step-1 files, and in the auditor):** `SOUL.md`, `IDENTITY.md`, `MEMORY.md`, `AGENTS.md`, `ESTADO-FRENTE.md`, `OUTBOX.md`, `INDICE-ESTADO.md`, `metodo-operacional.md`, `agente-de-especificacao.md`, `como-funciona-junto.md`, `instalacao-e-primeira-semana.md`, `evidencias.md`, `musimax-estado/`, `INDICE.md`, `frentes/<slug>/ESTADO.md`, `metodo/`, `coerencia/ROTEIRO.md`, `auditorias/`, `evidencias/`, `outbox.md`, `superficies.json`, `scripts/coleta_estado.py`, `scripts/coleta-config.json`, `estado-coleta.json`, `estado-coleta.json.pendente.json`, `estado-coleta.json.lock/`, `coleta-disparos.log`, `INVENTARIO.md`, `automacoes/<slug>/CONFIG.md`, `outbox.lock/`, `outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/`, `musimax-metodo/`, `musimax-auditorias/`, `musimax-evidencias/`, `musimax-dados-aprovados.md`, `backup-antes-do-musimax-AAAA-MM-DD/`, `rotina-monitoramento.md`, `coerencia/rotina-auditoria-mensal.md`, `evidencias-teste/arquivo-teste-executor.md`, `dono.txt`, `frente-<n>`, `instalacao-musimax`, `automacao-<posição>`, `"arquivos"`, `"urls"`, `musimax-monitoramento-diario`, `musimax-auditoria-coerencia-mensal`, `musimax-coleta-diaria`, `musimax-automacao-<slug>`, `musimax-vigia-<slug>`, `trabalho`, `formacao`, `objetivos`, `projetos`, `como-aprende`, `estudos`, `financas`, `familia-saude-valores`, `equipamentos`, `conteudo-publico`, `automacoes`, `superficies`, `base`, `raiz_estado`, `log`, `fuso`, `--superficies`, `--base`, `--raiz-estado`, `--log`, `--fuso`, `--config`, `--confirmar-base`, `--restabelecer`, `--proprio`, `SEM_NOVIDADE`, `NOVIDADE`, `FALHA`, `BASE_CONFIRMADA`, `BASE_RESTABELECIDA`, `reason=`, `item=`, `detail=`, `tz=`, `mode=`, `exit=`, `output=`, `file:`, `url:` e os valores do script para esse campo, mais os valores neutros de mode=/reason= enumerados na docstring do script e o campo token= do dono.txt (exceção técnica declarada, fora da contagem de tokens; glosa traduzível, fora dos tokens), `PENDENTE`, `EXECUTANDO`, `CONFIRMADO`, `INCERTO`, `acao`, `alvo`, `conteudo_sha256`, `discriminador`, `frente`, `"não informado"`, `.corrompido-<data>`, `unico`, `"atual"`, `"removidos"`, `chave`, `versao_esperada`, `criado_em`, `heartbeat`, `executor`, `pid=`, `start=`, `heartbeat=` — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os comentários e as docstrings internas em português do script copiado verbatim (`scripts/coleta_estado.py` não se traduz na instalação em outro idioma: traduzir o código quebraria a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, de dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito; item da lista traduzido ou apagado também é defeito. / **Single technical-exceptions list (the single language criterion, the same in the PT/EN prompt header, in the step-1 files, and in the auditor):** the item-by-item list above, plus double-brace placeholder names, the script's bilingual docstring, and the Portuguese comments and internal docstrings of the verbatim-copied script (`scripts/coleta_estado.py` is not translated in an install in another language: translating the code would break the hash-checked, monitored copy; the exception covers only comments and internal docstrings, never output, log, or field names, which follow the neutral tokens in this list).
+**Lista única de exceções técnicas (critério único do idioma, a mesma no cabeçalho do prompt PT/EN,
+nos arquivos do passo 1 e no auditor) / Single list of technical exceptions (the one language
+criterion, the same in the PT/EN prompt header, in the step-1 files, and in the auditor):**
+`SOUL.md`, `IDENTITY.md`, `MEMORY.md`, `AGENTS.md`, `ESTADO-FRENTE.md`, `OUTBOX.md`,
+`INDICE-ESTADO.md`, `metodo-operacional.md`, `agente-de-especificacao.md`, `como-funciona-junto.md`,
+`instalacao-e-primeira-semana.md`, `evidencias.md`, `musimax-estado/`, `INDICE.md`,
+`frentes/<slug>/ESTADO.md`, `metodo/`, `coerencia/ROTEIRO.md`, `auditorias/`, `evidencias/`,
+`outbox.md`, `superficies.json`, `scripts/coleta_estado.py`, `scripts/coleta-config.json`,
+`estado-coleta.json`, `estado-coleta.json.pendente.json`, `estado-coleta.json.lock/`,
+`coleta-disparos.log`, `INVENTARIO.md`, `automacoes/<slug>/CONFIG.md`, `outbox.lock/`,
+`outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/`, `musimax-metodo/`,
+`musimax-auditorias/`, `musimax-evidencias/`, `musimax-dados-aprovados.md`,
+`backup-antes-do-musimax-AAAA-MM-DD/`, `rotina-monitoramento.md`,
+`coerencia/rotina-auditoria-mensal.md`, `evidencias-teste/arquivo-teste-executor.md`, `dono.txt`,
+`frente-<n>`, `instalacao-musimax`, `automacao-<posição>`, `"arquivos"`, `"urls"`,
+`musimax-monitoramento-diario`, `musimax-auditoria-coerencia-mensal`, `musimax-coleta-diaria`,
+`musimax-automacao-<slug>`, `musimax-vigia-<slug>`, `trabalho`, `formacao`, `objetivos`, `projetos`,
+`como-aprende`, `estudos`, `financas`, `familia-saude-valores`, `equipamentos`, `conteudo-publico`,
+`automacoes`, `superficies`, `base`, `raiz_estado`, `log`, `fuso`, `--superficies`, `--base`,
+`--raiz-estado`, `--log`, `--fuso`, `--config`, `--confirmar-base`, `--restabelecer`, `--proprio`,
+`SEM_NOVIDADE`, `NOVIDADE`, `FALHA`, `BASE_CONFIRMADA`, `BASE_RESTABELECIDA`, `reason=`, `item=`,
+`detail=`, `tz=`, `mode=`, `exit=`, `output=`, `file:`, `url:` e os valores do script para esse
+campo, mais os valores neutros de mode=/reason= enumerados na docstring do script e o campo token=
+do dono.txt (exceção técnica declarada, fora da contagem de tokens; glosa traduzível, fora dos
+tokens), `PENDENTE`, `EXECUTANDO`, `CONFIRMADO`, `INCERTO`, `acao`, `alvo`, `conteudo_sha256`,
+`discriminador`, `frente`, `"não informado"`, `.corrompido-<data>`, `unico`, `"atual"`,
+`"removidos"`, `chave`, `versao_esperada`, `criado_em`, `heartbeat`, `executor`, `pid=`, `start=`,
+`heartbeat=` — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os
+comentários e as docstrings internas em português do script copiado verbatim
+(`scripts/coleta_estado.py` não se traduz na instalação em outro idioma: traduzir o código quebraria
+a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca
+saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, de dado
+citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito;
+item da lista traduzido ou apagado também é defeito. / **Single technical-exceptions list (the
+single language criterion, the same in the PT/EN prompt header, in the step-1 files, and in the
+auditor):** the item-by-item list above, plus double-brace placeholder names, the script's bilingual
+docstring, and the Portuguese comments and internal docstrings of the verbatim-copied script
+(`scripts/coleta_estado.py` is not translated in an install in another language: translating the
+code would break the hash-checked, monitored copy; the exception covers only comments and internal
+docstrings, never output, log, or field names, which follow the neutral tokens in this list).
 
 ## Resultados registrados
 
@@ -154,31 +193,210 @@ As contagens abaixo são **rodadas distintas, rotuladas** — não se somam
 nem se contradizem: cada rodada exercitou a versão do script da sua
 correção, com o seu conjunto de casos.
 
-**Rodada da 26ª correção (2026-12-31, enumerada na forma real: credencial por composição invertida — separadores fora da lista `# @ ! , ; % ? * & $ ^ | ( ) [ ] { } < >` em arquivo (20), extensão antes do segredo, meio segredo com extensão conhecida, segredo curto como extensão final, extensão desconhecida, `secret.md.`, `api-key#`, componente de caminho e chave de arquivo (8), `password.txt`/`secret.md` sem valor e `author.nota.txt` preservados, sobremáscara declarada e chave distinta por hash (5); espaço em texto solto igual a chave — `password <frase>`, `secret.txt <frase>`, `api-key`, `token`, nome sozinho com valor na linha seguinte, nome com extensão sozinho e homóglifo (7), `author Maria` preservado e item citado sem sobremascarar o `detail=` (2); Σ e tabela completa — Σ inicial, Σ no meio, sigma lunado, eta, beta, cirílico ve/ka e Σ em arquivo (8); XML com dois-pontos em qualquer posição — inicial, dois dois-pontos, atributo, atributo com namespace, sem fechamento, tag comum preservada e rejeição em URL (7); nome sensível com mais de 80 caracteres em texto e entre aspas (4); URL com separador fora da lista — fragmento/query após `password` mascarando e rejeitando, componente com `#` e `author` preservado (5); limite `dir_fd`/Windows — sem suporte sai FALHA declarada e com suporte passa (2); docstring com o ramo da base final sem escrita (1); fluxo real por subprocesso com arquivo `password#<segredo>.txt` coletando, confirmando, base mascarada com hash, pendente, restabelecimento do próprio item e log sem segredo (6); `--proprio` de URL em servidor local — coleta, confirmação, novidade e restabelecimento da URL própria (4): 79/79 testes locais registrados**, saída conferida pelo executor, mais a regressão da rodada da 25ª 52/52; varredura mecânica PT+EN da rodada: 0 erros (bordas PT 4/4 byte a byte por hash, outbox EXECUTANDO 3/3 idêntico ao OUTBOX, convite 1× só no rodapé de cada README). Sem reteste frio do executor e sem pronto final.
+**Rodada da 26ª correção (2026-12-31, enumerada na forma real: credencial por composição invertida —
+separadores fora da lista `# @ ! , ; % ? * & $ ^ | ( ) [ ] { } < >` em arquivo (20), extensão antes
+do segredo, meio segredo com extensão conhecida, segredo curto como extensão final, extensão
+desconhecida, `secret.md.`, `api-key#`, componente de caminho e chave de arquivo (8),
+`password.txt`/`secret.md` sem valor e `author.nota.txt` preservados, sobremáscara declarada e chave
+distinta por hash (5); espaço em texto solto igual a chave — `password <frase>`, `secret.txt
+<frase>`, `api-key`, `token`, nome sozinho com valor na linha seguinte, nome com extensão sozinho e
+homóglifo (7), `author Maria` preservado e item citado sem sobremascarar o `detail=` (2); Σ e tabela
+completa — Σ inicial, Σ no meio, sigma lunado, eta, beta, cirílico ve/ka e Σ em arquivo (8); XML com
+dois-pontos em qualquer posição — inicial, dois dois-pontos, atributo, atributo com namespace, sem
+fechamento, tag comum preservada e rejeição em URL (7); nome sensível com mais de 80 caracteres em
+texto e entre aspas (4); URL com separador fora da lista — fragmento/query após `password`
+mascarando e rejeitando, componente com `#` e `author` preservado (5); limite `dir_fd`/Windows — sem
+suporte sai FALHA declarada e com suporte passa (2); docstring com o ramo da base final sem escrita
+(1); fluxo real por subprocesso com arquivo `password#<segredo>.txt` coletando, confirmando, base
+mascarada com hash, pendente, restabelecimento do próprio item e log sem segredo (6); `--proprio` de
+URL em servidor local — coleta, confirmação, novidade e restabelecimento da URL própria (4): 79/79
+testes locais registrados**, saída conferida pelo executor, mais a regressão da rodada da 25ª 52/52;
+varredura mecânica PT+EN da rodada: 0 erros (bordas PT 4/4 byte a byte por hash, outbox EXECUTANDO
+3/3 idêntico ao OUTBOX, convite 1× só no rodapé de cada README). Sem reteste frio do executor e sem
+pronto final.
 
-**Rodada da 25ª correção (2026-12-31, enumerada na forma real: credencial — homóglifo maiúsculo em texto, URL e arquivo e grego maiúsculo (9), XML com namespace em tag, prefixo sensível, atributo em tag comum e com namespace, sem fechamento e rejeição em URL (8), arquivo `password.<segredo>`/`secret.<segredo>`/componente de caminho/`api.key.` com `password.txt` e `author.nota.txt` preservados, URL mascarando e rejeitando e chave distinta por hash (8), valor após linha em branco e após várias, limite só da primeira não vazia e linha seguinte com valor preservada (4); pendente com chaves completas e rejeição sem `atual`, sem `removidos` e com chave extra (4); reason da docstring 51 nomeados + `unexpected_error` = 52 (1); prova de caixa rodando em darwin e win32 simulados (2); nome inventado sem tzdata rotulado como limite (1); trava adquirida por pasta temporária e rename sem substituir, renovar com caminho trocado falhando sem efeito na vítima, liberar sem remover a vítima, aquisição ocupada sem efeito e remoção de pendente sem trava recusada (5); URL com redirecionamento lento como FALHA de prazo dentro do limite e redirecionamento rápido ok em servidor local (2); janela do exchange com o temporário guardando o conteúdo antigo (1); fluxo real por subprocesso com arquivo `password.<segredo>` coletando, confirmando, base mascarada com hash, pendente gerado e removido no restabelecimento com a trava e log sem segredo (6): 52/52 testes locais registrados**, saída conferida pelo executor; varredura mecânica PT+EN da rodada: 0 erros. Sem reteste frio do executor e sem pronto final.
+**Rodada da 25ª correção (2026-12-31, enumerada na forma real: credencial — homóglifo maiúsculo em
+texto, URL e arquivo e grego maiúsculo (9), XML com namespace em tag, prefixo sensível, atributo em
+tag comum e com namespace, sem fechamento e rejeição em URL (8), arquivo
+`password.<segredo>`/`secret.<segredo>`/componente de caminho/`api.key.` com `password.txt` e
+`author.nota.txt` preservados, URL mascarando e rejeitando e chave distinta por hash (8), valor após
+linha em branco e após várias, limite só da primeira não vazia e linha seguinte com valor preservada
+(4); pendente com chaves completas e rejeição sem `atual`, sem `removidos` e com chave extra (4);
+reason da docstring 51 nomeados + `unexpected_error` = 52 (1); prova de caixa rodando em darwin e
+win32 simulados (2); nome inventado sem tzdata rotulado como limite (1); trava adquirida por pasta
+temporária e rename sem substituir, renovar com caminho trocado falhando sem efeito na vítima,
+liberar sem remover a vítima, aquisição ocupada sem efeito e remoção de pendente sem trava recusada
+(5); URL com redirecionamento lento como FALHA de prazo dentro do limite e redirecionamento rápido
+ok em servidor local (2); janela do exchange com o temporário guardando o conteúdo antigo (1); fluxo
+real por subprocesso com arquivo `password.<segredo>` coletando, confirmando, base mascarada com
+hash, pendente gerado e removido no restabelecimento com a trava e log sem segredo (6): 52/52 testes
+locais registrados**, saída conferida pelo executor; varredura mecânica PT+EN da rodada: 0 erros.
+Sem reteste frio do executor e sem pronto final.
 
-**Rodada da 24ª correção (2026-12-31, enumerada na forma real: credencial — entidade HTML em nome sem aspas em texto e em pares de URL, separador nomeado e escape e largura total, XML com conteúdo/atributo/sem fechamento, valor na linha seguinte sem indentação, leetspeak e homóglifo, arquivo com segredo no nome, preservação de author/monkey/passaporte e da linha seguinte com valor, rejeição de URL entidade/XML/leetspeak e chave de arquivo mascarada estável e distinta por hash (25); pai/corrida — pai proibido não criado na gravação e no log, pai novo legítimo, troca existente preservando modo, hardlink no mesmo inode, log legítimo, contenção não-Linux fail-closed simulada sem /proc, scandir limitado contado, trava adquirida/liberada e posse perdida sem gravar base (12); fluxo real por subprocesso com arquivo monitorado com segredo no nome — coleta, confirmação, base/log sem segredo com chave mascarada com hash, silêncio, restabelecimento do próprio item e prazo desde o disparo vencido (8): 45/45 testes locais registrados**, saída conferida pelo executor; varredura mecânica PT+EN (canon outbox idêntico 6/6 com reconferência de reserva/token/versão antes do rename e retomado após 15 minutos, DST e slug 48 nos governantes/método/templates, code span parcial de caminho 0, convite 1× só no rodapé de cada README e 0 nas evidências, bloco A1–A11+B1–B18 nos dois READMEs, reason 52, sanitização sem e-mail/CPF, paridade semântica PT/EN dos termos da rodada): 0 erros. Sem reteste frio do executor e sem pronto final: auditor separado e agente frio novo vêm depois.
+**Rodada da 24ª correção (2026-12-31, enumerada na forma real: credencial — entidade HTML em nome
+sem aspas em texto e em pares de URL, separador nomeado e escape e largura total, XML com
+conteúdo/atributo/sem fechamento, valor na linha seguinte sem indentação, leetspeak e homóglifo,
+arquivo com segredo no nome, preservação de author/monkey/passaporte e da linha seguinte com valor,
+rejeição de URL entidade/XML/leetspeak e chave de arquivo mascarada estável e distinta por hash
+(25); pai/corrida — pai proibido não criado na gravação e no log, pai novo legítimo, troca existente
+preservando modo, hardlink no mesmo inode, log legítimo, contenção não-Linux fail-closed simulada
+sem /proc, scandir limitado contado, trava adquirida/liberada e posse perdida sem gravar base (12);
+fluxo real por subprocesso com arquivo monitorado com segredo no nome — coleta, confirmação,
+base/log sem segredo com chave mascarada com hash, silêncio, restabelecimento do próprio item e
+prazo desde o disparo vencido (8): 45/45 testes locais registrados**, saída conferida pelo executor;
+varredura mecânica PT+EN (canon outbox idêntico 6/6 com reconferência de reserva/token/versão antes
+do rename e retomado após 15 minutos, DST e slug 48 nos governantes/método/templates, code span
+parcial de caminho 0, convite 1× só no rodapé de cada README e 0 nas evidências, bloco A1–A11+B1–B18
+nos dois READMEs, reason 52, sanitização sem e-mail/CPF, paridade semântica PT/EN dos termos da
+rodada): 0 erros. Sem reteste frio do executor e sem pronto final: auditor separado e agente frio
+novo vêm depois.
 
-**Rodada da 23ª correção (2026-12-31, enumerada na forma real: credencial — nome unicode com acento frase inteira, JSON com escape unicode no nome, chave JSON com espaço dentro das aspas, separador percent duplo, Basic curto, Basic usuário:senha minúsculo solto, passphrase/pass/secretkey em texto e URL rejeitando e mascarando, access_token=/secret= frase inteira, author/monkey preservados; pai do log/gravação — pai FIFO sem pendurar, pai symlink para a trava sem criar arquivo, pai renomeado para dentro da trava detectado por identidade do fd fixado, gravação com pai symlink para a trava e alvo inexistente sem criar, gravação normal/symlink/hardlink, write 0 como FALHA declarada; enorme — limite de 10.000 antes de enumerar protegidos do log, duplicado de caixa em pasta sem prova detectado sem par a par, prazo cobrindo assinatura de arquivo; menores de código — dono fresco com mtime de diretório velho não é trava obsoleta, remoção de pendente que falha declarada sem SEM_NOVIDADE; coleta ponta a ponta NOVIDADE código 2 → BASE_CONFIRMADA código 0 → SEM_NOVIDADE código 0 com log nas três): 40/40 casos do executor na forma real + varredura de renderização PT+EN (linha órfã de tabela, escape fora de code span em célula, comando em code span) sem erro fora a menção do nome do placeholder na lista fechada do guia. Sem reteste frio pelo executor e sem pronto final: auditor separado e agente frio novo vêm depois.**
+**Rodada da 23ª correção (2026-12-31, enumerada na forma real: credencial — nome unicode com acento
+frase inteira, JSON com escape unicode no nome, chave JSON com espaço dentro das aspas, separador
+percent duplo, Basic curto, Basic usuário:senha minúsculo solto, passphrase/pass/secretkey em texto
+e URL rejeitando e mascarando, access_token=/secret= frase inteira, author/monkey preservados; pai
+do log/gravação — pai FIFO sem pendurar, pai symlink para a trava sem criar arquivo, pai renomeado
+para dentro da trava detectado por identidade do fd fixado, gravação com pai symlink para a trava e
+alvo inexistente sem criar, gravação normal/symlink/hardlink, write 0 como FALHA declarada; enorme —
+limite de 10.000 antes de enumerar protegidos do log, duplicado de caixa em pasta sem prova
+detectado sem par a par, prazo cobrindo assinatura de arquivo; menores de código — dono fresco com
+mtime de diretório velho não é trava obsoleta, remoção de pendente que falha declarada sem
+SEM_NOVIDADE; coleta ponta a ponta NOVIDADE código 2 → BASE_CONFIRMADA código 0 → SEM_NOVIDADE
+código 0 com log nas três): 40/40 casos do executor na forma real + varredura de renderização PT+EN
+(linha órfã de tabela, escape fora de code span em célula, comando em code span) sem erro fora a
+menção do nome do placeholder na lista fechada do guia. Sem reteste frio pelo executor e sem pronto
+final: auditor separado e agente frio novo vêm depois.**
 
-**Rodada da 22ª correção (2026-12-31, enumerada na forma real: credencial — WWW-Authenticate Digest, Proxy-Authenticate Basic, JSON password, JSON Authorization Basic, aspas simples password, password= frase, cabeçalho dobrado indentado, percent Authorization, percent password=, percent total com %3D, %3A, authenticate, authentication JSON, senha= frase, Cookie, Basic solto, author/monkey e prosa basic preservados (18); log — pai symlink para a trava recusando sem criar arquivo dentro dela e escrita curta completando a linha (2); superficies enorme — limite 10.000 recusando 10.001 e aceitando 10.000, duplicado linear em 3.000 arquivos, duplicado hardlink, prazo total vencido arquivo+URL (5); config relativa por symlink resolvendo na pasta real (1); trava com mtime futuro viva lock_held sem roubar (1); outbox simulado em disco — chave provisória derivada do token 64 hex, dono provisório de sete linhas com versao_esperada=0, múltiplas reservas abandonadas na ordem antiga→nova, trava que voltou viva restaurada (4); slug ß/ø/ł transliterado e fallback de símbolo (2); reason enumerado 52=52 (1); varredura de renderização células/ângulos/comandos (1); cânone fonte da reserva idêntico PT 6/6 e EN (2): 37/37 testes locais registrados**, saída conferida pelo executor; varredura mecânica PT+EN (bordas idênticas nos 4 arquivos, placeholders 66 = lista do guia, convite 1× no rodapé de cada README, sanitização sem e-mail/CPF, células sem pipe não escapado, `automacao-<posição>` em code span, comando do índice em bloco cercado): 0 erros. Sem reteste frio do executor e sem pronto final: auditor separado e agente frio novo vêm depois.
+**Rodada da 22ª correção (2026-12-31, enumerada na forma real: credencial — WWW-Authenticate Digest,
+Proxy-Authenticate Basic, JSON password, JSON Authorization Basic, aspas simples password, password=
+frase, cabeçalho dobrado indentado, percent Authorization, percent password=, percent total com %3D,
+%3A, authenticate, authentication JSON, senha= frase, Cookie, Basic solto, author/monkey e prosa
+basic preservados (18); log — pai symlink para a trava recusando sem criar arquivo dentro dela e
+escrita curta completando a linha (2); superficies enorme — limite 10.000 recusando 10.001 e
+aceitando 10.000, duplicado linear em 3.000 arquivos, duplicado hardlink, prazo total vencido
+arquivo+URL (5); config relativa por symlink resolvendo na pasta real (1); trava com mtime futuro
+viva lock_held sem roubar (1); outbox simulado em disco — chave provisória derivada do token 64 hex,
+dono provisório de sete linhas com versao_esperada=0, múltiplas reservas abandonadas na ordem
+antiga→nova, trava que voltou viva restaurada (4); slug ß/ø/ł transliterado e fallback de símbolo
+(2); reason enumerado 52=52 (1); varredura de renderização células/ângulos/comandos (1); cânone
+fonte da reserva idêntico PT 6/6 e EN (2): 37/37 testes locais registrados**, saída conferida pelo
+executor; varredura mecânica PT+EN (bordas idênticas nos 4 arquivos, placeholders 66 = lista do
+guia, convite 1× no rodapé de cada README, sanitização sem e-mail/CPF, células sem pipe não
+escapado, `automacao-<posição>` em code span, comando do índice em bloco cercado): 0 erros. Sem
+reteste frio do executor e sem pronto final: auditor separado e agente frio novo vêm depois.
 
-**Rodada da 21ª correção (2026-12-31, enumerada na forma real: credencial — Digest/Hawk/AWS4 com parâmetros nome=valor, Proxy-Authorization, Cookie, Set-Cookie, X-Api-Key, WWW-Authenticate, password: e senha: frase inteira, Digest solto, Authorization=, author/monkey preservados e linha seguinte preservada (15); log — corrida conferência→open com hardlink plantado recusando sem linha no protegido, symlink pendurado com alvo hardlink recusando idem, log legítimo escrevendo (5); FIFO — JSON/assinatura/log/posse/renovação do dono sem bloquear e recusando, liberar com dono FIFO sem remover (9); dono inicial — existe com token, hardlink plantado na corrida de aquisição falhando sem truncar o protegido e sem token, renovar dono trocado por hardlink recusando, liberar dono trocado sem remover, liberar próprio removendo (8); gravação atômica — symlink para protegido e para dentro da trava recusando sem tocar, symlink legítimo gravando o alvo (5); crash duplo simulado em disco — trava vigente em trava/, reserva abandonada em reserva-anterior/, trava nova própria, terceiro recuperador com caminho nomeado reserva-anterior/reserva-anterior/trava/ e trava do segundo preservada, dono de sete linhas na ordem (6); mais a rodada da 20ª reexecutada inteira como regressão (71/71): 50/50 testes locais registrados**, saída conferida pelo executor; reteste frio e auditoria separados pendentes, sem pronto final.
+**Rodada da 21ª correção (2026-12-31, enumerada na forma real: credencial — Digest/Hawk/AWS4 com
+parâmetros nome=valor, Proxy-Authorization, Cookie, Set-Cookie, X-Api-Key, WWW-Authenticate,
+password: e senha: frase inteira, Digest solto, Authorization=, author/monkey preservados e linha
+seguinte preservada (15); log — corrida conferência→open com hardlink plantado recusando sem linha
+no protegido, symlink pendurado com alvo hardlink recusando idem, log legítimo escrevendo (5); FIFO
+— JSON/assinatura/log/posse/renovação do dono sem bloquear e recusando, liberar com dono FIFO sem
+remover (9); dono inicial — existe com token, hardlink plantado na corrida de aquisição falhando sem
+truncar o protegido e sem token, renovar dono trocado por hardlink recusando, liberar dono trocado
+sem remover, liberar próprio removendo (8); gravação atômica — symlink para protegido e para dentro
+da trava recusando sem tocar, symlink legítimo gravando o alvo (5); crash duplo simulado em disco —
+trava vigente em trava/, reserva abandonada em reserva-anterior/, trava nova própria, terceiro
+recuperador com caminho nomeado reserva-anterior/reserva-anterior/trava/ e trava do segundo
+preservada, dono de sete linhas na ordem (6); mais a rodada da 20ª reexecutada inteira como
+regressão (71/71): 50/50 testes locais registrados**, saída conferida pelo executor; reteste frio e
+auditoria separados pendentes, sem pronto final.
 
-**Rodada da 20ª correção (2026-12-31, enumerada: credencial — oauth2 trecho/chave/máscara URL/texto/oauth2= (5), JWT aninhado em next/redirect/state/return_to/x rejeitando e mascarando (10), JWT em fragmento, fragmento codificado e dupla codificação (3), Authorization Basic/Token/Bearer/Digest/Negotiate/sem esquema e Bearer entre aspas duplas/simples e Token solto mascarando o valor (9), %6f%61uth em caminho/chave/texto/%6f%61uth= e oauth%32 decodificados antes de conferir (5), senha/senhas/clave/contraseña/contrasena/passwort/parola/palavra-passe/mot-de-passe em = e chave (18), senha em caminho, author e monkey não sensíveis (3); Unicode — NFC≠NFD, mesmo destino NFC/NFD inexistente e existente, contenção NFD em pasta NFC, fora legítimo, superficies duplicada NFC/NFD, log NFD × monitorado NFC (7); trava/log/gravação — dono com token, renovar a própria, renovar alheia recusada com dono alheio intacto, trava alheia não removida ao soltar (5), log por symlink escrevendo no alvo com link preservado e 20 linhas inteiras sem intercalar (3), gravação atômica preservando symlink e hardlink no mesmo inode (2), restore só do próprio falhando com own_not_absorbed sem external_not_absorbed (1): 71/71 testes locais registrados**, saída conferida pelo executor; reteste frio e auditoria separados pendentes, sem pronto final.
+**Rodada da 20ª correção (2026-12-31, enumerada: credencial — oauth2 trecho/chave/máscara
+URL/texto/oauth2= (5), JWT aninhado em next/redirect/state/return_to/x rejeitando e mascarando (10),
+JWT em fragmento, fragmento codificado e dupla codificação (3), Authorization
+Basic/Token/Bearer/Digest/Negotiate/sem esquema e Bearer entre aspas duplas/simples e Token solto
+mascarando o valor (9), %6f%61uth em caminho/chave/texto/%6f%61uth= e oauth%32 decodificados antes
+de conferir (5), senha/senhas/clave/contraseña/contrasena/passwort/parola/palavra-passe/mot-de-passe
+em = e chave (18), senha em caminho, author e monkey não sensíveis (3); Unicode — NFC≠NFD, mesmo
+destino NFC/NFD inexistente e existente, contenção NFD em pasta NFC, fora legítimo, superficies
+duplicada NFC/NFD, log NFD × monitorado NFC (7); trava/log/gravação — dono com token, renovar a
+própria, renovar alheia recusada com dono alheio intacto, trava alheia não removida ao soltar (5),
+log por symlink escrevendo no alvo com link preservado e 20 linhas inteiras sem intercalar (3),
+gravação atômica preservando symlink e hardlink no mesmo inode (2), restore só do próprio falhando
+com own_not_absorbed sem external_not_absorbed (1): 71/71 testes locais registrados**, saída
+conferida pelo executor; reteste frio e auditoria separados pendentes, sem pronto final.
 
-**Rodada da 19ª correção (2026-12-31, enumerada como as anteriores: caixa estreita — straße única sem prova e A/a inexistentes mesmo destino, ligatura ﬀ sem prova, İ/ı/K sem prova (3 testes), symlink quebrado Link.md em FS real distinguindo por lstat trocado ausente e simulado casefold sem prova, ASCII a.md provando distinção com A.md distinto do protegido e simulado casefold A.md=a.md mesmo destino, `_dentro` irmã legítima com pai que distingue falso-positivo removido (2 testes), contenção exata, pasta vazia sem prova fail-closed; oauth/Bearer — trecho sensível, mascaramento em URL e texto, Authorization: Bearer e Bearer solto mascarando o valor, chave oauth sensível; mode — exclusivos `mode=invalid` no parser e no log via CLI código 2, confirm normal; hardlink — monitorado hardlink para dono.txt autorreferência, hardlink base/log mesmo destino (2 testes); executor sem curto-circuito — protegido existente com prova ASCII distinto, pasta só de dígitos sem prova mesmo destino; regressão SEM_NOVIDADE/0; log A.md sem corromper a.md protegido): 31 testes locais registrados, todos OK, nenhum código fora de 0/2 nas execuções do script. Varredura mecânica nova PT+EN (células de tabela × cabeçalho, `<...>` fora de code span fora do bloco do prompt, enumerações idênticas — cinco casos, lista técnica 111/111 em 18 ocorrências, tabela da automação passo 4/6/bordas/FAQ PT/EN com slug pré-existente, bordas PT idênticas, canon outbox/ordem, tokens EN × script, convite 1× no rodapé, placeholders 66 = lista do guia, sanitização): 0 erros.**
+**Rodada da 19ª correção (2026-12-31, enumerada como as anteriores: caixa estreita — straße única
+sem prova e A/a inexistentes mesmo destino, ligatura ﬀ sem prova, İ/ı/K sem prova (3 testes),
+symlink quebrado Link.md em FS real distinguindo por lstat trocado ausente e simulado casefold sem
+prova, ASCII a.md provando distinção com A.md distinto do protegido e simulado casefold A.md=a.md
+mesmo destino, `_dentro` irmã legítima com pai que distingue falso-positivo removido (2 testes),
+contenção exata, pasta vazia sem prova fail-closed; oauth/Bearer — trecho sensível, mascaramento em
+URL e texto, Authorization: Bearer e Bearer solto mascarando o valor, chave oauth sensível; mode —
+exclusivos `mode=invalid` no parser e no log via CLI código 2, confirm normal; hardlink — monitorado
+hardlink para dono.txt autorreferência, hardlink base/log mesmo destino (2 testes); executor sem
+curto-circuito — protegido existente com prova ASCII distinto, pasta só de dígitos sem prova mesmo
+destino; regressão SEM_NOVIDADE/0; log A.md sem corromper a.md protegido): 31 testes locais
+registrados, todos OK, nenhum código fora de 0/2 nas execuções do script. Varredura mecânica nova
+PT+EN (células de tabela × cabeçalho, `<...>` fora de code span fora do bloco do prompt, enumerações
+idênticas — cinco casos, lista técnica 111/111 em 18 ocorrências, tabela da automação passo
+4/6/bordas/FAQ PT/EN com slug pré-existente, bordas PT idênticas, canon outbox/ordem, tokens EN ×
+script, convite 1× no rodapé, placeholders 66 = lista do guia, sanitização): 0 erros.**
 
-**Rodada da 18ª correção (2026-12-31, caixa fail-closed: pasta real que distingue caixa prova por entrada interna com letras e mantém inexistente de caixa trocada distinto, A.md/a.md coexistindo distintos, pasta vazia só de dígitos indeterminável com inexistente diferindo só na caixa contando como o mesmo destino, raiz real com entradas com letras provando distinção, pasta sem distinção simulada declarada sem prova, contenção na trava diferindo só na caixa em pasta vazia, log diferindo só na caixa de monitorado inexistente em pasta vazia rejeitado sem criar arquivo; auth nome forte: `/auth/<valor>` e `/authorization/<valor>` sensíveis, `/code/<valor>` e `/author/<valor>` não, mascaramento em URL e texto solto sem vazar o valor; R2: log sem --superficies/--base/--raiz-estado, sem superficies/raiz, item relativo sem raiz e config incompleta sem base/superficies/raiz, todos código 2 com `log_protected_unenumerable` e nenhuma linha escrita; outbox: reserva por criação exclusiva falhando na segunda tentativa e trava renomeada para dentro da reserva com dono legível, simulado; regressão de silêncio SEM_NOVIDADE/0): 23 testes locais registrados, todos OK, nenhum código fora de 0/2 nas execuções do script. Varredura mecânica nova (células de tabela × cabeçalho, `<...>` fora de code span por parágrafo, enumerações idênticas — cinco casos, lista técnica 111/111, tabela da automação passo 4/6/bordas/FAQ PT/EN, bordas PT idênticas —, convite 1× no rodapé, placeholders 66 = lista do guia, sanitização): 0 erros.**
+**Rodada da 18ª correção (2026-12-31, caixa fail-closed: pasta real que distingue caixa prova por
+entrada interna com letras e mantém inexistente de caixa trocada distinto, A.md/a.md coexistindo
+distintos, pasta vazia só de dígitos indeterminável com inexistente diferindo só na caixa contando
+como o mesmo destino, raiz real com entradas com letras provando distinção, pasta sem distinção
+simulada declarada sem prova, contenção na trava diferindo só na caixa em pasta vazia, log diferindo
+só na caixa de monitorado inexistente em pasta vazia rejeitado sem criar arquivo; auth nome forte:
+`/auth/<valor>` e `/authorization/<valor>` sensíveis, `/code/<valor>` e `/author/<valor>` não,
+mascaramento em URL e texto solto sem vazar o valor; R2: log sem --superficies/--base/--raiz-estado,
+sem superficies/raiz, item relativo sem raiz e config incompleta sem base/superficies/raiz, todos
+código 2 com `log_protected_unenumerable` e nenhuma linha escrita; outbox: reserva por criação
+exclusiva falhando na segunda tentativa e trava renomeada para dentro da reserva com dono legível,
+simulado; regressão de silêncio SEM_NOVIDADE/0): 23 testes locais registrados, todos OK, nenhum
+código fora de 0/2 nas execuções do script. Varredura mecânica nova (células de tabela × cabeçalho,
+`<...>` fora de code span por parágrafo, enumerações idênticas — cinco casos, lista técnica 111/111,
+tabela da automação passo 4/6/bordas/FAQ PT/EN, bordas PT idênticas —, convite 1× no rodapé,
+placeholders 66 = lista do guia, sanitização): 0 erros.**
 
-**Rodada da 17ª correção (2026-12-31, log validado antes de qualquer efeito: log=monitorado na coleta e na confirmação sem gravar pendente/base e com monitorado/base/pendente intactos, superficies ilegível sem pendente e sem linha de log; chave duplicada na base e no pendente com linha de log normal e arquivos intactos, duplicada em superficies sem linha; mode= do parser com --proprio=--confirmar-base em restabelecimento gravando mode=restore, nunca mode=confirm; caixa: pasta que distingue caixa mantém A.md/a.md distintos e, com pasta sem distinção simulada, destino inexistente diferindo só na caixa conta como o protegido; regressão de silêncio SEM_NOVIDADE e de ambiguidade sem linha): 12 testes locais registrados, todos OK. Varredura mecânica PT+EN estendida (enumeração dos cinco casos idêntica onde citada PT/EN; zero literal de chaves duplas explicativo fora de placeholder real; tom pressuposto/atribuição única no IDENTITY; "nenhuma adicional/no additional exception" incondicional PT/EN; escape com forma da barra invertida; frase quebrada com minúscula após ponto; caixa inclusive Linux nas bordas PT/EN): 0 erros.**
+**Rodada da 17ª correção (2026-12-31, log validado antes de qualquer efeito: log=monitorado na
+coleta e na confirmação sem gravar pendente/base e com monitorado/base/pendente intactos,
+superficies ilegível sem pendente e sem linha de log; chave duplicada na base e no pendente com
+linha de log normal e arquivos intactos, duplicada em superficies sem linha; mode= do parser com
+--proprio=--confirmar-base em restabelecimento gravando mode=restore, nunca mode=confirm; caixa:
+pasta que distingue caixa mantém A.md/a.md distintos e, com pasta sem distinção simulada, destino
+inexistente diferindo só na caixa conta como o protegido; regressão de silêncio SEM_NOVIDADE e de
+ambiguidade sem linha): 12 testes locais registrados, todos OK. Varredura mecânica PT+EN estendida
+(enumeração dos cinco casos idêntica onde citada PT/EN; zero literal de chaves duplas explicativo
+fora de placeholder real; tom pressuposto/atribuição única no IDENTITY; "nenhuma adicional/no
+additional exception" incondicional PT/EN; escape com forma da barra invertida; frase quebrada com
+minúscula após ponto; caixa inclusive Linux nas bordas PT/EN): 0 erros.**
 
-**Rodada da 16ª correção (2026-12-31, ambiguidade de invocação fail-closed: todo parâmetro repetido — superficies, base, raiz-estado, log nas duas ordens, fuso, config, flag, forma com igual —, toda chave duplicada da config — superficies, base, raiz_estado, log, fuso, desconhecida —, combinações config+parâmetro, argumento desconhecido, posicional e valor ausente, sempre com log apontando para o protegido da segunda ocorrência: nenhuma linha escrita em destino nenhum, protegido intacto, saída com FALHA reason=log_protected_unenumerable junto da falha original; --log sem valor nunca cai para o log da config; fuso inválido com = e com aspas/quebra escapado em %XX no rótulo tz= do log; falha ao gravar pendente na confirmação e no restabelecimento com FALHA reason=pending_write_failed na saída): 30 testes locais registrados, todos OK. Varredura mecânica adversarial atualizada (placeholders dos templates extraídos por todas as gramáticas = lista fechada do guia, 66 = 66 nos dois sentidos; "nenhuma adicional/declarada" incondicional com quebra de linha; ordem backup antes das tabelas no prompt PT/EN, guia e método; placeholder aninhado; resíduos do IDENTITY): 0 erros.**
+**Rodada da 16ª correção (2026-12-31, ambiguidade de invocação fail-closed: todo parâmetro repetido
+— superficies, base, raiz-estado, log nas duas ordens, fuso, config, flag, forma com igual —, toda
+chave duplicada da config — superficies, base, raiz_estado, log, fuso, desconhecida —, combinações
+config+parâmetro, argumento desconhecido, posicional e valor ausente, sempre com log apontando para
+o protegido da segunda ocorrência: nenhuma linha escrita em destino nenhum, protegido intacto, saída
+com FALHA reason=log_protected_unenumerable junto da falha original; --log sem valor nunca cai para
+o log da config; fuso inválido com = e com aspas/quebra escapado em %XX no rótulo tz= do log; falha
+ao gravar pendente na confirmação e no restabelecimento com FALHA reason=pending_write_failed na
+saída): 30 testes locais registrados, todos OK. Varredura mecânica adversarial atualizada
+(placeholders dos templates extraídos por todas as gramáticas = lista fechada do guia, 66 = 66 nos
+dois sentidos; "nenhuma adicional/declarada" incondicional com quebra de linha; ordem backup antes
+das tabelas no prompt PT/EN, guia e método; placeholder aninhado; resíduos do IDENTITY): 0 erros.**
 
-**Rodada da 15ª correção (2026-12-31, composição de proteções: superficies ilegível nas 4 variantes do auditor — JSON quebrado, FIFO, acima de 10.000.000 de bytes, "arquivos" não-lista/item não-texto — com log symlink para monitorado sem corromper e sem escrever linha (FALHA reason=log_protected_unenumerable); log symlink para pendente/script/config/superficies/base/monitorado e log=dono na trava rejeitados intactos; log hardlink para monitorado rejeitado e alias por caixa em sistema que distingue caixa tratado como arquivo distinto; config incompleta/vazia com parâmetros completando = FALHA incomplete_destinations; base/superficies/log/config apontando para o próprio script por caminho, symlink e hardlink = FALHA com script intacto; `--proprio '--confirmar-base=<valor>'` aceito na forma com espaço e '--confirmar-base' exato = missing_value; novidade revertida confirmada sem confirmação extra (SEM_NOVIDADE, pendente removido); proxy provado por interceptação do opener construído com ProxyHandler({}) de proxies vazios, sem rede; trava liberada com join do fio de heartbeat, dono não ressuscita): 35 testes locais registrados, todos OK, nenhum código fora de 0/2 nas execuções do script.**
+**Rodada da 15ª correção (2026-12-31, composição de proteções: superficies ilegível nas 4 variantes
+do auditor — JSON quebrado, FIFO, acima de 10.000.000 de bytes, "arquivos" não-lista/item não-texto
+— com log symlink para monitorado sem corromper e sem escrever linha (FALHA
+reason=log_protected_unenumerable); log symlink para
+pendente/script/config/superficies/base/monitorado e log=dono na trava rejeitados intactos; log
+hardlink para monitorado rejeitado e alias por caixa em sistema que distingue caixa tratado como
+arquivo distinto; config incompleta/vazia com parâmetros completando = FALHA
+incomplete_destinations; base/superficies/log/config apontando para o próprio script por caminho,
+symlink e hardlink = FALHA com script intacto; `--proprio '--confirmar-base=<valor>'` aceito na
+forma com espaço e '--confirmar-base' exato = missing_value; novidade revertida confirmada sem
+confirmação extra (SEM_NOVIDADE, pendente removido); proxy provado por interceptação do opener
+construído com ProxyHandler({}) de proxies vazios, sem rede; trava liberada com join do fio de
+heartbeat, dono não ressuscita): 35 testes locais registrados, todos OK, nenhum código fora de 0/2
+nas execuções do script.**
 
-**Rodada da 14ª correção (2026-12-31, bordas do script: --proprio '--algo' na forma mandada com quoting e item reservado na forma igual, log symlink/hardlink para superficies/config/monitorado/base sem corromper, log/monitorado/superficies FIFO sem pendurar, monitorado enorme, duplicado e autorreferência por hardlink, base symlink/hardlink sem quebrar link nem inode, pendente symlink pendurado, proxy do ambiente ignorado com token rejeitado mascarado): 36 execuções locais registradas**, saída real do script:
+**Rodada da 14ª correção (2026-12-31, bordas do script: --proprio '--algo' na forma mandada com
+quoting e item reservado na forma igual, log symlink/hardlink para
+superficies/config/monitorado/base sem corromper, log/monitorado/superficies FIFO sem pendurar,
+monitorado enorme, duplicado e autorreferência por hardlink, base symlink/hardlink sem quebrar link
+nem inode, pendente symlink pendurado, proxy do ambiente ignorado com token rejeitado mascarado): 36
+execuções locais registradas**, saída real do script:
 
 ```text
 1 coleta inicial: codigo=2 saida='NOVIDADE reason=new_item item="file:a.md"\nNOVIDADE reason=new_item item="file:b.md"' stderr=''
@@ -220,7 +438,12 @@ correção, com o seu conjunto de casos.
 TOTAL 36 execucoes
 ```
 
-**Rodada da 13ª correção (2026-12-31, agendamento campo a campo nos docs; script com tokens neutros de saída/log, token no caminho rejeitado e mascarado sem baixar, autorreferência por symlink via realpath, parâmetro repetido/chave JSON duplicada como FALHA, fuso IANA sem barra sem tzdata, confirmar sem pendente com retorno fechado e comando literal com quoting executado em shell POSIX com caminho contendo espaço, aspas simples e duplas, $, ; e quebra de linha, inclusive `--proprio` com quebra de linha): 32 execuções locais registradas**, saída real do script:
+**Rodada da 13ª correção (2026-12-31, agendamento campo a campo nos docs; script com tokens neutros
+de saída/log, token no caminho rejeitado e mascarado sem baixar, autorreferência por symlink via
+realpath, parâmetro repetido/chave JSON duplicada como FALHA, fuso IANA sem barra sem tzdata,
+confirmar sem pendente com retorno fechado e comando literal com quoting executado em shell POSIX
+com caminho contendo espaço, aspas simples e duplas, $, ; e quebra de linha, inclusive `--proprio`
+com quebra de linha): 32 execuções locais registradas**, saída real do script:
 
 ```text
 1 coleta inicial: codigo=2 saida='NOVIDADE reason=new_item item="file:a.md"\nNOVIDADE reason=new_item item="file:b.md"' stderr=''
@@ -258,7 +481,10 @@ TOTAL 36 execucoes
 TOTAL 32 execucoes
 ```
 
-**Rodada da 12ª correção (2026-12-31, destinos derivados/autorreferência/sem-tzdata: log igual ao pendente derivado, monitorado igual a base/log, duplicado resolvido, config dentro da trava, fuso válido sem tzdata simulado com PYTHONTZPATH inexistente): 14 execuções locais registradas**, saída real do script:
+**Rodada da 12ª correção (2026-12-31, destinos derivados/autorreferência/sem-tzdata: log igual ao
+pendente derivado, monitorado igual a base/log, duplicado resolvido, config dentro da trava, fuso
+válido sem tzdata simulado com PYTHONTZPATH inexistente): 14 execuções locais registradas**, saída
+real do script:
 
 ```text
 1 coleta inicial: codigo=2 saida='NOVIDADE novo item monitorado: arquivo:a.md | NOVIDADE novo item monitorado: arquivo:b.md'
@@ -278,7 +504,10 @@ TOTAL 32 execucoes
 log: carimbo America/Sao_Paulo com -03:00 com tzdata; sem tzdata, fuso=America/Sao_Paulo-sem-tzdata sem deslocamento e código 0; nenhum código fora de 0/2
 ```
 
-**Rodada da 11ª correção (2026-12-31, comando literal paramétrico com os cinco destinos --superficies/--base/--raiz-estado/--log/--fuso executado como escrito no README, placeholders substituídos por caminhos absolutos; restabelecimento com sucesso apaga o pendente antigo): 11 execuções locais registradas**, saída real do script:
+**Rodada da 11ª correção (2026-12-31, comando literal paramétrico com os cinco destinos
+--superficies/--base/--raiz-estado/--log/--fuso executado como escrito no README, placeholders
+substituídos por caminhos absolutos; restabelecimento com sucesso apaga o pendente antigo): 11
+execuções locais registradas**, saída real do script:
 
 ```text
 1. literal cinco parametros primeira coleta: codigo=2 saida='NOVIDADE novo item monitorado: arquivo:a.md\nNOVIDADE novo item monitorado: arquivo:b.md'
@@ -295,7 +524,8 @@ log: carimbo America/Sao_Paulo com -03:00 com tzdata; sem tzdata, fuso=America/S
 log silencioso: 11 linhas, carimbo no fuso aprovado ou sem deslocamento rotulado fuso=não-informado/sem-fuso; nenhum UTC inventado
 ```
 
-**Rodada da 9ª correção (2026-12-31, ramo sem fuso governante: config fuso="não informado" literal, log sem deslocamento, nunca UTC): 11 execuções locais registradas**, saída real do script:
+**Rodada da 9ª correção (2026-12-31, ramo sem fuso governante: config fuso="não informado" literal,
+log sem deslocamento, nunca UTC): 11 execuções locais registradas**, saída real do script:
 
 ```text
 1. sentinel primeira coleta item novo: codigo=2 saida='NOVIDADE novo item monitorado: arquivo:a.md\nNOVIDADE novo item monitorado: arquivo:b.md'
@@ -312,7 +542,11 @@ log silencioso: 11 linhas, carimbo no fuso aprovado ou sem deslocamento rotulado
 log silencioso: 11 linhas, 8 com fuso=não-informado e carimbo sem deslocamento, 1 fuso=Nao/Existe sem deslocamento, 1 fuso=sem-fuso sem deslocamento, 1 fuso=America/Sao_Paulo com -03:00; nenhum UTC nem +00:00 no log
 ```
 
-**Rodada da 8ª correção (2026-12-31, script atual desta versão: segredo em query/fragmento rejeitado e mascarado, config/superficies vazio/incompleto como FALHA, primeira execução fechando em SEM_NOVIDADE literal): 15 execuções locais registradas**, saída real do script, token mascarado, log bruto da rodada (2 disparos sem destino de log extraível — config vazio e nenhum parâmetro — não geram linha de log, como declarado no script; os outros 13 geram):
+**Rodada da 8ª correção (2026-12-31, script atual desta versão: segredo em query/fragmento rejeitado
+e mascarado, config/superficies vazio/incompleto como FALHA, primeira execução fechando em
+SEM_NOVIDADE literal): 15 execuções locais registradas**, saída real do script, token mascarado, log
+bruto da rodada (2 disparos sem destino de log extraível — config vazio e nenhum parâmetro — não
+geram linha de log, como declarado no script; os outros 13 geram):
 
 ```text
 1. primeira coleta item novo: codigo=2 saida='NOVIDADE novo item monitorado: arquivo:a.md\nNOVIDADE novo item monitorado: arquivo:b.md'
@@ -333,7 +567,9 @@ log silencioso: 11 linhas, 8 com fuso=não-informado e carimbo sem deslocamento,
 log silencioso: 13 linhas, nenhum segredo em base/pendente/log
 ```
 
-**Rodada da 7ª correção (2026-12-31, base pendente/confirmação, restabelecimento só do próprio, log de todo disparo, fuso, trava, token mascarado): 14 execuções locais registradas**, log bruto da rodada:
+**Rodada da 7ª correção (2026-12-31, base pendente/confirmação, restabelecimento só do próprio, log
+de todo disparo, fuso, trava, token mascarado): 14 execuções locais registradas**, log bruto da
+rodada:
 
 ```text
 1. coleta item novo: codigo=2 saida='NOVIDADE novo item monitorado: arquivo:frentes/x/ESTADO.md\nNOVIDADE novo item monitorado: arquivo:outro.md'
@@ -404,43 +640,303 @@ The counts below are **distinct, labeled rounds** — they do not add up
 and do not contradict each other: each round exercised the script
 version of its fix, with its own case set.
 
-**26th-fix round (2026-12-31, enumerated in the real form: credentials by inverted composition — separators outside the list `# @ ! , ; % ? * & $ ^ | ( ) [ ] { } < >` in a filename (20), an extension before the secret, a secret in the middle with a known extension, a short secret as the final extension, an unknown extension, `secret.md.`, `api-key#`, a path component, and the file key (8), valueless `password.txt`/`secret.md` and `author.nota.txt` preserved, declared overmasking, and a distinct key by hash (5); a space in loose text the same as a key — `password <phrase>`, `secret.txt <phrase>`, `api-key`, `token`, a lone name with the value on the next line, a lone name with extension, and a homoglyph (7), `author Maria` preserved and a quoted item not overmasking `detail=` (2); Σ and the complete table — initial Σ, Σ in the middle, lunate sigma, eta, beta, Cyrillic ve/ka, and Σ in a filename (8); XML with a colon in any position — initial, two colons, attribute, namespaced attribute, unclosed, an ordinary tag preserved, and URL rejection (7); a sensitive name longer than 80 characters in text and quoted (4); a URL with a separator outside the list — fragment/query after `password` masking and rejecting, a `#` component, and `author` preserved (5); the `dir_fd`/Windows limit — unsupported exits with a declared FAILURE and supported passes (2); the docstring with the final-baseline no-writing branch (1); a real subprocess flow with a `password#<secret>.txt` file collecting, confirming, a masked baseline with hash, pending file, own-item re-establishment, and a log with no secret (6); URL `--proprio` on a local server — collection, confirmation, news, and re-establishment of the own URL (4): 79/79 recorded local tests**, output checked by the executor, plus the 25th-round regression 52/52; the round's PT+EN mechanical sweep: 0 errors (PT edges 4/4 byte-identical by hash, EXECUTANDO outbox 3/3 identical to OUTBOX, invite once only in each README footer). No cold retest by the executor and no final ready.
+**26th-fix round (2026-12-31, enumerated in the real form: credentials by inverted composition —
+separators outside the list `# @ ! , ; % ? * & $ ^ | ( ) [ ] { } < >` in a filename (20), an
+extension before the secret, a secret in the middle with a known extension, a short secret as the
+final extension, an unknown extension, `secret.md.`, `api-key#`, a path component, and the file key
+(8), valueless `password.txt`/`secret.md` and `author.nota.txt` preserved, declared overmasking, and
+a distinct key by hash (5); a space in loose text the same as a key — `password <phrase>`,
+`secret.txt <phrase>`, `api-key`, `token`, a lone name with the value on the next line, a lone name
+with extension, and a homoglyph (7), `author Maria` preserved and a quoted item not overmasking
+`detail=` (2); Σ and the complete table — initial Σ, Σ in the middle, lunate sigma, eta, beta,
+Cyrillic ve/ka, and Σ in a filename (8); XML with a colon in any position — initial, two colons,
+attribute, namespaced attribute, unclosed, an ordinary tag preserved, and URL rejection (7); a
+sensitive name longer than 80 characters in text and quoted (4); a URL with a separator outside the
+list — fragment/query after `password` masking and rejecting, a `#` component, and `author`
+preserved (5); the `dir_fd`/Windows limit — unsupported exits with a declared FAILURE and supported
+passes (2); the docstring with the final-baseline no-writing branch (1); a real subprocess flow with
+a `password#<secret>.txt` file collecting, confirming, a masked baseline with hash, pending file,
+own-item re-establishment, and a log with no secret (6); URL `--proprio` on a local server —
+collection, confirmation, news, and re-establishment of the own URL (4): 79/79 recorded local
+tests**, output checked by the executor, plus the 25th-round regression 52/52; the round's PT+EN
+mechanical sweep: 0 errors (PT edges 4/4 byte-identical by hash, EXECUTANDO outbox 3/3 identical to
+OUTBOX, invite once only in each README footer). No cold retest by the executor and no final ready.
 
-**25th-fix round (2026-12-31, enumerated in the real form: credentials — uppercase homoglyphs in text, URL, and filename and uppercase Greek (9), XML namespaces in tags, a sensitive prefix, attributes on ordinary and namespaced tags, unclosed, and URL rejection (8), `password.<secret>`/`secret.<secret>`/path-component/`api.key.` files with `password.txt` and `author.nota.txt` preserved, URL masking and rejection, and a hash-distinct key (8), value after one and after several blank lines, the first-non-empty-only limit, and the following line with a value preserved (4); pending file with complete keys and rejection without `atual`, without `removidos`, and with an extra key (4); docstring reason codes 51 named + `unexpected_error` = 52 (1); case proof running under simulated darwin and win32 (2); invented name without tzdata labelled as the limit (1); lock acquired through a temporary folder and no-replace rename, renewal on a swapped path failing with no effect on the victim, release not removing the victim, occupied acquisition with no effect, and pending removal without the lock refused (5); slow-redirect URL as a deadline FAILURE within the limit and a fast redirect ok on a local server (2); the exchange window with the temporary file holding the old content (1); the real subprocess flow with a `password.<secret>` file collecting, confirming, a masked baseline with hash, a pending file created and removed on restore under the lock, and a secret-free log (6): 52/52 local tests recorded**, output checked by the executor; the round's PT+EN mechanical sweep: 0 errors. No cold retest by the executor and no final ready.
+**25th-fix round (2026-12-31, enumerated in the real form: credentials — uppercase homoglyphs in
+text, URL, and filename and uppercase Greek (9), XML namespaces in tags, a sensitive prefix,
+attributes on ordinary and namespaced tags, unclosed, and URL rejection (8),
+`password.<secret>`/`secret.<secret>`/path-component/`api.key.` files with `password.txt` and
+`author.nota.txt` preserved, URL masking and rejection, and a hash-distinct key (8), value after one
+and after several blank lines, the first-non-empty-only limit, and the following line with a value
+preserved (4); pending file with complete keys and rejection without `atual`, without `removidos`,
+and with an extra key (4); docstring reason codes 51 named + `unexpected_error` = 52 (1); case proof
+running under simulated darwin and win32 (2); invented name without tzdata labelled as the limit
+(1); lock acquired through a temporary folder and no-replace rename, renewal on a swapped path
+failing with no effect on the victim, release not removing the victim, occupied acquisition with no
+effect, and pending removal without the lock refused (5); slow-redirect URL as a deadline FAILURE
+within the limit and a fast redirect ok on a local server (2); the exchange window with the
+temporary file holding the old content (1); the real subprocess flow with a `password.<secret>` file
+collecting, confirming, a masked baseline with hash, a pending file created and removed on restore
+under the lock, and a secret-free log (6): 52/52 local tests recorded**, output checked by the
+executor; the round's PT+EN mechanical sweep: 0 errors. No cold retest by the executor and no final
+ready.
 
-**24th-fix round (2026-12-31, enumerated in the real form: credentials — HTML entity in an unquoted name in text and URL pairs, named/escape/fullwidth separators, XML content/attribute/unclosed, next-line unindented value, leetspeak and homoglyph, secret-bearing filename, author/monkey/passaporte and next-line-with-value preservation, entity/XML/leetspeak URL rejection, and a stable distinct hash-masked file key (25); parent/race — prohibited parent not created in writes or log, legitimate new parent, existing-target swap preserving mode, hardlink on the same inode, legitimate log, simulated non-Linux fail-closed containment without /proc, counted bounded scandir, lock acquired/released, and lost ownership writing no baseline (12); real subprocess flow with a monitored secret-bearing filename — collection, confirmation, baseline/log with no secret and a hash-masked key, silence, own-item restore, and an expired dispatch deadline (8): 45/45 recorded local tests**, output checked by the executor; PT+EN mechanical sweep (identical outbox canon 6/6 with reservation/token/version recheck before rename and after a 15-minute resume, DST and 48 slug in governing files/method/templates, partial path code span 0, invite once only in each README footer and 0 in the evidence, A1–A11+B1–B18 block in both READMEs, reason 52, sanitization with no e-mail/CPF, PT/EN semantic parity of the round's terms): 0 errors. No cold retest by the executor and no final ready: a separate auditor and a new cold agent come next.
+**24th-fix round (2026-12-31, enumerated in the real form: credentials — HTML entity in an unquoted
+name in text and URL pairs, named/escape/fullwidth separators, XML content/attribute/unclosed,
+next-line unindented value, leetspeak and homoglyph, secret-bearing filename,
+author/monkey/passaporte and next-line-with-value preservation, entity/XML/leetspeak URL rejection,
+and a stable distinct hash-masked file key (25); parent/race — prohibited parent not created in
+writes or log, legitimate new parent, existing-target swap preserving mode, hardlink on the same
+inode, legitimate log, simulated non-Linux fail-closed containment without /proc, counted bounded
+scandir, lock acquired/released, and lost ownership writing no baseline (12); real subprocess flow
+with a monitored secret-bearing filename — collection, confirmation, baseline/log with no secret and
+a hash-masked key, silence, own-item restore, and an expired dispatch deadline (8): 45/45 recorded
+local tests**, output checked by the executor; PT+EN mechanical sweep (identical outbox canon 6/6
+with reservation/token/version recheck before rename and after a 15-minute resume, DST and 48 slug
+in governing files/method/templates, partial path code span 0, invite once only in each README
+footer and 0 in the evidence, A1–A11+B1–B18 block in both READMEs, reason 52, sanitization with no
+e-mail/CPF, PT/EN semantic parity of the round's terms): 0 errors. No cold retest by the executor
+and no final ready: a separate auditor and a new cold agent come next.
 
-**23rd-fix round (2026-12-31, enumerated in the real form: credentials — accented Unicode name whole phrase, JSON with unicode escape in the name, JSON key with space inside the quotes, double-percent separator, short Basic, loose lowercase Basic user:password, passphrase/pass/secretkey in text and URL rejecting and masking, access_token=/secret= whole phrase, author/monkey preserved; log/write parent — FIFO parent without hanging, parent symlink into the lock creating no file, parent renamed into the lock detected by pinned-fd identity, write with parent symlink into the lock and nonexistent target creating nothing, normal/symlink/hardlink writes, 0 write as declared FAILURE; huge — 10,000 limit before enumerating log protected files, case duplicate in a folder with no proof detected without pairwise comparison, deadline covering file signing; code minors — fresh owner with old directory mtime is not a stale lock, failed pending removal declared without SEM_NOVIDADE; end-to-end collection NOVIDADE code 2 → BASE_CONFIRMADA code 0 → SEM_NOVIDADE code 0 with log lines for all three): 40/40 executor cases in the real form + PT+EN rendering sweep (orphan table row, escape outside code span in a cell, command in code span) with no error besides the placeholder-name mention in the guide closed list. No cold retest by the executor and no final ready: a separate auditor and a new cold agent come next.**
+**23rd-fix round (2026-12-31, enumerated in the real form: credentials — accented Unicode name whole
+phrase, JSON with unicode escape in the name, JSON key with space inside the quotes, double-percent
+separator, short Basic, loose lowercase Basic user:password, passphrase/pass/secretkey in text and
+URL rejecting and masking, access_token=/secret= whole phrase, author/monkey preserved; log/write
+parent — FIFO parent without hanging, parent symlink into the lock creating no file, parent renamed
+into the lock detected by pinned-fd identity, write with parent symlink into the lock and
+nonexistent target creating nothing, normal/symlink/hardlink writes, 0 write as declared FAILURE;
+huge — 10,000 limit before enumerating log protected files, case duplicate in a folder with no proof
+detected without pairwise comparison, deadline covering file signing; code minors — fresh owner with
+old directory mtime is not a stale lock, failed pending removal declared without SEM_NOVIDADE;
+end-to-end collection NOVIDADE code 2 → BASE_CONFIRMADA code 0 → SEM_NOVIDADE code 0 with log lines
+for all three): 40/40 executor cases in the real form + PT+EN rendering sweep (orphan table row,
+escape outside code span in a cell, command in code span) with no error besides the placeholder-name
+mention in the guide closed list. No cold retest by the executor and no final ready: a separate
+auditor and a new cold agent come next.**
 
-**22nd-fix round (2026-12-31, enumerated in the real form: credentials — WWW-Authenticate Digest, Proxy-Authenticate Basic, JSON password, JSON Authorization Basic, single-quoted password, password= phrase, indented folded header, percent Authorization, percent password=, fully percent-encoded with %3D, %3A, authenticate, authentication JSON, senha= phrase, Cookie, bare Basic, author/monkey and basic prose preserved (18); log — parent symlink into the lock refused without creating a file inside it and short write completing the line (2); huge surfaces — 10,000 limit refusing 10,001 and accepting 10,000, linear duplicates over 3,000 files, hardlink duplicate, expired total deadline for file+URL (5); relative config through a symlink resolving in the real folder (1); lock with future mtime alive as lock_held, never stolen (1); outbox simulated on disk — provisional key derived from the token as 64 hex, provisional seven-line owner with versao_esperada=0, multiple abandoned reservations in oldest-to-newest order, lock that came back alive restored (4); slug ß/ø/ł transliterated and symbol fallback (2); reason enumerated 52=52 (1); rendering sweep of cells/angles/commands (1); reservation-source canon identical PT 6/6 and EN (2): 37/37 local tests recorded**, output checked by the executor; PT+EN mechanical sweep (identical edges in the 4 files, placeholders 66 = guide list, invite once in each README footer, sanitization with no e-mail/CPF, cells with no unescaped pipe, `automacao-<posição>` in code span, index command in a fenced block): 0 errors. No cold retest by the executor and no final ready: a separate auditor and a new cold agent come next.
+**22nd-fix round (2026-12-31, enumerated in the real form: credentials — WWW-Authenticate Digest,
+Proxy-Authenticate Basic, JSON password, JSON Authorization Basic, single-quoted password, password=
+phrase, indented folded header, percent Authorization, percent password=, fully percent-encoded with
+%3D, %3A, authenticate, authentication JSON, senha= phrase, Cookie, bare Basic, author/monkey and
+basic prose preserved (18); log — parent symlink into the lock refused without creating a file
+inside it and short write completing the line (2); huge surfaces — 10,000 limit refusing 10,001 and
+accepting 10,000, linear duplicates over 3,000 files, hardlink duplicate, expired total deadline for
+file+URL (5); relative config through a symlink resolving in the real folder (1); lock with future
+mtime alive as lock_held, never stolen (1); outbox simulated on disk — provisional key derived from
+the token as 64 hex, provisional seven-line owner with versao_esperada=0, multiple abandoned
+reservations in oldest-to-newest order, lock that came back alive restored (4); slug ß/ø/ł
+transliterated and symbol fallback (2); reason enumerated 52=52 (1); rendering sweep of
+cells/angles/commands (1); reservation-source canon identical PT 6/6 and EN (2): 37/37 local tests
+recorded**, output checked by the executor; PT+EN mechanical sweep (identical edges in the 4 files,
+placeholders 66 = guide list, invite once in each README footer, sanitization with no e-mail/CPF,
+cells with no unescaped pipe, `automacao-<posição>` in code span, index command in a fenced block):
+0 errors. No cold retest by the executor and no final ready: a separate auditor and a new cold agent
+come next.
 
-**21st-fix round (2026-12-31, enumerated in the real form: credentials — Digest/Hawk/AWS4 with name=value parameters, Proxy-Authorization, Cookie, Set-Cookie, X-Api-Key, WWW-Authenticate, password: and senha: whole phrase, loose Digest, Authorization=, author/monkey preserved and next line preserved (15); log — check→open race with a planted hardlink refused with no line in the protected file, dangling symlink with a hardlink target refused likewise, legitimate log writing (5); FIFO — JSON/signature/log/owner possession/renewal never blocking and refusing, release with a FIFO owner removing nothing (9); initial owner — exists with token, hardlink planted in the acquisition race failing without truncating the protected file and with no token, renewing a hardlink-swapped owner refused, releasing a swapped owner removing nothing, releasing one's own removing it (8); atomic write — symlink to a protected file and into the lock refused untouched, legitimate symlink writing the target (5); double crash simulated on disk — current lock in trava/, abandoned reservation in reserva-anterior/, own new lock, third recoverer with the named path reserva-anterior/reserva-anterior/trava/ and the second's lock preserved, seven-line owner in order (6); plus the whole 20th-fix round re-run as regression (71/71): 50/50 recorded local tests**, output checked by the executor; cold retest and separate audit pending, no final ready.
+**21st-fix round (2026-12-31, enumerated in the real form: credentials — Digest/Hawk/AWS4 with
+name=value parameters, Proxy-Authorization, Cookie, Set-Cookie, X-Api-Key, WWW-Authenticate,
+password: and senha: whole phrase, loose Digest, Authorization=, author/monkey preserved and next
+line preserved (15); log — check→open race with a planted hardlink refused with no line in the
+protected file, dangling symlink with a hardlink target refused likewise, legitimate log writing
+(5); FIFO — JSON/signature/log/owner possession/renewal never blocking and refusing, release with a
+FIFO owner removing nothing (9); initial owner — exists with token, hardlink planted in the
+acquisition race failing without truncating the protected file and with no token, renewing a
+hardlink-swapped owner refused, releasing a swapped owner removing nothing, releasing one's own
+removing it (8); atomic write — symlink to a protected file and into the lock refused untouched,
+legitimate symlink writing the target (5); double crash simulated on disk — current lock in trava/,
+abandoned reservation in reserva-anterior/, own new lock, third recoverer with the named path
+reserva-anterior/reserva-anterior/trava/ and the second's lock preserved, seven-line owner in order
+(6); plus the whole 20th-fix round re-run as regression (71/71): 50/50 recorded local tests**,
+output checked by the executor; cold retest and separate audit pending, no final ready.
 
-**20th-fix round (2026-12-31, enumerated: credentials — oauth2 segment/key/URL mask/text/oauth2= (5), nested JWT in next/redirect/state/return_to/x rejected and masked (10), JWT in fragment, encoded fragment and double encoding (3), Authorization Basic/Token/Bearer/Digest/Negotiate/no scheme and quoted Bearer and loose Token masking the value (9), %6f%61uth in path/key/text/%6f%61uth= and oauth%32 decoded before checking (5), senha/senhas/clave/contraseña/contrasena/passwort/parola/palavra-passe/mot-de-passe as = and key (18), senha in path, author and monkey not sensitive (3); Unicode — NFC≠NFD, same NFC/NFD destination nonexistent and existing, NFD containment in an NFC folder, legitimate outside, duplicated NFC/NFD surfaces, NFD log × NFC monitored file (7); lock/log/write — owner with token, renewing one's own, renewing someone else's refused with their owner intact, someone else's lock not removed on release (5), log through a symlink writing the target with the link preserved and 20 whole lines without interleaving (3), atomic write preserving symlink and hardlink on the same inode (2), own-only restore failing with own_not_absorbed and no external_not_absorbed (1): 71/71 recorded local tests**, output checked by the executor; cold retest and separate audit pending, no final ready.
+**20th-fix round (2026-12-31, enumerated: credentials — oauth2 segment/key/URL mask/text/oauth2=
+(5), nested JWT in next/redirect/state/return_to/x rejected and masked (10), JWT in fragment,
+encoded fragment and double encoding (3), Authorization Basic/Token/Bearer/Digest/Negotiate/no
+scheme and quoted Bearer and loose Token masking the value (9), %6f%61uth in
+path/key/text/%6f%61uth= and oauth%32 decoded before checking (5),
+senha/senhas/clave/contraseña/contrasena/passwort/parola/palavra-passe/mot-de-passe as = and key
+(18), senha in path, author and monkey not sensitive (3); Unicode — NFC≠NFD, same NFC/NFD
+destination nonexistent and existing, NFD containment in an NFC folder, legitimate outside,
+duplicated NFC/NFD surfaces, NFD log × NFC monitored file (7); lock/log/write — owner with token,
+renewing one's own, renewing someone else's refused with their owner intact, someone else's lock not
+removed on release (5), log through a symlink writing the target with the link preserved and 20
+whole lines without interleaving (3), atomic write preserving symlink and hardlink on the same inode
+(2), own-only restore failing with own_not_absorbed and no external_not_absorbed (1): 71/71 recorded
+local tests**, output checked by the executor; cold retest and separate audit pending, no final
+ready.
 
-**19th-fix round (2026-12-31, enumerated like the previous rounds: narrow case proof — lone straße with no proof and nonexistent A/a same destination, ﬀ ligature with no proof, İ/ı/K with no proof (3 tests), broken symlink Link.md on a real FS distinguishing via absent swapped lstat and simulated casefold with no proof, ASCII a.md proving distinction with A.md distinct from the protected file and simulated casefold A.md=a.md same destination, `_dentro` legitimate sibling with a distinguishing parent false-positive removed (2 tests), exact containment, empty folder with no proof fail-closed; oauth/Bearer — sensitive segment, masking in URL and text, Authorization: Bearer and bare Bearer masking the value, oauth key sensitive; mode — exclusive modes `mode=invalid` in the parser and in the log via CLI code 2, normal confirm; hardlink — monitored hardlink to dono.txt self-reference, baseline/log hardlink same destination (2 tests); executor with no short-circuit — existing protected file with ASCII proof distinct, digits-only folder with no proof same destination; SEM_NOVIDADE/0 regression; log A.md not corrupting protected a.md): 31 recorded local tests, all OK, no code outside 0/2 in script runs. New PT+EN mechanical sweep (table cells vs header, `<...>` outside code spans outside the prompt block, identical enumerations — five cases, technical list 111/111 in 18 occurrences, automation table in step 4/6/edges/PT/EN FAQ with pre-existing slug, identical PT edges, outbox/order canon, EN tokens × script, invite 1× in the footer, placeholders 66 = guide list, sanitization): 0 errors.**
+**19th-fix round (2026-12-31, enumerated like the previous rounds: narrow case proof — lone straße
+with no proof and nonexistent A/a same destination, ﬀ ligature with no proof, İ/ı/K with no proof (3
+tests), broken symlink Link.md on a real FS distinguishing via absent swapped lstat and simulated
+casefold with no proof, ASCII a.md proving distinction with A.md distinct from the protected file
+and simulated casefold A.md=a.md same destination, `_dentro` legitimate sibling with a
+distinguishing parent false-positive removed (2 tests), exact containment, empty folder with no
+proof fail-closed; oauth/Bearer — sensitive segment, masking in URL and text, Authorization: Bearer
+and bare Bearer masking the value, oauth key sensitive; mode — exclusive modes `mode=invalid` in the
+parser and in the log via CLI code 2, normal confirm; hardlink — monitored hardlink to dono.txt
+self-reference, baseline/log hardlink same destination (2 tests); executor with no short-circuit —
+existing protected file with ASCII proof distinct, digits-only folder with no proof same
+destination; SEM_NOVIDADE/0 regression; log A.md not corrupting protected a.md): 31 recorded local
+tests, all OK, no code outside 0/2 in script runs. New PT+EN mechanical sweep (table cells vs
+header, `<...>` outside code spans outside the prompt block, identical enumerations — five cases,
+technical list 111/111 in 18 occurrences, automation table in step 4/6/edges/PT/EN FAQ with
+pre-existing slug, identical PT edges, outbox/order canon, EN tokens × script, invite 1× in the
+footer, placeholders 66 = guide list, sanitization): 0 errors.**
 
-**18th-fix round (2026-12-31, case fail-closed: a real case-sensitive folder proves it from a lettered internal entry and keeps a case-swapped nonexistent destination distinct, coexisting A.md/a.md distinct, an empty digits-only folder indeterminable with a nonexistent destination differing only in case counting as the same destination, the real root with lettered entries proving distinction, a declared simulated case-insensitive folder with no proof, lock containment differing only in case in an empty folder, a log differing only in case from a nonexistent monitored file in an empty folder rejected without creating a file; auth as a strong name: `/auth/<value>` and `/authorization/<value>` sensitive, `/code/<value>` and `/author/<value>` not, masking in URL and loose text without leaking the value; R2: log with no --superficies/--base/--raiz-estado, with no superficies/root, a relative item with no root, and an incomplete config with no base/superficies/root, all code 2 with `log_protected_unenumerable` and no line written; outbox: exclusive-creation reservation failing on the second attempt and the lock renamed inside the reservation with a readable owner, simulated; silence SEM_NOVIDADE/0 regression): 23 recorded local tests, all OK, no code outside 0/2 in script runs. New mechanical sweep (table cells vs header, `<...>` outside code spans by paragraph, identical enumerations — five cases, technical list 111/111, automation table in step 4/6/edges/PT/EN FAQ, identical PT edges —, invite 1× in the footer, placeholders 66 = guide list, sanitization): 0 errors.**
+**18th-fix round (2026-12-31, case fail-closed: a real case-sensitive folder proves it from a
+lettered internal entry and keeps a case-swapped nonexistent destination distinct, coexisting
+A.md/a.md distinct, an empty digits-only folder indeterminable with a nonexistent destination
+differing only in case counting as the same destination, the real root with lettered entries proving
+distinction, a declared simulated case-insensitive folder with no proof, lock containment differing
+only in case in an empty folder, a log differing only in case from a nonexistent monitored file in
+an empty folder rejected without creating a file; auth as a strong name: `/auth/<value>` and
+`/authorization/<value>` sensitive, `/code/<value>` and `/author/<value>` not, masking in URL and
+loose text without leaking the value; R2: log with no --superficies/--base/--raiz-estado, with no
+superficies/root, a relative item with no root, and an incomplete config with no
+base/superficies/root, all code 2 with `log_protected_unenumerable` and no line written; outbox:
+exclusive-creation reservation failing on the second attempt and the lock renamed inside the
+reservation with a readable owner, simulated; silence SEM_NOVIDADE/0 regression): 23 recorded local
+tests, all OK, no code outside 0/2 in script runs. New mechanical sweep (table cells vs header,
+`<...>` outside code spans by paragraph, identical enumerations — five cases, technical list
+111/111, automation table in step 4/6/edges/PT/EN FAQ, identical PT edges —, invite 1× in the
+footer, placeholders 66 = guide list, sanitization): 0 errors.**
 
-**17th-fix round (2026-12-31, log validated before any effect: log=monitored file in collection and confirmation writing no pending/baseline with monitored/baseline/pending intact, unreadable superficies with no pending file and no log line; duplicate key in baseline and pending file with a normal log line and files intact, duplicate in superficies with no line; mode= from the parser with --proprio=--confirmar-base in restore recording mode=restore, never mode=confirm; case: a case-sensitive folder keeps A.md/a.md distinct and, with a simulated case-insensitive folder, a not-yet-existing destination differing only in case counts as the protected file; silence SEM_NOVIDADE and ambiguity-no-line regressions): 12 recorded local tests, all OK. Extended PT+EN mechanical sweep (five-case enumeration identical where cited PT/EN; zero explanatory double-brace literal outside a real placeholder; presumed tone/single attribution in IDENTITY; unconditional "nenhuma adicional/no additional exception" PT/EN; escaping with the backslash form; broken sentence with lowercase after a period; case including Linux in PT/EN edges): 0 errors.**
+**17th-fix round (2026-12-31, log validated before any effect: log=monitored file in collection and
+confirmation writing no pending/baseline with monitored/baseline/pending intact, unreadable
+superficies with no pending file and no log line; duplicate key in baseline and pending file with a
+normal log line and files intact, duplicate in superficies with no line; mode= from the parser with
+--proprio=--confirmar-base in restore recording mode=restore, never mode=confirm; case: a
+case-sensitive folder keeps A.md/a.md distinct and, with a simulated case-insensitive folder, a
+not-yet-existing destination differing only in case counts as the protected file; silence
+SEM_NOVIDADE and ambiguity-no-line regressions): 12 recorded local tests, all OK. Extended PT+EN
+mechanical sweep (five-case enumeration identical where cited PT/EN; zero explanatory double-brace
+literal outside a real placeholder; presumed tone/single attribution in IDENTITY; unconditional
+"nenhuma adicional/no additional exception" PT/EN; escaping with the backslash form; broken sentence
+with lowercase after a period; case including Linux in PT/EN edges): 0 errors.**
 
-**16th-fix round (2026-12-31, invocation-ambiguity fail-closed: every repeated parameter — superficies, base, raiz-estado, log in both orders, fuso, config, flag, equals form —, every duplicate config key — superficies, base, raiz_estado, log, fuso, unknown —, config+parameter combinations, unknown argument, positional, and missing value, always with the log pointing at the second occurrence's protected file: no line written to any destination, protected file intact, output with FALHA reason=log_protected_unenumerable together with the original failure; --log without a value never falls back to the config log; invalid timezone with = and with quotes/line break escaped as %XX in the log's tz= label; pending-write failure in confirmation and restore with FALHA reason=pending_write_failed on output): 30 recorded local tests, all OK. Updated adversarial mechanical sweep (template placeholders extracted under every grammar = the guide's closed list, 66 = 66 in both directions; unconditional "no additional/none declared" across line breaks; backup-before-tables order in the PT/EN prompt, guide, and method; nested placeholder; IDENTITY residue): 0 errors.**
+**16th-fix round (2026-12-31, invocation-ambiguity fail-closed: every repeated parameter —
+superficies, base, raiz-estado, log in both orders, fuso, config, flag, equals form —, every
+duplicate config key — superficies, base, raiz_estado, log, fuso, unknown —, config+parameter
+combinations, unknown argument, positional, and missing value, always with the log pointing at the
+second occurrence's protected file: no line written to any destination, protected file intact,
+output with FALHA reason=log_protected_unenumerable together with the original failure; --log
+without a value never falls back to the config log; invalid timezone with = and with quotes/line
+break escaped as %XX in the log's tz= label; pending-write failure in confirmation and restore with
+FALHA reason=pending_write_failed on output): 30 recorded local tests, all OK. Updated adversarial
+mechanical sweep (template placeholders extracted under every grammar = the guide's closed list, 66
+= 66 in both directions; unconditional "no additional/none declared" across line breaks;
+backup-before-tables order in the PT/EN prompt, guide, and method; nested placeholder; IDENTITY
+residue): 0 errors.**
 
-**15th-fix round (2026-12-31, protection composition: unreadable superficies in the auditor's 4 variants — broken JSON, FIFO, over 10,000,000 bytes, "arquivos" not a list/non-text item — with a log symlink to a monitored file neither corrupting it nor writing a line (FALHA reason=log_protected_unenumerable); log symlinks to pending/script/config/superficies/baseline/monitored file and log=owner inside the lock rejected intact; log hardlink to a monitored file rejected and a case alias on a case-sensitive system treated as a distinct file; incomplete/empty config with parameters completing it = FALHA incomplete_destinations; baseline/superficies/log/config pointing at the script itself by path, symlink, and hardlink = FALHA with the script intact; `--proprio '--confirmar-base=<value>'` accepted in the space form and exact '--confirmar-base' = missing_value; reverted news confirmed with no extra confirmation (SEM_NOVIDADE, pending removed); proxy proved by intercepting the built opener with ProxyHandler({}) and empty proxies, no network; lock released joining the heartbeat thread, owner file does not resurrect): 35 recorded local tests, all OK, no code other than 0/2 in script runs.**
+**15th-fix round (2026-12-31, protection composition: unreadable superficies in the auditor's 4
+variants — broken JSON, FIFO, over 10,000,000 bytes, "arquivos" not a list/non-text item — with a
+log symlink to a monitored file neither corrupting it nor writing a line (FALHA
+reason=log_protected_unenumerable); log symlinks to
+pending/script/config/superficies/baseline/monitored file and log=owner inside the lock rejected
+intact; log hardlink to a monitored file rejected and a case alias on a case-sensitive system
+treated as a distinct file; incomplete/empty config with parameters completing it = FALHA
+incomplete_destinations; baseline/superficies/log/config pointing at the script itself by path,
+symlink, and hardlink = FALHA with the script intact; `--proprio '--confirmar-base=<value>'`
+accepted in the space form and exact '--confirmar-base' = missing_value; reverted news confirmed
+with no extra confirmation (SEM_NOVIDADE, pending removed); proxy proved by intercepting the built
+opener with ProxyHandler({}) and empty proxies, no network; lock released joining the heartbeat
+thread, owner file does not resurrect): 35 recorded local tests, all OK, no code other than 0/2 in
+script runs.**
 
-**14th-fix round (2026-12-31, script edges: --proprio '--algo' in the mandated quoted form and a reserved item in the equals form, log symlink/hardlink to surfaces/config/monitored file/baseline without corrupting, log/monitored/surfaces FIFO without hanging, huge monitored file, duplicate and self-reference via hardlink, baseline symlink/hardlink breaking neither link nor inode, dangling pending symlink, environment proxy ignored with a path token rejected masked): 36 recorded local runs** — initial collection/confirm/silence (2/0/0), --algo item new/confirm (2/0), quoted --proprio '--algo' restore (0 BASE_RESTABELECIDA) and silence (0), reserved-name item new/confirm (2/0), --proprio=--confirmar-base restore (0), space form with a reserved token (2 reason=missing_value), restore surfaces/confirm (2/0), log symlink to surfaces/config/monitored/baseline (2 reason=log_self_referential each, target byte-identical), log hardlink to a monitored file (2, untouched), log FIFO (2 reason=log_write_failed, no hang), monitored FIFO (2 reason=not_regular_file), huge monitored file (2 reason=file_too_large), duplicate via hardlink (2 reason=duplicate_resolved_item), monitored hardlink to the baseline (2 reason=self_referential_item), baseline symlink collect/confirm (2/0, link preserved, target updated), baseline hardlink collect/confirm (2/0, other name sees the new baseline), dangling pending symlink collect/confirm (2/0, link preserved, target created), surfaces FIFO (2 reason=not_regular_file, no hang), proxy environment ignored with path token rejected masked (2 reason=url_sensitive_parameter), final restore/confirm/silence (2/0/0). No code other than 0/2, no stderr. The raw PT log above is the round's record.
+**14th-fix round (2026-12-31, script edges: --proprio '--algo' in the mandated quoted form and a
+reserved item in the equals form, log symlink/hardlink to surfaces/config/monitored file/baseline
+without corrupting, log/monitored/surfaces FIFO without hanging, huge monitored file, duplicate and
+self-reference via hardlink, baseline symlink/hardlink breaking neither link nor inode, dangling
+pending symlink, environment proxy ignored with a path token rejected masked): 36 recorded local
+runs** — initial collection/confirm/silence (2/0/0), --algo item new/confirm (2/0), quoted --proprio
+'--algo' restore (0 BASE_RESTABELECIDA) and silence (0), reserved-name item new/confirm (2/0),
+--proprio=--confirmar-base restore (0), space form with a reserved token (2 reason=missing_value),
+restore surfaces/confirm (2/0), log symlink to surfaces/config/monitored/baseline (2
+reason=log_self_referential each, target byte-identical), log hardlink to a monitored file (2,
+untouched), log FIFO (2 reason=log_write_failed, no hang), monitored FIFO (2
+reason=not_regular_file), huge monitored file (2 reason=file_too_large), duplicate via hardlink (2
+reason=duplicate_resolved_item), monitored hardlink to the baseline (2
+reason=self_referential_item), baseline symlink collect/confirm (2/0, link preserved, target
+updated), baseline hardlink collect/confirm (2/0, other name sees the new baseline), dangling
+pending symlink collect/confirm (2/0, link preserved, target created), surfaces FIFO (2
+reason=not_regular_file, no hang), proxy environment ignored with path token rejected masked (2
+reason=url_sensitive_parameter), final restore/confirm/silence (2/0/0). No code other than 0/2, no
+stderr. The raw PT log above is the round's record.
 
-**13th-fix round (2026-12-31, field-by-field schedule truth in the docs; script with neutral output/log tokens, path token rejected and masked without fetching, symlink self-reference via realpath, repeated parameter/duplicate JSON key as FALHA, slashless IANA timezone without tzdata, confirm with no pending file under a closed return, and the literal command with quoting executed in a POSIX shell with a path containing space, single and double quotes, $, ;, and a line break, including `--proprio` with a line break): 32 recorded local runs** — initial collection (2 NOVIDADE reason=new_item), confirm (0 BASE_CONFIRMADA), silence (0 SEM_NOVIDADE), confirm with no pending file and no news (0 SEM_NOVIDADE), confirm with no pending file and news (2 FALHA reason=confirm_no_pending), changed/confirm (2/0), repeated parameter and repeated flag (2 reason=repeated_parameter), --parameter=value form (0), missing value (2 reason=missing_value), five path-token URLs rejected masked with the secret absent from output, log, and pending file (2 reason=url_sensitive_parameter), restore/confirm (0/0), monitored symlink to base (2 reason=self_referential_item), duplicate via symlink (2 reason=duplicate_resolved_item), log symlink to base and coincident destinations via symlink (2 reason=log_self_referential/coincident_destinations, base untouched), EST5EDT/UTC/Factory/America/Sao_Paulo without tzdata (0, `tz=<zone>-no-tzdata` in the log) and Foo without tzdata (2 reason=invalid_timezone), duplicate config key (2 reason=duplicate_json_key), and the quoted literal command collecting/confirming/restoring the own item with a line break/silence (2/0/0 BASE_RESTABELECIDA/0, tz=not-informed, mode=restore in the log, no injected command executed). No code other than 0/2, no stderr.
+**13th-fix round (2026-12-31, field-by-field schedule truth in the docs; script with neutral
+output/log tokens, path token rejected and masked without fetching, symlink self-reference via
+realpath, repeated parameter/duplicate JSON key as FALHA, slashless IANA timezone without tzdata,
+confirm with no pending file under a closed return, and the literal command with quoting executed in
+a POSIX shell with a path containing space, single and double quotes, $, ;, and a line break,
+including `--proprio` with a line break): 32 recorded local runs** — initial collection (2 NOVIDADE
+reason=new_item), confirm (0 BASE_CONFIRMADA), silence (0 SEM_NOVIDADE), confirm with no pending
+file and no news (0 SEM_NOVIDADE), confirm with no pending file and news (2 FALHA
+reason=confirm_no_pending), changed/confirm (2/0), repeated parameter and repeated flag (2
+reason=repeated_parameter), --parameter=value form (0), missing value (2 reason=missing_value), five
+path-token URLs rejected masked with the secret absent from output, log, and pending file (2
+reason=url_sensitive_parameter), restore/confirm (0/0), monitored symlink to base (2
+reason=self_referential_item), duplicate via symlink (2 reason=duplicate_resolved_item), log symlink
+to base and coincident destinations via symlink (2
+reason=log_self_referential/coincident_destinations, base untouched),
+EST5EDT/UTC/Factory/America/Sao_Paulo without tzdata (0, `tz=<zone>-no-tzdata` in the log) and Foo
+without tzdata (2 reason=invalid_timezone), duplicate config key (2 reason=duplicate_json_key), and
+the quoted literal command collecting/confirming/restoring the own item with a line break/silence
+(2/0/0 BASE_RESTABELECIDA/0, tz=not-informed, mode=restore in the log, no injected command
+executed). No code other than 0/2, no stderr.
 
-**12th-fix round (2026-12-31, derived destinations/self-reference/no-tzdata: log equal to the derived pending file, monitored file equal to base/log, resolved duplicate, config inside the lock, valid timezone without tzdata simulated with a nonexistent PYTHONTZPATH): 14 recorded local runs** — initial collection (2), confirm baseline (0), silence (0), log equal to the derived pending file as self-referential-log FALHA (2, nothing written there), monitored base and monitored log as self-referential FALHA (2 each), resolved duplicate a.md/./a.md (2), superficies.json itself monitored as new item (2), confirm (0), final silence (0), invalid timezone with tzdata present (2), valid timezone without tzdata closing on SEM_NOVIDADE (0, log stamped fuso=America/Sao_Paulo-sem-tzdata with no offset), non-IANA-shaped timezone without tzdata (2), config inside the lock (2). No code other than 0/2. The raw PT log above is the round's record.
+**12th-fix round (2026-12-31, derived destinations/self-reference/no-tzdata: log equal to the
+derived pending file, monitored file equal to base/log, resolved duplicate, config inside the lock,
+valid timezone without tzdata simulated with a nonexistent PYTHONTZPATH): 14 recorded local runs** —
+initial collection (2), confirm baseline (0), silence (0), log equal to the derived pending file as
+self-referential-log FALHA (2, nothing written there), monitored base and monitored log as
+self-referential FALHA (2 each), resolved duplicate a.md/./a.md (2), superficies.json itself
+monitored as new item (2), confirm (0), final silence (0), invalid timezone with tzdata present (2),
+valid timezone without tzdata closing on SEM_NOVIDADE (0, log stamped
+fuso=America/Sao_Paulo-sem-tzdata with no offset), non-IANA-shaped timezone without tzdata (2),
+config inside the lock (2). No code other than 0/2. The raw PT log above is the round's record.
 
-**11th-fix round (2026-12-31, the literal parametric command with the five destinations --superficies/--base/--raiz-estado/--log/--fuso executed as written in the README, placeholders replaced by absolute paths; a successful re-establishment deletes the old pending file): 11 recorded local runs** — literal five-parameter first collection (2), confirm baseline (0 BASE_CONFIRMADA), silence (0 SEM_NOVIDADE), change generating the pending file under fuso="não informado" (2), re-establish own item with an external change pending (2, external not absorbed), confirm after the report (0), final silence (0), own change generating the pending file (2), re-establish own item clearing the old pending file (0 BASE_RESTABELECIDA, pending file present before and absent after), silence after re-establishing (0), and the four-parameter command without --fuso — the docs defect — as FALHA code 2 naming the missing fuso. The silent log wrote 11 lines, stamped in the approved timezone or with no offset labeled fuso=não-informado/sem-fuso; no invented UTC. No code other than 0/2.
+**11th-fix round (2026-12-31, the literal parametric command with the five destinations
+--superficies/--base/--raiz-estado/--log/--fuso executed as written in the README, placeholders
+replaced by absolute paths; a successful re-establishment deletes the old pending file): 11 recorded
+local runs** — literal five-parameter first collection (2), confirm baseline (0 BASE_CONFIRMADA),
+silence (0 SEM_NOVIDADE), change generating the pending file under fuso="não informado" (2),
+re-establish own item with an external change pending (2, external not absorbed), confirm after the
+report (0), final silence (0), own change generating the pending file (2), re-establish own item
+clearing the old pending file (0 BASE_RESTABELECIDA, pending file present before and absent after),
+silence after re-establishing (0), and the four-parameter command without --fuso — the docs defect —
+as FALHA code 2 naming the missing fuso. The silent log wrote 11 lines, stamped in the approved
+timezone or with no offset labeled fuso=não-informado/sem-fuso; no invented UTC. No code other than
+0/2.
 
-**9th-fix round (2026-12-31, no-governing-timezone branch: config fuso="não informado" literal, no-offset log, never UTC): 11 recorded local runs** — sentinel first collection new item (2), sentinel repeat not absorbing (2), sentinel confirm provisional baseline (0 BASE_CONFIRMADA), sentinel literal silence (0 SEM_NOVIDADE), sentinel change detected (2), sentinel own-item re-establishment (0 BASE_RESTABELECIDA), sentinel silence after re-establishment (0), invalid timezone parameter beating config (2 FALHA), config without timezone (2), valid IANA timezone silence (0), unknown argument logging the sentinel (2); silent log wrote 11 lines, 8 labeled fuso=não-informado with a no-offset stamp, 1 fuso=Nao/Existe with no offset, 1 fuso=sem-fuso with no offset, 1 fuso=America/Sao_Paulo with -03:00, and no UTC or +00:00 anywhere in the log. The raw PT log above is the round's record.
+**9th-fix round (2026-12-31, no-governing-timezone branch: config fuso="não informado" literal,
+no-offset log, never UTC): 11 recorded local runs** — sentinel first collection new item (2),
+sentinel repeat not absorbing (2), sentinel confirm provisional baseline (0 BASE_CONFIRMADA),
+sentinel literal silence (0 SEM_NOVIDADE), sentinel change detected (2), sentinel own-item
+re-establishment (0 BASE_RESTABELECIDA), sentinel silence after re-establishment (0), invalid
+timezone parameter beating config (2 FALHA), config without timezone (2), valid IANA timezone
+silence (0), unknown argument logging the sentinel (2); silent log wrote 11 lines, 8 labeled
+fuso=não-informado with a no-offset stamp, 1 fuso=Nao/Existe with no offset, 1 fuso=sem-fuso with no
+offset, 1 fuso=America/Sao_Paulo with -03:00, and no UTC or +00:00 anywhere in the log. The raw PT
+log above is the round's record.
 
-**8th-fix round (2026-12-31, this version's current script: query/fragment secrets rejected and masked, empty/incomplete config/superficies as FALHA, first run closing on literal SEM_NOVIDADE): 15 recorded local runs** — first collection new item (2), repeated collection not absorbing (2), confirm provisional baseline (0 BASE_CONFIRMADA), literal silence (0 SEM_NOVIDADE), auth/key/fragment-token URLs rejected masked (2 each, no secret in baseline/pending/log), empty superficies (2), incomplete superficies (2), empty config (2), config without timezone (2), no config or parameters (2), external change (2), confirm after report (0), final literal silence (0); silent log wrote 13 lines (the empty-config and no-parameter dispatches have no extractable log destination, as declared in the script). The raw PT log above is the round's record, with the real output of the current script and masked tokens.
+**8th-fix round (2026-12-31, this version's current script: query/fragment secrets rejected and
+masked, empty/incomplete config/superficies as FALHA, first run closing on literal SEM_NOVIDADE): 15
+recorded local runs** — first collection new item (2), repeated collection not absorbing (2),
+confirm provisional baseline (0 BASE_CONFIRMADA), literal silence (0 SEM_NOVIDADE),
+auth/key/fragment-token URLs rejected masked (2 each, no secret in baseline/pending/log), empty
+superficies (2), incomplete superficies (2), empty config (2), config without timezone (2), no
+config or parameters (2), external change (2), confirm after report (0), final literal silence (0);
+silent log wrote 13 lines (the empty-config and no-parameter dispatches have no extractable log
+destination, as declared in the script). The raw PT log above is the round's record, with the real
+output of the current script and masked tokens.
 
-**7th-fix round (2026-12-31, pending baseline/confirmation, own-item-only re-establishment, every-dispatch log, timezone, lock, masked token): 14 recorded local runs** — new item (2), repeated collection not absorbing (2), confirm (0 BASE_CONFIRMADA), silence (0), external change (2), own-item re-establishment with external news pending (2, external not absorbed), external news persists (2), confirm after report (0), final silence (0), unknown argument logged (2), invalid timezone (2), token URL rejected masked (2), concurrent lock (2), unknown own item (2); silent log wrote 14 lines, none containing the token. The raw PT log above is the round's record.
+**7th-fix round (2026-12-31, pending baseline/confirmation, own-item-only re-establishment,
+every-dispatch log, timezone, lock, masked token): 14 recorded local runs** — new item (2), repeated
+collection not absorbing (2), confirm (0 BASE_CONFIRMADA), silence (0), external change (2),
+own-item re-establishment with external news pending (2, external not absorbed), external news
+persists (2), confirm after report (0), final silence (0), unknown argument logged (2), invalid
+timezone (2), token URL rejected masked (2), concurrent lock (2), unknown own item (2); silent log
+wrote 14 lines, none containing the token. The raw PT log above is the round's record.
 
 **6th-fix round (2026-12-31, script configurable by parameter/config +
 silent log): 14 recorded local runs**, in this order, with exit codes —
@@ -511,4 +1007,6 @@ serialization matching the value published in the method.
 
 ---
 
-<sub>Parte do [MusiMax](https://github.com/GabrielBranquinho/musimax) — ambiente primeiro, automação depois. / Part of [MusiMax](https://github.com/GabrielBranquinho/musimax) — environment first, automation later.</sub>
+<sub>Parte do [MusiMax](https://github.com/GabrielBranquinho/musimax) — ambiente primeiro, automação
+depois. / Part of [MusiMax](https://github.com/GabrielBranquinho/musimax) — environment first,
+automation later.</sub>
