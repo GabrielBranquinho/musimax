@@ -45,7 +45,7 @@ campo, mascarado se for credencial/token):
   duplicate_resolved_item, unreadable_file, url_not_collected,
   url_scheme, url_embedded_credential, url_sensitive_parameter,
   url_missing_host, url_invalid_port, url_private_host, lock_held,
-  lock_stale, pending_write_failed, baseline_write_failed,
+  lock_stale, lock_owner_unwritable, pending_write_failed, baseline_write_failed,
   confirm_blocked_by_failure, confirm_no_pending,
   own_item_not_monitored, log_self_referential,
   log_protected_unenumerable, log_write_failed,
@@ -120,7 +120,7 @@ demais nomes reservados) conta como valor ausente nessa forma e usa a forma
 pontas e quebra de linha. A instalação CRIA o
 coleta-config.json aprovado e o comando exato aprovado usa caminhos
 ABSOLUTOS. Regra de caminho relativo, fechada: valor relativo na
-config resolve contra a pasta do arquivo de config; parâmetro
+config resolve contra a pasta REAL do arquivo de config (symlink de arquivo ou de pasta resolvido, nunca a pasta do link); parâmetro
 relativo resolve contra a pasta de trabalho do executor (por isso o
 comando aprovado é absoluto); caminho relativo em "arquivos" resolve
 contra --raiz-estado. Corrigir no bloco qualquer destino — script,
@@ -223,10 +223,17 @@ rejeitados e mascarados como token, mesmo que uma página pública
 /auth/login também caia na regra; /code/<id> não é token; em texto,
 Authorization de qualquer esquema (Digest/Hawk/AWS4/Basic/
 Bearer/Token, com parâmetros nome=valor) mascara a linha inteira
-depois de "Authorization:", e cabeçalho da família de credencial
-(Proxy-Authorization, Cookie, Set-Cookie, X-Api-Key e afins) e
-"password:"/equivalentes mascaram a frase inteira até o fim da
-linha, nunca só a primeira palavra)
+depois de "Authorization:", cabeçalho da família de credencial
+(Proxy-Authorization, Proxy-Authenticate, WWW-Authenticate,
+Cookie, Set-Cookie, X-Api-Key, authenticate/authentication e
+afins) idem, "password:"/"password=" e equivalentes mascaram a
+frase inteira até o fim da linha, nunca só a primeira palavra,
+forma JSON/aspas ({"password": ...}, {"Authorization": ...},
+'password': ...) idem, nome percent-codificado de
+Authorization/password decodificado antes de conferir e
+mascarado com a frase, e continuação de cabeçalho dobrado
+(linha seguinte indentada) mascarada inteira; author/monkey
+preservados)
 — é rejeitada como FALHA sem baixar nada, e o valor nunca é gravado
 em base, pendente, log nem saída: saída, log, chave da base e URL
 final são mascarados antes de qualquer gravação, inclusive o valor
@@ -238,7 +245,16 @@ Validação de entrada (tudo que não passa é FALHA código 2):
 - superficies.json: objeto JSON com exatamente "arquivos" e "urls",
   cada uma lista de textos não vazios, sem duplicados e com ao menos
   um item no total. Vazio, incompleto ou outro formato é FALHA código
-  2, nunca silêncio, sem gravar base nova.
+  2, nunca silêncio, sem gravar base nova. Limite fechado de itens:
+  arquivos+urls até 10.000; acima, FALHA reason=invalid_surfaces
+  detail="too_many_items" sem coletar nenhum item. Duplicado
+  resolvido é conferido em tempo linear por identidade
+  (dev+inode) e caminho real em tabela hash, caixa só nos
+  candidatos de mesmo casefold. Prazo total fechado da coleta
+  inteira (arquivos + URLs): 900 segundos, cada URL no máximo
+  60 segundos e nunca além do prazo total; vencido o total, item
+  restante é FALHA declarada detail="collection_deadline" sem
+  coletar — coleta enorme sempre termina, nunca pendura.
 - config/destinos: superficies, base, raiz_estado, log e fuso são
   obrigatórios e explícitos. Sem --config, os cinco parâmetros são
   obrigatórios. Com --config, a config tem de trazer as cinco chaves
@@ -342,7 +358,18 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   todos os protegidos antes de escrever: hardlink plantado na
   corrida conferência→open (inclusive alvo de symlink pendurado
   que vira hardlink de protegido) é FALHA sem nenhuma linha no
-  protegido.
+  protegido. Contenção do log na trava é reconferida DENTRO da
+  escrita do log, depois de abrir e antes de escrever: pai
+  symlink trocado na corrida para apontar para dentro da trava
+  é FALHA sem linha, mesmo que o arquivo ainda não seja um
+  protegido por identidade. A linha do log é escrita inteira
+  (escrita curta continua até completar) com fsync do arquivo
+  e da pasta; sistema que não permite fsync de pasta é limite
+  declarado, nunca promessa maior que a escrita. Trava com
+  mtime/heartbeat no futuro é trava viva por divergência de
+  relógio, nunca obsoleta automática: a saída fechada é esperar
+  e reler, corrigir o relógio ou decisão expressa registrada
+  da pessoa — o script nunca rouba a trava.
 - arquivo não regular (FIFO, dispositivo, socket, diretório) em
   destino, monitorado, config, superficies, base, pendente, log
   ou dono.txt nunca bloqueia: toda abertura de caminho conferido
@@ -448,6 +475,8 @@ LIMITE_BYTES_ARQUIVO = 100_000_000
 LIMITE_BYTES_JSON = 10_000_000
 TIMEOUT_SEGUNDOS = 15
 PRAZO_URL_SEGUNDOS = 60
+LIMITE_ITENS_SUPERFICIES = 10_000
+PRAZO_COLETA_SEGUNDOS = 900
 TRAVA_OBSOLETA_SEGUNDOS = 900
 CHAVES_SUPERFICIES = {"arquivos", "urls"}
 CHAVES_CONFIG = {"superficies", "base", "raiz_estado", "log", "fuso"}
@@ -895,47 +924,111 @@ def _mascarar_trecho(trecho):
     return "".join(saida)
 
 
+def _segmentos_nome(nome):
+    texto = nome or ""
+    for _ in range(3):
+        decodificado = urllib.parse.unquote_plus(texto)
+        if decodificado == texto:
+            break
+        texto = decodificado
+    texto = "".join(c for c in unicodedata.normalize("NFD", texto)
+                    if not unicodedata.combining(c))
+    texto = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", texto)
+    return [x for x in re.split(r"[^A-Za-z0-9]+", texto.lower()) if x]
+
+
+# Segmentos que, com ":" ou "=", mascaram a FRASE INTEIRA ate o
+# fim da linha (familia de credencial em qualquer forma: literal,
+# percent-codificada, entre aspas, JSON, "=" ou ":").
+_SEGMENTOS_LINHA_INTEIRA = {
+    "authorization", "authenticate", "authentication", "password",
+    "passwd", "pwd", "senha", "senhas", "clave", "contrasena",
+    "passwort", "parola", "palavrapasse", "motdepasse", "cookie",
+    "credential", "credentials",
+}
+_SEGMENTOS_CABECALHO = _SEGMENTOS_SENSIVEIS | {
+    "authenticate", "authentication", "proxy"}
+
+
+def _mascarar_linha_credencial(linha):
+    """(linha, mascarou) — nome da familia de credencial em forma
+    literal, percent-codificada, entre aspas simples/duplas ou
+    JSON ({"password": ...}, 'Authorization': ...), seguido de
+    ":"/"=" (tambem percent-codificado %3A/%3D), mascara tudo
+    depois do separador ate o fim da linha: frase de password,
+    parametros Digest/Hawk/AWS4 e Basic incluidos. Com ":" vale
+    qualquer segmento sensivel de cabecalho (Cookie, X-Api-Key,
+    WWW-Authenticate, Proxy-Authenticate); com "=" vale a familia
+    de linha inteira (password= frase inteira). Nome sem segmento
+    sensivel ("author:", "monkey:") fica intacto."""
+    padrao = re.compile(
+        r"(?<![A-Za-z0-9_./%-])([\"']?)"
+        r"([A-Za-z0-9%][A-Za-z0-9%._~-]*)"
+        r"([\"']?)\s*(%3A|%3D|:|=)")
+    for m in padrao.finditer(linha):
+        nome = m.group(2)
+        segmentos = _segmentos_nome(nome)
+        if not segmentos:
+            continue
+        separador = m.group(4).lower()
+        eh_colon = separador in (":", "%3a")
+        if eh_colon:
+            sensivel = any(x in _SEGMENTOS_CABECALHO
+                           for x in segmentos) or \
+                "".join(segmentos) in _SEGMENTOS_SENSIVEIS
+            # "proxy" sozinho nao e credencial: exige companhia
+            # sensivel (Proxy-Authenticate/Proxy-Authorization).
+            if segmentos == ["proxy"]:
+                sensivel = False
+        else:
+            sensivel = any(x in _SEGMENTOS_LINHA_INTEIRA
+                           for x in segmentos) or \
+                "".join(segmentos) in _SEGMENTOS_LINHA_INTEIRA
+        if sensivel:
+            return linha[:m.end()] + " ***", True
+    return linha, False
+
+
 def sanitizar(texto):
     """Mascara credencial/token em qualquer texto antes de imprimir/gravar.
 
-    Família inteira: Authorization com QUALQUER esquema
-    (Digest/Hawk/AWS4/Basic/Token/Bearer/... ou sem esquema,
-    com parâmetros nome=valor) mascara a LINHA INTEIRA depois
-    de "Authorization:"; cabeçalho da família de credencial
-    (Proxy-Authorization, WWW-Authenticate, Cookie, Set-Cookie,
-    X-Api-Key, X-Auth-Token e qualquer nome com segmento
-    sensível) idem; "password:" e equivalentes mascaram a
-    frase inteira até o fim da linha; Bearer/Token soltos
-    mascaram o valor; nome sensível percent-codificado
-    (%6f%61uth = oauth) é decodificado antes de conferir;
-    senha= e equivalentes (clave/contraseña/passwort/parola/
-    palavra-passe) mascaram. Nome sem segmento sensível
-    ("author:", "monkey:") não é mascarado.
+    Familia inteira, em toda forma real: Authorization de
+    QUALQUER esquema (Digest/Hawk/AWS4/Basic/Token/Bearer/... ou
+    sem esquema, com parametros nome=valor) mascara a LINHA
+    INTEIRA depois de "Authorization:"; cabecalho da familia
+    (Proxy-Authorization, Proxy-Authenticate, WWW-Authenticate,
+    Cookie, Set-Cookie, X-Api-Key, X-Auth-Token, authenticate/
+    authentication e qualquer nome com segmento sensivel) idem;
+    "password:"/"password=" e equivalentes mascaram a frase
+    inteira ate o fim da linha; forma JSON/aspas
+    ({"password": ...}, {"Authorization": "Basic ..."},
+    'password': ...) idem; nome percent-codificado
+    (Authorization/password/oauth) e decodificado antes de
+    conferir e mascara com a frase; continuacao de cabecalho
+    dobrado (linha seguinte indentada com espaco/tab) e
+    mascarada inteira; Bearer/Token/Basic soltos mascaram o
+    valor; senha= e equivalentes (clave/contrasena/passwort/
+    parola/palavra-passe) mascaram. Nome sem segmento sensivel
+    ("author:", "monkey:") nao e mascarado.
     """
     texto = str(texto)
     texto = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^/@\s]+@",
                    r"\1***@", texto)
-    # Cabeçalho de credencial: mascara tudo depois dos dois
-    # pontos até o fim da linha — parâmetros nome=valor de
-    # Digest/Hawk/AWS4 e frase de password incluídos. O nome
-    # precisa ter segmento sensível inteiro (separado por -/_),
-    # para "author:"/"monkey:" ficarem intactos.
-    _segmento = (r"(?:token|secret|password|passwd|pwd|senha|senhas|"
-                 r"clave|contrase(?:n|\u00f1)a|passwort|parola|"
-                 r"auth|authorization|credential|credentials|session|"
-                 r"cookie|key|sig|signature|jwt|bearer|otp|private|"
-                 r"apikey|accesstoken|refreshtoken|idtoken|"
-                 r"clientsecret|privatekey|sessionid|authkey|"
-                 r"oauth2?|nonce|cnonce)")
-    texto = re.sub(
-        r"(?im)(?<![A-Za-z0-9_./-])"
-        r"((?:[A-Za-z0-9]+[-_])*" + _segmento +
-        r"(?:[-_][A-Za-z0-9]+)*\s*:\s*)[^\n]*",
-        r"\1***", texto)
-    texto = re.sub(
-        r"(?im)(?<![A-Za-z0-9_./-])(authorization\s*=\s*)[^\n]*",
-        r"\1***", texto)
-    # Esquema com parâmetros solto, sem o nome do cabeçalho:
+    # Linha a linha: cabecalho/JSON/percent e continuacao dobrada.
+    linhas_saida = []
+    anterior_mascarada = False
+    for linha in texto.split("\n"):
+        if anterior_mascarada and linha[:1] in (" ", "\t") \
+                and linha.strip():
+            # Continuacao dobrada do cabecalho mascarado.
+            indentacao = linha[:len(linha) - len(linha.lstrip())]
+            linhas_saida.append(indentacao + "***")
+            continue
+        nova_linha, mascarou = _mascarar_linha_credencial(linha)
+        linhas_saida.append(nova_linha)
+        anterior_mascarada = mascarou
+    texto = "\n".join(linhas_saida)
+    # Esquema com parametros solto, sem o nome do cabecalho:
     # Digest username="...", response="..." / Hawk id="...", mac=
     texto = re.sub(
         r"(?i)\b(digest|hawk|aws4-hmac-sha256)(\s+)"
@@ -945,11 +1038,19 @@ def sanitizar(texto):
         r"(?i)\b(bearer|token)\s+"
         r"(?:\"[^\"]*\"|'[^']*'|[^\s,;]+)",
         r"\1 ***", texto)
-    # Nome sensível percent-codificado seguido de /valor ou
+    # Basic solto com valor de credencial (base64 com digito,
+    # maiuscula+minuscula, preenchimento ou dois-pontos dentro).
+    texto = re.sub(
+        r"(?i)\b(basic)\s+"
+        r"(?=(?-i:(?:[A-Za-z0-9+/=_-]*[A-Z]){2}))"
+        r"(?=(?-i:(?:[A-Za-z0-9+/=_-]*[a-z]){2}))"
+        r"[A-Za-z0-9+/=_:-]{8,}",
+        r"\1 ***", texto)
+    # Nome sensivel percent-codificado seguido de /valor ou
     # =valor/:valor: decodifica o nome antes de conferir.
-    # Varredura sem consumir o valor de nome não sensível: em
-    # exemplo.com/%6f%61uth/<valor>, o nome sensível é o segundo
-    # segmento, não o host.
+    # Varredura sem consumir o valor de nome nao sensivel: em
+    # exemplo.com/%6f%61uth/<valor>, o nome sensivel e o segundo
+    # segmento, nao o host.
     padrao_par = re.compile(
         r"([A-Za-z0-9_%.~-]+)([/=:])"
         r"(?:\"[^\"]*\"|'[^']*'|[^/\s&;\"']+)")
@@ -985,7 +1086,6 @@ def sanitizar(texto):
         r"\1***", texto, flags=re.IGNORECASE)
     texto = _PADRAO_JWT_EMBUTIDO.sub("***", texto)
     return texto
-
 
 def host_publico(host):
     """True só para host público: nome que resolve só para IP público."""
@@ -1086,7 +1186,7 @@ def assinatura_arquivo(caminho):
     return h.hexdigest()
 
 
-def assinatura_url(url):
+def assinatura_url(url, prazo_total=None):
     validar_url(url)
     pedido = urllib.request.Request(
         url, headers={"User-Agent": "MusiMax-collect/1.0"})
@@ -1098,6 +1198,8 @@ def assinatura_url(url):
     with abridor.open(pedido, timeout=TIMEOUT_SEGUNDOS) as resposta:
         validar_url(resposta.geturl())
         prazo = time.monotonic() + PRAZO_URL_SEGUNDOS
+        if prazo_total is not None:
+            prazo = min(prazo, prazo_total)
         partes_corpo = []
         total = 0
         while total <= LIMITE_BYTES_URL:
@@ -1142,6 +1244,12 @@ def validar_superficies(config):
         listas[chave] = list(valor)
     if not listas["arquivos"] and not listas["urls"]:
         raise ErroColeta("surfaces_empty")
+    # Superficies enorme nao pendura a coleta: limite fechado de
+    # itens (arquivos+urls), declarado na docstring; acima dele
+    # e FALHA sem coletar nenhum item.
+    if len(listas["arquivos"]) + len(listas["urls"]) > \
+            LIMITE_ITENS_SUPERFICIES:
+        raise ErroColeta("invalid_surfaces", "too_many_items")
     return listas["arquivos"], listas["urls"]
 
 
@@ -1259,7 +1367,11 @@ def resolver_destinos(argv):
         if faltam_na_config:
             raise ErroColeta("incomplete_destinations",
                              ",".join(faltam_na_config))
-        pasta_config = os.path.dirname(caminho_config)
+        # Relativo na config resolve contra a pasta REAL do
+        # arquivo de config (symlink de arquivo ou de pasta
+        # resolvido), nunca contra a pasta do link.
+        pasta_config = os.path.dirname(
+            os.path.realpath(caminho_config))
         for chave, valor in config.items():
             if not isinstance(valor, str) or valor == "":
                 raise ErroColeta("invalid_config_value", chave)
@@ -1372,7 +1484,8 @@ def extrair_log(argv):
         return _absoluto(valor, os.getcwd())
     valor, caminho = _primeiro_da_config(argv, "log")
     if valor:
-        return _absoluto(valor, os.path.dirname(caminho))
+        return _absoluto(valor, os.path.dirname(
+            os.path.realpath(caminho)))
     return None
 
 
@@ -1383,7 +1496,8 @@ def extrair_base(argv):
         return _absoluto(valor, os.getcwd())
     valor, caminho = _primeiro_da_config(argv, "base")
     if valor:
-        return _absoluto(valor, os.path.dirname(caminho))
+        return _absoluto(valor, os.path.dirname(
+            os.path.realpath(caminho)))
     return None
 
 
@@ -1440,6 +1554,22 @@ def carimbo(destinos):
                 ErroColeta("invalid_timezone", fuso))
     return (datetime.datetime.now(zona).isoformat(timespec="seconds"),
             fuso, None)
+
+
+def _fsync_pasta(pasta):
+    # Durabilidade do rename/criacao: fsync do diretorio depois
+    # da troca; sistema que nao permite e limite declarado na
+    # docstring, nunca promessa maior que a escrita.
+    try:
+        fd_pasta = os.open(pasta, os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(fd_pasta)
+    except OSError:
+        pass
+    finally:
+        os.close(fd_pasta)
 
 
 def gravar_atomico(caminho, objeto, proibidos=None):
@@ -1535,6 +1665,7 @@ def gravar_atomico(caminho, objeto, proibidos=None):
                     (info.st_dev, info.st_ino):
                 raise ErroColeta("coincident_destinations", caminho)
             os.replace(temporario, alvo)
+            _fsync_pasta(pasta)
     except Exception:
         try:
             os.unlink(temporario)
@@ -1743,7 +1874,13 @@ def coletar(destinos):
                  destinos["base"] + ".lock",
                  os.path.join(destinos["base"] + ".lock", "dono.txt")]
     trava_real = _real(destinos["base"] + ".lock")
-    resolvidos = []
+    # Duplicado resolvido em tempo linear: identidade (dev+inode)
+    # e caminho real NFC em tabelas hash; caixa so confirma com
+    # _mesmo_destino nos poucos candidatos de mesmo casefold —
+    # nunca comparacao par a par de todos os itens.
+    por_identidade = {}
+    por_caminho = {}
+    por_caixa = {}
     for item in arquivos:
         caminho_item = item if os.path.isabs(item) else os.path.join(
             destinos["raiz_estado"], item)
@@ -1751,16 +1888,41 @@ def coletar(destinos):
         if _algum_mesmo(caminho_item, proibidos) or \
                 _dentro(caminho_resolvido, trava_real):
             raise ErroColeta("self_referential_item", item)
-        for outro_item, outro_caminho in resolvidos:
-            if _mesmo_destino(caminho_item, outro_caminho):
-                raise ErroColeta(
-                    "duplicate_resolved_item",
-                    f"{outro_item}|{item}")
-        resolvidos.append((item, caminho_item))
+        identidade = _identidade(caminho_item)
+        chave_caminho = _nfc(caminho_resolvido)
+        outro = None
+        if identidade is not None and identidade in por_identidade:
+            outro = por_identidade[identidade]
+        elif chave_caminho in por_caminho:
+            outro = por_caminho[chave_caminho]
+        else:
+            for outro_item, outro_caminho in por_caixa.get(
+                    chave_caminho.casefold(), []):
+                if _mesmo_destino(caminho_item, outro_caminho):
+                    outro = outro_item
+                    break
+        if outro is not None:
+            raise ErroColeta(
+                "duplicate_resolved_item", f"{outro}|{item}")
+        if identidade is not None:
+            por_identidade[identidade] = item
+        por_caminho[chave_caminho] = item
+        por_caixa.setdefault(chave_caminho.casefold(), []).append(
+            (item, caminho_item))
+    # Prazo total fechado da coleta inteira (arquivos + URLs):
+    # vencido, item restante e FALHA declarada sem coletar —
+    # coleta enorme sempre termina, nunca pendura sem limite.
+    prazo_coleta = time.monotonic() + PRAZO_COLETA_SEGUNDOS
     for item in arquivos:
         chave = f"file:{item}"
         caminho = item if os.path.isabs(item) else os.path.join(
             destinos["raiz_estado"], item)
+        if time.monotonic() > prazo_coleta:
+            falhados.add(chave)
+            problemas.append(
+                f"FALHA reason=unreadable_file item={_q(chave)} "
+                f"detail={_q('collection_deadline')}")
+            continue
         try:
             atual[chave] = assinatura_arquivo(caminho)
         except ErroColeta as exc:
@@ -1774,8 +1936,14 @@ def coletar(destinos):
                 f"detail={_q(_detalhe_excecao(exc))}")
     for url in urls:
         chave = f"url:{mascarar_url(url)}"
+        if time.monotonic() > prazo_coleta:
+            falhados.add(chave)
+            problemas.append(
+                f"FALHA reason=url_not_collected item={_q(chave)} "
+                f"detail={_q('collection_deadline')}")
+            continue
         try:
-            atual[chave] = assinatura_url(url)
+            atual[chave] = assinatura_url(url, prazo_coleta)
         except ErroColeta as exc:
             falhados.add(chave)
             problemas.append(
@@ -2013,7 +2181,8 @@ def _extrair_caminho(argv, parametro, chave_config):
         return _absoluto(valor, os.getcwd())
     valor, caminho = _primeiro_da_config(argv, chave_config)
     if valor:
-        return _absoluto(valor, os.path.dirname(caminho))
+        return _absoluto(valor, os.path.dirname(
+            os.path.realpath(caminho)))
     return None
 
 
@@ -2206,7 +2375,7 @@ def _falha_log_antes(destinos):
     return None
 
 
-def _escrever_log(log, linha, protegidos=None):
+def _escrever_log(log, linha, protegidos=None, trava=None):
     """Acrescenta UMA linha ao log sem corrida de symlink/hardlink
     e sem intercalar com outro processo.
 
@@ -2226,8 +2395,34 @@ def _escrever_log(log, linha, protegidos=None):
     alvo = os.path.realpath(log) if os.path.islink(log) else log
     identidade_antes = _identidade(alvo)
     flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | \
-        getattr(os, "O_NOFOLLOW", 0)
-    fd, info = _abrir_regular(alvo, flags)
+        getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    # Pai fixado por fd ANTES de criar: pai symlink que resolve
+    # para dentro da trava e recusado sem criar arquivo nenhum
+    # dentro dela, e pai trocado depois da fixacao nao desvia a
+    # abertura (openat no diretorio fixado). O caminho real do
+    # pai fixado vem de /proc/self/fd; sem /proc, vale o
+    # realpath conferido antes e reconferido depois de abrir.
+    pasta_alvo = os.path.dirname(os.path.abspath(alvo))
+    nome_alvo = os.path.basename(alvo)
+    fd_pasta = os.open(pasta_alvo, os.O_RDONLY)
+    try:
+        if trava:
+            trava_real = _real(trava)
+            try:
+                pai_real = os.readlink(
+                    f"/proc/self/fd/{fd_pasta}")
+            except OSError:
+                pai_real = os.path.realpath(pasta_alvo)
+            if _dentro(_nfc(pai_real), trava_real) or \
+                    _nfc(pai_real) == trava_real:
+                raise OSError("log inside lock")
+        fd = os.open(nome_alvo, flags, 0o644, dir_fd=fd_pasta)
+    finally:
+        os.close(fd_pasta)
+    info = os.fstat(fd)
+    if not stat.S_ISREG(info.st_mode):
+        os.close(fd)
+        raise OSError("log not regular")
     try:
         if identidade_antes is not None and \
                 (info.st_dev, info.st_ino) != identidade_antes:
@@ -2240,12 +2435,32 @@ def _escrever_log(log, linha, protegidos=None):
                     identidades_protegidas.add(identidade)
         if (info.st_dev, info.st_ino) in identidades_protegidas:
             raise OSError("log protected identity")
+        # Contencao reconferida DENTRO, depois de abrir e antes
+        # de escrever: pai symlink trocado na corrida para
+        # apontar para a trava (log dentro da trava por caminho
+        # real, arquivo ainda nao protegido por identidade) e
+        # FALHA sem linha — a conferencia anterior a abertura
+        # nao basta contra a corrida.
+        if trava:
+            trava_real = _real(trava)
+            if _dentro(_real(log), trava_real) or \
+                    _dentro(_real(alvo), trava_real) or \
+                    _dentro(os.path.realpath(
+                        os.path.dirname(os.path.abspath(log))),
+                        trava_real):
+                raise OSError("log inside lock")
         dados = linha.encode("utf-8")
-        escritos = os.write(fd, dados)
-        if escritos != len(dados):
-            raise OSError("log short write")
+        # Escrita curta nao perde o resto da linha: escreve ate
+        # completar e fsync do arquivo e da pasta (durabilidade
+        # igual a promessa; sem fsync de pasta possivel, limite
+        # declarado na docstring).
+        escritos = 0
+        while escritos < len(dados):
+            escritos += os.write(fd, dados[escritos:])
+        os.fsync(fd)
     finally:
         os.close(fd)
+    _fsync_pasta(os.path.dirname(os.path.abspath(alvo)))
 
 
 def main(argv=None):
@@ -2330,7 +2545,9 @@ def main(argv=None):
             _escrever_log(log, f"{iso} tz={rotulo} mode={modo} "
                           f"exit={codigo} "
                           f"output={texto.strip()!r}\n",
-                          protegidos)
+                          protegidos,
+                          (base_extraida + ".lock")
+                          if base_extraida else None)
         except Exception as exc:
             print(f"FALHA reason=log_write_failed "
                   f"detail={_q(_detalhe_excecao(exc))}")
