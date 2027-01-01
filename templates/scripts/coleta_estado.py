@@ -80,7 +80,9 @@ A base NUNCA absorve novidade antes do relatório (três modos):
   e só então confirme.
 - --restabelecer `--proprio '<item>'` [`--proprio '<item>'` ...]: quem escreveu
   num arquivo monitorado restabelece SÓ os itens que declara ter
-  escrito (o item exatamente como está em "arquivos"). Mudança
+  escrito (o item exatamente como está em "arquivos" ou em
+  "urls" — URL própria também restabelece pelo --proprio).
+  Mudança
   externa em qualquer outro item continua NOVIDADE código 2 e NÃO é
   absorvida. Sucesso só com itens próprios: "BASE_RESTABELECIDA" 0.
   Sucesso sem problema nem novidade externa apaga o arquivo pendente
@@ -209,7 +211,13 @@ diretório da trava fixados, identidade conferida na
 aquisição e em cada uso): identidade divergente na
 aquisição ou depois é falha declarada sem efeito na
 trava vítima — nunca escreve nem remove dono/trava
-alheia pelo caminho trocado. Janela de queda nomeada:
+alheia pelo caminho trocado. Limite dir_fd/Windows
+declarado: dir_fd fixado é mecanismo POSIX (Linux/macOS);
+o Python no Windows não suporta dir_fd, então lá o script
+sai FALHA declarada (unexpected_error com detail
+dir_fd_unsupported_platform) sem prometer trava nem
+escrita atômica — promessa igual ao mecanismo; a prova de
+caixa, que não usa dir_fd, roda igual nos três sistemas. Janela de queda nomeada:
 morto antes do rename, sobra a pasta temporária
 .lock.tmp-* com o dono ao lado da base, sem limpeza
 automática prometida.
@@ -283,9 +291,23 @@ ns:password=), homóglifo maiúsculo/minúsculo
 (cirílico/grego, normalizado antes da conferência em
 texto, URL e arquivo) e leetspeak no nome (p4ssword,
 passw0rd, pa55word, s3cret) e arquivo password-<segredo>,
-password.<segredo> e secret.<segredo> (separadores -, _,
-., + e afins em todo componente do caminho e da URL;
-password.txt sem valor fica) mascarado em saída/log e na
+password.<segredo> e secret.<segredo> por composição
+invertida: prefixo sensível seguido de qualquer separador
+não-alfanumérico (não só -_.+~ =:) mascara tudo depois do
+primeiro separador em todo componente do caminho e da URL,
+preservando só a extensão final conhecida da lista sem
+valor (password.txt sem valor fica; password.txt.<segredo>,
+segredo curto como extensão final e extensão desconhecida
+mascaram), espaço em texto solto vale igual a chave
+(password <frase> e secret.txt <frase> mascaram a frase
+inteira, sobremáscara de caminho/prosa declarada:
+password-policy.txt vira password-***.txt e a identidade
+fica pelo hash), nome sensível com mais de 80 caracteres
+mascara igual, XML com dois-pontos em qualquer posição da
+tag/atributo mascara, tabela de homóglifos completa para a
+família (Σ e demais gregos/cirílicos que imitam letra
+latina normalizados antes da conferência), mascarado em
+saída/log e na
 chave file: da
 base/pendente com sufixo de hash do item — identidade e
 duplicado preservados, segredo nunca gravado;
@@ -529,7 +551,11 @@ coleta-config.json no local aprovado. Ordem canônica da linha de base
 --confirmar-base (base PROVISÓRIA) e de uma coleta SEM_NOVIDADE 0. A
 base FINAL é confirmada no passo 6.5, depois da última escrita nos
 arquivos monitorados, incluída a automação, e conferida por coleta
-SEM_NOVIDADE 0. Quem escreve em monitorado depois restabelece só o
+SEM_NOVIDADE 0. Ramo sem escrita: sem nenhuma escrita monitorada
+depois da provisória, a coleta final SEM_NOVIDADE/código 0 declara
+a provisória como final, sem confirmação fingida; havendo escrita
+monitorada depois da provisória, coleta NOVIDADE, confirma e
+coleta SEM_NOVIDADE de novo. Quem escreve em monitorado depois restabelece só o
 próprio item (--restabelecer --proprio) ao fim do ciclo; a rotina que
 reporta novidade confirma a base (--confirmar-base) depois do
 relatório e do registro próprio, e roda a coleta de novo esperando 0.
@@ -915,11 +941,25 @@ def _fd_dentro_de(fd_pasta, pasta_proibida, caminho_pai=None):
         os.close(atual)
 
 
+def _exigir_dir_fd():
+    """dir_fd fixado e mecanismo POSIX (Linux/macOS): o
+    Python no Windows nao suporta dir_fd em os.open/stat/
+    rename, entao a promessa nao vale la — limite declarado,
+    FALHA declarada sem prometer trava nem escrita atomica
+    no Windows (promessa igual ao mecanismo)."""
+    if os.open not in getattr(os, "supports_dir_fd", set()) \
+            or os.stat not in getattr(os, "supports_dir_fd",
+                                      set()):
+        raise ErroColeta("unexpected_error",
+                         "dir_fd_unsupported_platform")
+
+
 def _criar_pasta_fixada(pasta, proibidos=()):
     """Cria a pasta componente a componente por dir_fd, so
     DEPOIS de fixar/conferir cada ancestral existente contra
     os proibidos: makedirs nunca cria dentro da trava nem de
     destino proibido. Devolve o fd da pasta fixada."""
+    _exigir_dir_fd()
     pasta = os.path.abspath(pasta)
     proibidos = list(proibidos or [])
     # Caminho rapido: pasta existente fixa num open so e
@@ -1158,11 +1198,60 @@ def _segmentos(nome):
         "\u039f": "O", "\u03a1": "P", "\u03a4": "T",
         "\u03a7": "X", "\u03a5": "Y", "\u03a9": "W",
         "\u0396": "Z",
+        # Tabela completa da familia: Sigma e demais gregos/
+        # cirilicos que imitam letra latina (S\u03a3CRET e
+        # \u03a3ECRET valem pelo nome latino; lunate sigma
+        # vale c/C, eta vale n, beta vale b, gama vale y,
+        # pi vale n, sigma final vale c, ve/ka/em/en/te/
+        # u cirilicos minusculos valem b/k/m/h/t/y).
+        "\u03a3": "E", "\u03c3": "o", "\u03c2": "c",
+        "\u03f2": "c", "\u03f9": "C", "\u03f5": "e",
+        "\u03b7": "n", "\u03b2": "b", "\u03b3": "y",
+        "\u03c0": "n", "\u03b8": "o", "\u03d1": "o",
+        "\u03c6": "o", "\u03d5": "o", "\u03b4": "o",
+        "\u03bb": "l", "\u03be": "x", "\u03c8": "y",
+        "\u0393": "r", "\u0394": "D", "\u0398": "O",
+        "\u039b": "L", "\u039e": "X", "\u03a0": "n",
+        "\u03a6": "O", "\u03a8": "Y",
+        "\u0432": "b", "\u043a": "k", "\u043c": "m",
+        "\u043d": "h", "\u0442": "t", "\u0443": "y",
+        "\u0433": "r", "\u0434": "d", "\u0437": "3",
+        "\u043b": "l", "\u043f": "n", "\u0444": "o",
+        "\u0446": "u", "\u0447": "4", "\u0448": "w",
+        "\u0449": "w", "\u044d": "e", "\u044e": "o",
+        "\u044f": "r", "\u0454": "e", "\u0457": "i",
+        "\u0454": "e", "\u04bb": "h", "\u0456": "i",
+        "\u0404": "E", "\u0407": "I", "\u0402": "B",
+        "\u0403": "r", "\u0405": "S", "\u0406": "I",
+        "\u0408": "J", "\u0409": "H", "\u040a": "H",
+        "\u040b": "K", "\u040c": "K", "\u040f": "Y",
+        "\u0413": "r", "\u0414": "D", "\u0417": "3",
+        "\u041b": "L", "\u041f": "n", "\u0424": "O",
+        "\u0426": "U", "\u0427": "4", "\u0428": "W",
+        "\u0429": "W", "\u042d": "E", "\u042e": "O",
+        "\u042f": "R", "\u04ba": "H", "\u04c0": "I",
+        "\u2113": "l", "\u210f": "h", "\u212e": "e",
         "4": "a", "0": "o", "1": "i", "3": "e", "5": "s",
         "7": "t", "@": "a", "$": "s",
     }))
     texto = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", texto)
-    return [s for s in re.split(r"[^A-Za-z0-9]+", texto.lower()) if s]
+    segmentos = [s for s in re.split(r"[^A-Za-z0-9]+",
+                                    texto.lower()) if s]
+    # Sigma inicial imitando S: SigmaECRET vira 'ecret' pela
+    # tabela (Sigma=E); segmento sem vogal inicial que so
+    # existe como resto de nome sensivel volta a forma cheia.
+    _resto_sigma = {"ecret": "secret", "eecret": "secret",
+                    "eecretkey": "secretkey",
+                    "ecretkey": "secretkey",
+                    "ecretphrase": "secretphrase",
+                    "ession": "session", "essionid": "sessionid",
+                    "eession": "session",
+                    "eessionid": "sessionid",
+                    "enha": "senha", "enhas": "senhas",
+                    "eenha": "senha", "eenhas": "senhas",
+                    "ignature": "signature",
+                    "eignature": "signature"}
+    return [_resto_sigma.get(s, s) for s in segmentos]
 
 
 def _nome_forte(nome):
@@ -1205,7 +1294,9 @@ def _dividir_respeitando_entidade(texto, separadores):
 def _mascarar_xml(texto):
     """<password>valor</password> e equivalentes (senha,
     api_key, Authorization, nome com entidade/homoglifo/
-    leetspeak, namespace <ns:password> e atributo sensivel
+    leetspeak, namespace <ns:password>, dois-pontos em
+    qualquer posicao da tag/atributo (<:password>,
+    <a:password:b>, password:b=) e atributo sensivel
     em tag comum ou com namespace ns:password=): conteudo
     da tag sensivel e valor de atributo sensivel mascarados,
     tag fica. Tag sensivel sem fechamento mascara ate o fim
@@ -1227,7 +1318,7 @@ def _mascarar_xml(texto):
             r'(\s+)([A-Za-z0-9_.\-:&;#]+)(\s*=\s*)'
             r'("[^"]*"|' + "'[^']*'" + r'|[^\s>]+)',
             _trocar, tag_inteira)
-    nome_tag = r"[A-Za-z0-9_.\-&;#]+(?::[A-Za-z0-9_.\-&;#]+)?"
+    nome_tag = r"[A-Za-z0-9_.\-&;#:]+"
     def _par(m):
         abertura = _atributos(m.group(1), m.group(2))
         if not _sensivel(m.group(2)):
@@ -1256,7 +1347,7 @@ def _mascarar_xml(texto):
 
 
 def _contem_xml_sensivel(texto):
-    nome_tag = r"[A-Za-z0-9_.\-&;#]+(?::[A-Za-z0-9_.\-&;#]+)?"
+    nome_tag = r"[A-Za-z0-9_.\-&;#:]+"
     for m in re.finditer(
             r"<\s*(" + nome_tag + r")((?:\s[^>]*)?)>",
             texto or ""):
@@ -1285,30 +1376,45 @@ _EXTENSOES_SEM_VALOR = {
 
 
 def _mascarar_componente_arquivo(componente):
-    """password-<segredo>, password.<segredo>,
-    secret.<segredo> (e equivalentes, entidade/homoglifo
-    maiusculo ou minusculo/leetspeak no nome) mascara o
-    valor no componente; separadores -, _, ., +, ~, espaco,
-    = e : valem em todo componente do caminho e da URL, e a
-    extensao final fica. password.txt sem valor (resto so
-    extensao conhecida) fica; author-/monkey-/passaporte-
-    nao mascaram."""
+    """Composicao invertida: prefixo sensivel seguido de
+    QUALQUER separador nao-alfanumerico (nao so -_.+~ =:)
+    mascara TUDO depois do primeiro separador, preservando
+    so a extensao final conhecida da lista sem valor.
+    password.txt sem valor fica; password.txt.<segredo>,
+    password.<segredo>.txt, password#<segredo>,
+    password@<segredo> e segredo curto como extensao final
+    (password.foo.<curto>) mascaram, e extensao desconhecida
+    nunca fica. Sobremascara declarada: sufixo inocente
+    depois de nome sensivel tambem mascara
+    (password-policy.txt vira password-***.txt); a
+    identidade fica pelo hash da chave. author-/monkey-/
+    passaporte- nao mascaram (segmento inteiro)."""
     if not componente or componente in (".", ".."):
         return componente
-    for m in re.finditer(r"[-_.+~ =:]", componente):
+    for m in re.finditer(r"[^A-Za-z0-9]", componente):
         prefixo = componente[:m.start()]
         resto = componente[m.end():]
-        if not resto or resto.startswith("***"):
+        if not prefixo or not resto or resto.startswith("***"):
             continue
-        if _chave_sensivel(prefixo) or _nome_forte(prefixo):
-            if m.group(0) == "." and "." not in resto and \
-                    resto.lower() in _EXTENSOES_SEM_VALOR:
-                continue
-            base, ponto, extensao = resto.rpartition(".")
-            if ponto and base and re.fullmatch(
-                    r"[A-Za-z0-9]{1,8}", extensao):
-                return (prefixo + m.group(0) + "***." + extensao)
-            return prefixo + m.group(0) + "***"
+        if not (_chave_sensivel(prefixo)
+                or _nome_forte(prefixo)):
+            continue
+        # Pontuacao final de prosa nao e segredo nem extensao.
+        pontuacao = ""
+        while resto and resto[-1] in ".,;:!?":
+            pontuacao = resto[-1] + pontuacao
+            resto = resto[:-1]
+        if not resto:
+            continue
+        if m.group(0) == "." and "." not in resto and \
+                resto.lower() in _EXTENSOES_SEM_VALOR:
+            return componente
+        base, ponto, extensao = resto.rpartition(".")
+        if ponto and base and \
+                extensao.lower() in _EXTENSOES_SEM_VALOR:
+            return (prefixo + m.group(0) + "***." + extensao
+                    + pontuacao)
+        return prefixo + m.group(0) + "***" + pontuacao
     return componente
 
 
@@ -1429,10 +1535,24 @@ def mascarar_url(url):
                 pares.append(par)
         return "&".join(pares)
 
+    # Nome sensivel como ultimo segmento do caminho com
+    # query/fragmento atras de separador fora da lista
+    # (password#<segredo>, password?<segredo>): o valor e o
+    # fragmento/query inteiro, mascarado.
+    ultimo_segmento = partes.path.rstrip("/").rsplit("/", 1)[-1]
+    caminho_sensivel = bool(ultimo_segmento) and \
+        (_chave_sensivel(ultimo_segmento)
+         or _nome_forte(ultimo_segmento)
+         or _mascarar_componente_arquivo(ultimo_segmento)
+         != ultimo_segmento)
     query = mascarar_pares(partes.query) if partes.query else ""
+    if caminho_sensivel and query:
+        query = "***"
     query = _mascarar_xml(_mascarar_trecho(query))
     caminho = _mascarar_xml(_mascarar_trecho(partes.path))
     fragmento = partes.fragment or ""
+    if caminho_sensivel and fragmento:
+        fragmento = "***"
     if "=" in fragmento:
         fragmento = mascarar_pares(fragmento)
     fragmento = _mascarar_trecho(fragmento)
@@ -1536,11 +1656,11 @@ def _mascarar_linha_credencial(linha):
                  r"|\\x3[adAD]|:|=|\uff1a|\uff1d)")
     padrao = re.compile(
         r"(?<![\w%./\\-])"
-        r"(?:([\"'])\s*([^\"'=:]{1,80}?)\s*\1"
+        r"(?:([\"'])\s*([^\"'=:]+?)\s*\1"
         r"|((?:[^\s=:&;\"<>]"
         r"|&(?!(?:colon|equals)\b)"
         r"(?:#\d{1,7}|#[xX][0-9A-Fa-f]{1,6}|"
-        r"[A-Za-z][A-Za-z0-9]{1,31});?){1,80}?))"
+        r"[A-Za-z][A-Za-z0-9]{1,31});?)+?))"
         r"\s*" + separador, re.IGNORECASE)
     for m in padrao.finditer(linha):
         nome = m.group(2) if m.group(2) is not None else m.group(3)
@@ -1570,6 +1690,54 @@ def _mascarar_linha_credencial(linha):
     return linha, False
 
 
+def _mascarar_espaco_solto(linha):
+    """(linha, mascarou) — nome sensivel seguido de espaco em
+    texto solto vale igual a chave com : ou =: mascara a
+    frase inteira ate o fim da linha (password <frase>,
+    secret.txt <frase> com extensao antes do segredo,
+    api-key <frase>). Sobremascara declarada igual a do
+    caminho. Nome citado entre aspas ou depois de :/= nao e
+    texto solto (item="file:password.txt" detail= fica)."""
+    for m in re.finditer(r"[^\s=:&;\"'<>]+", linha):
+        anterior = linha[m.start() - 1] if m.start() > 0 else ""
+        if anterior and (anterior.isalnum()
+                         or anterior in "_%./\\-:=\"'"):
+            continue
+        resto = linha[m.end():]
+        if not re.match(r"[ \t]+\S", resto):
+            continue
+        segmentos = _segmentos_nome(m.group(0))
+        if not segmentos:
+            continue
+        ultimo = segmentos[-1]
+        sensivel = ultimo in _SEGMENTOS_LINHA_INTEIRA or \
+            "".join(segmentos) in _SEGMENTOS_LINHA_INTEIRA or \
+            (len(segmentos) >= 2
+             and ultimo in _EXTENSOES_SEM_VALOR
+             and any(s in _SEGMENTOS_SENSIVEIS
+                     for s in segmentos[:-1]))
+        if sensivel:
+            return linha[:m.end()] + " ***", True
+    return linha, False
+
+
+def _nome_solto_sem_valor(linha):
+    """Linha so com nome sensivel (ou nome.extensao conhecida):
+    o valor e a primeira linha nao vazia seguinte."""
+    token = linha.strip()
+    if not token or any(c.isspace() for c in token):
+        return False
+    segmentos = _segmentos_nome(token)
+    if not segmentos:
+        return False
+    return segmentos[-1] in _SEGMENTOS_LINHA_INTEIRA or \
+        "".join(segmentos) in _SEGMENTOS_LINHA_INTEIRA or \
+        (len(segmentos) >= 2
+         and segmentos[-1] in _EXTENSOES_SEM_VALOR
+         and any(s in _SEGMENTOS_SENSIVEIS
+                 for s in segmentos[:-1]))
+
+
 def sanitizar(texto):
     """Mascara credencial/token em qualquer texto antes de imprimir/gravar.
 
@@ -1590,7 +1758,12 @@ def sanitizar(texto):
     mascarada inteira; Bearer/Token/Basic soltos mascaram o
     valor; senha= e equivalentes (clave/contrasena/passwort/
     parola/palavra-passe) mascaram. Nome sem segmento sensivel
-    ("author:", "monkey:") nao e mascarado.
+    ("author:", "monkey:") nao e mascarado. Composicao
+invertida no arquivo: qualquer separador nao-alfanumerico
+depois de prefixo sensivel mascara tudo, so a extensao
+final conhecida fica; espaco em texto solto igual a chave;
+nome com mais de 80 caracteres igual; sobremascara
+declarada.
     """
     texto = str(texto)
     texto = _mascarar_xml(texto)
@@ -1625,11 +1798,14 @@ def sanitizar(texto):
             anterior_sem_valor = False
             continue
         nova_linha, mascarou = _mascarar_linha_credencial(linha)
+        if not mascarou:
+            nova_linha, mascarou = _mascarar_espaco_solto(linha)
         linhas_saida.append(nova_linha)
         anterior_mascarada = mascarou
-        anterior_sem_valor = mascarou and bool(re.search(
+        anterior_sem_valor = _nome_solto_sem_valor(linha) or \
+            (mascarou and bool(re.search(
             r"(?:[:=]|&colon;?|&equals;?|\\x3[adAD]|\uff1a|"
-            r"\uff1d)[\"']?\s*$", linha, re.IGNORECASE))
+            r"\uff1d)[\"']?\s*$", linha, re.IGNORECASE)))
     texto = "\n".join(linhas_saida)
     # Esquema com parametros solto, sem o nome do cabecalho:
     # Digest username="...", response="..." / Hawk id="...", mac=
@@ -1701,7 +1877,7 @@ def sanitizar(texto):
     # (saida/log): componente a componente, sem mascarar
     # author-/monkey-/passaporte- nem o *** ja mascarado.
     texto = re.sub(
-        r"[^\s/\\\"'<>]+",
+        r"[^\s/\\\"']+",
         lambda m: _mascarar_componente_arquivo(m.group(0)),
         texto)
     texto = _PADRAO_JWT_EMBUTIDO.sub("***", texto)
@@ -1786,6 +1962,13 @@ def validar_url(url, prazo=None):
         if _trecho_sensivel(trecho):
             raise ErroColeta("url_sensitive_parameter")
     if _trecho_sensivel(partes.path):
+        raise ErroColeta("url_sensitive_parameter")
+    ultimo_segmento = partes.path.rstrip("/").rsplit("/", 1)[-1]
+    if ultimo_segmento and (partes.query or partes.fragment) \
+            and (_chave_sensivel(ultimo_segmento)
+                 or _nome_forte(ultimo_segmento)):
+        # password#<segredo> / password?<segredo>: separador
+        # fora da lista nao esconde o valor atras do nome.
         raise ErroColeta("url_sensitive_parameter")
     decodificada = _decodificar_nome(url)
     if _contem_xml_sensivel(decodificada) or \
@@ -3315,8 +3498,16 @@ def executar(destinos, prazo_disparo=None):
             return 0
 
         # restore: só os itens próprios declarados são absorvidos
-        proprios = {_chave_arquivo(item)
-                for item in destinos["proprio"]}
+        proprios = set()
+        for item in destinos["proprio"]:
+            # Item de URL tambem restabelece pelo --proprio,
+            # exatamente como esta em "urls" (chave url:
+            # mascarada igual a da base); arquivo, pela chave
+            # file: mascarada com hash.
+            if re.match(r"https?://", item, re.IGNORECASE):
+                proprios.add(f"url:{mascarar_url(item)}")
+            else:
+                proprios.add(_chave_arquivo(item))
         nova_base = dict(anterior)
         absorvidos = []
         for chave in sorted(proprios):
