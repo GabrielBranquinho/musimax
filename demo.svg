@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="MusiMax: antes o agente concordava e esquecia; com o MusiMax ele discorda com evidência, lembra e só declara pronto depois de conferir. Before, the agent agreed and forgot; with MusiMax it disagrees with evidence, remembers, and only says done after checking.">
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <text x="60" y="90" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f0f6fc">MusiMax</text>
+  <text x="60" y="140" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#8b949e">Antes o Muse concordava com você. Agora ele fala a verdade.</text>
+  <text x="60" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#8b949e">Before, Muse agreed with you. Now it tells the truth.</text>
+
+  <rect x="60" y="230" width="500" height="240" rx="16" fill="#161b22" stroke="#30363d"/>
+  <text x="90" y="285" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#f85149">ANTES · BEFORE</text>
+  <text x="90" y="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#c9d1d9">✗ concorda para agradar</text>
+  <text x="90" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#c9d1d9">✗ esquece entre conversas</text>
+  <text x="90" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#c9d1d9">✗ “pronto” sem conferir</text>
+
+  <text x="578" y="365" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" fill="#58a6ff">→</text>
+
+  <rect x="640" y="230" width="500" height="240" rx="16" fill="#161b22" stroke="#238636"/>
+  <text x="670" y="285" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#3fb950">COM O MUSIMAX · WITH MUSIMAX</text>
+  <text x="670" y="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#c9d1d9">✓ discorda com evidência</text>
+  <text x="670" y="390" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#c9d1d9">✓ lembra do que importa</text>
+  <text x="670" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#c9d1d9">✓ auditor confere antes do “pronto”</text>
+
+  <rect x="60" y="510" width="1080" height="70" rx="16" fill="#1f6feb"/>
+  <text x="600" y="556" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#ffffff">Instala com 1 prompt + 1 resposta sua · Installs with 1 prompt + 1 answer</text>
+</svg>

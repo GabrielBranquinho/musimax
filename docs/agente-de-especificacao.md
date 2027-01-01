@@ -1,6 +1,77 @@
 # Agente de Especificação — o portão antes de executar
 
-IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: `SOUL.md`, `IDENTITY.md`, `MEMORY.md`, `AGENTS.md`, `ESTADO-FRENTE.md`, `OUTBOX.md`, `INDICE-ESTADO.md`, `metodo-operacional.md`, `agente-de-especificacao.md`, `como-funciona-junto.md`, `instalacao-e-primeira-semana.md`, `evidencias.md`, `musimax-estado/`, `INDICE.md`, `frentes/<slug>/ESTADO.md`, `metodo/`, `coerencia/ROTEIRO.md`, `auditorias/`, `evidencias/`, `outbox.md`, `superficies.json`, `scripts/coleta_estado.py`, `scripts/coleta-config.json`, `estado-coleta.json`, `estado-coleta.json.pendente.json`, `estado-coleta.json.lock/`, `coleta-disparos.log`, `INVENTARIO.md`, `automacoes/<slug>/CONFIG.md`, `outbox.lock/`, `outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/`, `musimax-metodo/`, `musimax-auditorias/`, `musimax-evidencias/`, `musimax-dados-aprovados.md`, `backup-antes-do-musimax-AAAA-MM-DD/`, `rotina-monitoramento.md`, `coerencia/rotina-auditoria-mensal.md`, `evidencias-teste/arquivo-teste-executor.md`, `dono.txt`, `frente-<n>`, `instalacao-musimax`, `automacao-<posição>`, `"arquivos"`, `"urls"`, `musimax-monitoramento-diario`, `musimax-auditoria-coerencia-mensal`, `musimax-coleta-diaria`, `musimax-automacao-<slug>`, `musimax-vigia-<slug>`, `trabalho`, `formacao`, `objetivos`, `projetos`, `como-aprende`, `estudos`, `financas`, `familia-saude-valores`, `equipamentos`, `conteudo-publico`, `automacoes`, `superficies`, `base`, `raiz_estado`, `log`, `fuso`, `--superficies`, `--base`, `--raiz-estado`, `--log`, `--fuso`, `--config`, `--confirmar-base`, `--restabelecer`, `--proprio`, `SEM_NOVIDADE`, `NOVIDADE`, `FALHA`, `BASE_CONFIRMADA`, `BASE_RESTABELECIDA`, `reason=`, `item=`, `detail=`, `tz=`, `mode=`, `exit=`, `output=`, `file:`, `url:` e os valores do script para esse campo, mais os valores neutros de mode=/reason= enumerados na docstring do script e o campo token= do dono.txt (exceção técnica declarada, fora da contagem de tokens; glosa traduzível, fora dos tokens), `PENDENTE`, `EXECUTANDO`, `CONFIRMADO`, `INCERTO`, `acao`, `alvo`, `conteudo_sha256`, `discriminador`, `frente`, `"não informado"`, `.corrompido-<data>`, `unico`, `"atual"`, `"removidos"`, `chave`, `versao_esperada`, `criado_em`, `heartbeat`, `executor`, `pid=`, `start=`, `heartbeat=` — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os comentários e as docstrings internas em português do script copiado verbatim (`scripts/coleta_estado.py` não se traduz na instalação em outro idioma: traduzir o código quebraria a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Aprovação só A ou A+B parcial segue o mapa determinístico do passo 3 do prompt: item B aprovado em branco usa o destino de branco do próprio item; item B não aprovado nunca usa destino de branco nem valor presumido — a parte dependente fica como seção pendente nomeada ("Pendente de aprovação — `B<n>` (`<tema>`): nenhum dado, destino de branco ou valor presumido aplicado") nos arquivos governantes indicados no mapa, sem placeholder, sem "nenhuma adicional" (B18), sem "nenhuma declarada" (B16), sem nome inventado (B1/B2), sem seção apagada de B5–B15 não aprovado e sem ficha, Detail File, automação ou fuso de item não aprovado; o auditor usa a variante pendente desse mapa, com zero placeholder também nas seções pendentes. Idioma corrigido na resposta não gera pergunta extra nem frase exata sem aprovação: a frase de parada é a exata escrita pela pessoa, ou o equivalente literal aprovado pela regra do A3, ou a seção pendente nomeada quando não houver equivalente inequívoco; o idioma da resposta, sozinho, não corrige o A3. RAMO SEM PYTHON/SHELL (nomeado e condicionado): só existe se o mecanismo (c) estiver vigente — o que exige (a) vigente; (c) rejeitado, ou caído porque (a) foi rejeitado, o ramo não se aplica: nenhum script, config ou `superficies.json` é instalado por este ramo, nenhuma rotina diária de leitura é criada e nenhuma pendência de Python/shell é declarada. Com (c) vigente e sem interpretador `python3` ou sem shell/executor capaz de rodar o comando exato aprovado, script, config e `superficies.json` são instalados e o comando fica registrado, mas coleta, linha de base, teste de silêncio e teste de executor NÃO são executados nem prometidos; a pendência é nomeada só em destinos existentes nesse ramo (índice, ficha de instalação, MEMORY, AGENTS e relatório — sem (a) não há índice nem ficha, e sem (a) o (c) caiu, logo o ramo nem abre). Novidade sem base não se promete: sem linha de base executada, a rotina diária de despertar, com fuso e canal aprovados, lê as superfícies registradas e compara só contra o último registro manual de referência gravado na ficha de instalação e no índice (superfícies lidas, data/hora e fato observado); na primeira leitura, sem referência anterior, grava essa referência e reporta "referência manual inicial registrada — novidade anterior não aferível", sem alegar novidade nem silêncio; nas seguintes, só reporta diferença contra essa referência ou falha de leitura, atualizando a referência depois de reportar; sem destino gravável para a referência, reporta o estado lido a cada rodada declarando novidade não detectável — nunca silêncio como se fosse `SEM_NOVIDADE`. O auditor confere a pendência nomeada, a referência manual e a ausência de evidência falsa, sem reprovar pela execução ausente; quando houver Python/shell, a linha de base final e o teste de silêncio rodam antes de qualquer alegação de silêncio. Sem A aprovado ("só B", "só B1–B8" ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo de destino desse ramo é ~/workspace/musimax-dados-aprovados.md (se ele já existir, antes de acrescer qualquer seção: backup datado com INVENTARIO.md só dele, conferido por leitura de volta — arquivo existente nunca é acrescido sem backup; inexistente, é criado sem backup, porque não há o que perder; o backup desse arquivo é a única outra escrita do ramo), e nenhum template, mecanismo, exceção, tabela ou fusão entra. 
+IDIOMA E EXCEÇÕES TÉCNICAS (critério único, o mesmo no cabeçalho do prompt de instalação, nos
+arquivos do passo 1 e no auditor): a prosa instalada vai no idioma aprovado (A3/B4; corrigir o
+idioma traduz fielmente templates/docs, que estão em português); as exceções técnicas nomeadas ficam
+exatamente como escritas em qualquer idioma, nunca traduzidas nem apagadas, item a item: `SOUL.md`,
+`IDENTITY.md`, `MEMORY.md`, `AGENTS.md`, `ESTADO-FRENTE.md`, `OUTBOX.md`, `INDICE-ESTADO.md`,
+`metodo-operacional.md`, `agente-de-especificacao.md`, `como-funciona-junto.md`,
+`instalacao-e-primeira-semana.md`, `evidencias.md`, `musimax-estado/`, `INDICE.md`,
+`frentes/<slug>/ESTADO.md`, `metodo/`, `coerencia/ROTEIRO.md`, `auditorias/`, `evidencias/`,
+`outbox.md`, `superficies.json`, `scripts/coleta_estado.py`, `scripts/coleta-config.json`,
+`estado-coleta.json`, `estado-coleta.json.pendente.json`, `estado-coleta.json.lock/`,
+`coleta-disparos.log`, `INVENTARIO.md`, `automacoes/<slug>/CONFIG.md`, `outbox.lock/`,
+`outbox.lock.recuperacao-<AAAAMMDDTHHMMSS>-<executor-sanitizado>-<sufixo>/`, `musimax-metodo/`,
+`musimax-auditorias/`, `musimax-evidencias/`, `musimax-dados-aprovados.md`,
+`backup-antes-do-musimax-AAAA-MM-DD/`, `rotina-monitoramento.md`,
+`coerencia/rotina-auditoria-mensal.md`, `evidencias-teste/arquivo-teste-executor.md`, `dono.txt`,
+`frente-<n>`, `instalacao-musimax`, `automacao-<posição>`, `"arquivos"`, `"urls"`,
+`musimax-monitoramento-diario`, `musimax-auditoria-coerencia-mensal`, `musimax-coleta-diaria`,
+`musimax-automacao-<slug>`, `musimax-vigia-<slug>`, `trabalho`, `formacao`, `objetivos`, `projetos`,
+`como-aprende`, `estudos`, `financas`, `familia-saude-valores`, `equipamentos`, `conteudo-publico`,
+`automacoes`, `superficies`, `base`, `raiz_estado`, `log`, `fuso`, `--superficies`, `--base`,
+`--raiz-estado`, `--log`, `--fuso`, `--config`, `--confirmar-base`, `--restabelecer`, `--proprio`,
+`SEM_NOVIDADE`, `NOVIDADE`, `FALHA`, `BASE_CONFIRMADA`, `BASE_RESTABELECIDA`, `reason=`, `item=`,
+`detail=`, `tz=`, `mode=`, `exit=`, `output=`, `file:`, `url:` e os valores do script para esse
+campo, mais os valores neutros de mode=/reason= enumerados na docstring do script e o campo token=
+do dono.txt (exceção técnica declarada, fora da contagem de tokens; glosa traduzível, fora dos
+tokens), `PENDENTE`, `EXECUTANDO`, `CONFIRMADO`, `INCERTO`, `acao`, `alvo`, `conteudo_sha256`,
+`discriminador`, `frente`, `"não informado"`, `.corrompido-<data>`, `unico`, `"atual"`,
+`"removidos"`, `chave`, `versao_esperada`, `criado_em`, `heartbeat`, `executor`, `pid=`, `start=`,
+`heartbeat=` — mais os nomes de placeholder entre chaves duplas, a docstring bilíngue do script e os
+comentários e as docstrings internas em português do script copiado verbatim
+(`scripts/coleta_estado.py` não se traduz na instalação em outro idioma: traduzir o código quebraria
+a cópia conferida e monitorada por hash; a exceção cobre só comentários e docstrings internas, nunca
+saída, log nem nome de campo, que seguem os tokens neutros desta lista). Fora dessa lista, do dado
+citado da pessoa e de nome próprio/URL, português restante em instalação em outro idioma é defeito
+que o auditor aponta; os estados do outbox e o valor literal "não informado" da chave fuso são
+glossados uma vez, no idioma aprovado, onde aparecerem primeiro. Aprovação só A ou A+B parcial segue
+o mapa determinístico do passo 3 do prompt: item B aprovado em branco usa o destino de branco do
+próprio item; item B não aprovado nunca usa destino de branco nem valor presumido — a parte
+dependente fica como seção pendente nomeada ("Pendente de aprovação — `B<n>` (`<tema>`): nenhum
+dado, destino de branco ou valor presumido aplicado") nos arquivos governantes indicados no mapa,
+sem placeholder, sem "nenhuma adicional" (B18), sem "nenhuma declarada" (B16), sem nome inventado
+(B1/B2), sem seção apagada de B5–B15 não aprovado e sem ficha, Detail File, automação ou fuso de
+item não aprovado; o auditor usa a variante pendente desse mapa, com zero placeholder também nas
+seções pendentes. Idioma corrigido na resposta não gera pergunta extra nem frase exata sem
+aprovação: a frase de parada é a exata escrita pela pessoa, ou o equivalente literal aprovado pela
+regra do A3, ou a seção pendente nomeada quando não houver equivalente inequívoco; o idioma da
+resposta, sozinho, não corrige o A3. RAMO SEM PYTHON/SHELL (nomeado e condicionado): só existe se o
+mecanismo (c) estiver vigente — o que exige (a) vigente; (c) rejeitado, ou caído porque (a) foi
+rejeitado, o ramo não se aplica: nenhum script, config ou `superficies.json` é instalado por este
+ramo, nenhuma rotina diária de leitura é criada e nenhuma pendência de Python/shell é declarada. Com
+(c) vigente e sem interpretador `python3` ou sem shell/executor capaz de rodar o comando exato
+aprovado, script, config e `superficies.json` são instalados e o comando fica registrado, mas
+coleta, linha de base, teste de silêncio e teste de executor NÃO são executados nem prometidos; a
+pendência é nomeada só em destinos existentes nesse ramo (índice, ficha de instalação, MEMORY,
+AGENTS e relatório — sem (a) não há índice nem ficha, e sem (a) o (c) caiu, logo o ramo nem abre).
+Novidade sem base não se promete: sem linha de base executada, a rotina diária de despertar, com
+fuso e canal aprovados, lê as superfícies registradas e compara só contra o último registro manual
+de referência gravado na ficha de instalação e no índice (superfícies lidas, data/hora e fato
+observado); na primeira leitura, sem referência anterior, grava essa referência e reporta
+"referência manual inicial registrada — novidade anterior não aferível", sem alegar novidade nem
+silêncio; nas seguintes, só reporta diferença contra essa referência ou falha de leitura,
+atualizando a referência depois de reportar; sem destino gravável para a referência, reporta o
+estado lido a cada rodada declarando novidade não detectável — nunca silêncio como se fosse
+`SEM_NOVIDADE`. O auditor confere a pendência nomeada, a referência manual e a ausência de evidência
+falsa, sem reprovar pela execução ausente; quando houver Python/shell, a linha de base final e o
+teste de silêncio rodam antes de qualquer alegação de silêncio. Sem A aprovado ("só B", "só B1–B8"
+ou B/C sem A), este arquivo não é instalado nem copiado: o único arquivo de destino desse ramo é
+~/workspace/musimax-dados-aprovados.md (se ele já existir, antes de acrescer qualquer seção: backup
+datado com INVENTARIO.md só dele, conferido por leitura de volta — arquivo existente nunca é
+acrescido sem backup; inexistente, é criado sem backup, porque não há o que perder; o backup desse
+arquivo é a única outra escrita do ramo), e nenhum template, mecanismo, exceção, tabela ou fusão
+entra.
 
 > **Em uma frase:** antes de delegar, publicar, escrever fora do chat ou abrir
 > várias frentes ao mesmo tempo, o agente transforma a sua ordem curta numa
@@ -24,11 +95,13 @@ não depende de lembrar deste documento: a **regra resumida completa do
 portão — gatilhos da seção 2, ficha da seção 3 e travas da seção 4 — fica
 escrita no `AGENTS.md` instalado, regra 16**, e o `SOUL.md` instalado
 (seção 8 e regra 11 da seção 14) **manda consultar** essa regra e este
-arquivo local antes de delegar ou executar tarefa média/grande. A versão viva e completa da skill, com histórico e medição,
+arquivo local antes de delegar ou executar tarefa média/grande. A versão viva e completa da skill,
+com histórico e medição,
 mora na biblioteca de projetos
 <https://github.com/GabrielBranquinho/projetos-muse>; sem caminho exato
 declarado aqui, nenhuma fonte externa além deste documento é afirmada —
-o texto vigente do portão é o deste documento e o da regra 16 instalada. Aqui fica a explicação de como o portão se
+o texto vigente do portão é o deste documento e o da regra 16 instalada. Aqui fica a explicação de
+como o portão se
 encaixa no restante do sistema (veja
 [como-funciona-junto.md](como-funciona-junto.md)).
 
@@ -140,7 +213,13 @@ pronto: um segundo olhar confere contra o campo "Pronto quando" lendo a fonte
 de volta (a página no ar, o arquivo salvo, o registro criado). Autoverificação
 tende a conferir a intenção, não o resultado.
 
-Sem o mecanismo (f) aprovado, esta trava é reescrita na instalação como autochecagem declarada do executor contra o campo "Pronto quando", sem verificador independente — o portão (b) continua inteiro no resto (gatilhos, ficha de 6 campos e demais travas), o risco alto da seção 5 troca o verificador independente pela aprovação expressa da pessoa do ato exato, o loop da seção 6 vira revisão do próprio executor declarada autochecagem e os limites da seção 7 perdem a verificação independente — nenhum trecho deste documento promete auditor sem (f), e o mapa completo de remoção está no item A1 do bloco.
+Sem o mecanismo (f) aprovado, esta trava é reescrita na instalação como autochecagem declarada do
+executor contra o campo "Pronto quando", sem verificador independente — o portão (b) continua
+inteiro no resto (gatilhos, ficha de 6 campos e demais travas), o risco alto da seção 5 troca o
+verificador independente pela aprovação expressa da pessoa do ato exato, o loop da seção 6 vira
+revisão do próprio executor declarada autochecagem e os limites da seção 7 perdem a verificação
+independente — nenhum trecho deste documento promete auditor sem (f), e o mapa completo de remoção
+está no item A1 do bloco.
 
 ### 4.3 Escopo novo em validação entra na fila
 
@@ -255,20 +334,28 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
   texto em todos os arquivos governantes (SOUL, IDENTITY, AGENTS, MEMORY,
   índice, fichas, outbox, Detail Files e os 4 docs de `metodo/`), sem
   remissão no lugar do texto:
-  ‹EXCECOES_APROVADAS› (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — instrução de preenchimento, não texto instalado: na instalação esta parentética inteira sai sempre, aprovada, corrigida ou rejeitada qualquer exceção; fica só a lista final renumerada com a contagem dela, e exceção rejeitada/corrigida nunca sobrevive aqui nem como exemplo).
-  Adicionais: ‹EXCECOES_ADICIONAIS› ("nenhuma adicional" só com A2 aprovado e B18 aprovado em branco (sem A2 ou B18 não aprovado: seção pendente nomeada, nunca essa frase), escrito
+  ‹EXCECOES_APROVADAS› (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou
+  sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o
+  que é privado; (6) reescrever histórico — instrução de preenchimento, não texto instalado: na
+  instalação esta parentética inteira sai sempre, aprovada, corrigida ou rejeitada qualquer exceção;
+  fica só a lista final renumerada com a contagem dela, e exceção rejeitada/corrigida nunca
+  sobrevive aqui nem como exemplo).
+  Adicionais: ‹EXCECOES_ADICIONAIS› ("nenhuma adicional" só com A2 aprovado e B18 aprovado em branco
+  (sem A2 ou B18 não aprovado: seção pendente nomeada, nunca essa frase), escrito
   assim). Pastas protegidas: ‹PASTAS_PROTEGIDAS› ("nenhuma declarada" só
   com A6/B16 aprovado em branco (não aprovado: seção pendente
   nomeada, nunca essa frase), escrito assim). Na precedência, exceção aprovada e pasta
   protegida governam sobre regra existente contrária, que fica suspensa
   e citada, nunca aplicada.
 - **Ele não garante o resultado, garante o processo.** Plataforma sem
-  permissão/acesso, aprovação parcial (com o mapa determinístico de seções pendentes nomeadas, sem destino de branco de item não aprovado), ramo sem Python/shell e conexão faltante são parada
+  permissão/acesso, aprovação parcial (com o mapa determinístico de seções pendentes nomeadas, sem
+  destino de branco de item não aprovado), ramo sem Python/shell e conexão faltante são parada
   declarada daquele item, sem rota improvisada e sem prometer o todo
   instalado; aprovação sem A ("só B") não instala mecanismo nenhum e
   só escreve ~/workspace/musimax-dados-aprovados.md; sem fuso
   governante, script/base executáveis com config fuso="não informado"
-  e rotinas pendentes de fuso, sem UTC inventado; resposta a terceiro sem texto aprovado fica rascunho
+  e rotinas pendentes de fuso, sem UTC inventado; resposta a terceiro sem texto aprovado fica
+  rascunho
   pendente. Critério conferível + verificação independente + parada
   declarada reduzem o erro silencioso; não eliminam erro de julgamento
   sobre o que vale a pena fazer.
