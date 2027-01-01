@@ -248,11 +248,11 @@ o único texto vigente, idêntico em todos os arquivos governantes (SOUL,
 IDENTITY, AGENTS, MEMORY, índice, fichas, outbox, Detail Files e os 4
 docs de `metodo/`), sem remissão no lugar do texto:
 
-{{EXCECOES_APROVADAS}} (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — instrução de preenchimento, não texto instalado: na instalação esta parentética inteira sai sempre, aprovada, corrigida ou rejeitada qualquer exceção; fica só a lista final renumerada com a contagem dela, e exceção rejeitada/corrigida nunca sobrevive aqui nem como exemplo).
+‹EXCECOES_APROVADAS› (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — instrução de preenchimento, não texto instalado: na instalação esta parentética inteira sai sempre, aprovada, corrigida ou rejeitada qualquer exceção; fica só a lista final renumerada com a contagem dela, e exceção rejeitada/corrigida nunca sobrevive aqui nem como exemplo).
 
-Adicionais aprovadas: {{EXCECOES_ADICIONAIS}} ("nenhuma adicional" só com B18 aprovado em branco (não aprovado: seção pendente nomeada),
+Adicionais aprovadas: ‹EXCECOES_ADICIONAIS› ("nenhuma adicional" só com B18 aprovado em branco (não aprovado: seção pendente nomeada),
 escrito assim junto da lista em todos os arquivos governantes). Pastas
-protegidas: {{PASTAS_PROTEGIDAS}} ("nenhuma declarada" só com os dois explícitos: A6 aprovado e B16 aprovado em branco (um só dos dois, ou qualquer um não aprovado: seção pendente nomeada, nunca essa frase) (não aprovado: seção pendente nomeada), escrito
+protegidas: ‹PASTAS_PROTEGIDAS› ("nenhuma declarada" só com os dois explícitos: A6 aprovado e B16 aprovado em branco (um só dos dois, ou qualquer um não aprovado: seção pendente nomeada, nunca essa frase) (não aprovado: seção pendente nomeada), escrito
 assim nos mesmos arquivos).
 
 Fora das exceções, o desenho é: leitura é livre; rotina aprovada roda sozinha;

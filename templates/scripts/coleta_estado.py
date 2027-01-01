@@ -198,7 +198,13 @@ agente recupera — dono/heartbeat fresco ou mtime mudado depois da
 renomeação significa trava viva: não recuperar, restaurar se o lugar
 estiver livre ou registrar a evidência e esperar a vigente. Gravação de
 base/pendente usa arquivo temporário único na mesma pasta + rename
-atômico, nunca um .tmp fixo compartilhado.
+atômico, nunca um .tmp fixo compartilhado. O dono.txt inicial da
+trava é criado com exclusividade (O_EXCL|O_NOFOLLOW) dentro do
+diretório recém-criado: dono.txt já presente ali é plantado/corrida,
+nunca truncado nem escrito através — a aquisição falha declarada e
+o token só existe depois de o dono.txt existir; renovar/soltar
+conferem token e identidade do diretório e do dono.txt antes de
+cada escrita/remoção.
 
 Credencial/token nunca em texto puro: URL com usuário:senha@, com
 parâmetro sensível na query ou no fragmento, ou com token/segredo no
@@ -215,8 +221,12 @@ code ou private, ou composto como api_key/access_token/client_secret
 authorization e oauth incluídos: /auth/<valor> e /oauth/<valor> são
 rejeitados e mascarados como token, mesmo que uma página pública
 /auth/login também caia na regra; /code/<id> não é token; em texto,
-Authorization: Bearer <valor> mascara o valor inteiro, nunca só a
-palavra Bearer)
+Authorization de qualquer esquema (Digest/Hawk/AWS4/Basic/
+Bearer/Token, com parâmetros nome=valor) mascara a linha inteira
+depois de "Authorization:", e cabeçalho da família de credencial
+(Proxy-Authorization, Cookie, Set-Cookie, X-Api-Key e afins) e
+"password:"/equivalentes mascaram a frase inteira até o fim da
+linha, nunca só a primeira palavra)
 — é rejeitada como FALHA sem baixar nada, e o valor nunca é gravado
 em base, pendente, log nem saída: saída, log, chave da base e URL
 final são mascarados antes de qualquer gravação, inclusive o valor
@@ -321,11 +331,26 @@ Validação de entrada (tudo que não passa é FALHA código 2):
   quebra symlink (grava o alvo, inclusive pendurado, e o link
   fica) nem hardlink (conteúdo novo no mesmo inode; nesse ramo a
   troca é escrita no lugar a partir do temporário conferido, não
-  rename atômico — limite declarado).
+  rename atômico — limite declarado). O alvo do symlink é
+  conferido contra os destinos aprovados/protegidos conhecidos do
+  script (superficies, config, log, o outro derivado, trava e
+  dono.txt, o próprio script) e contra contenção na trava: alvo
+  protegido ou dentro da trava é FALHA sem escrever; pasta
+  protegida declarada pela pessoa é regra do agente nos arquivos
+  governantes, que o script não conhece. No log, a identidade
+  (dev+inode) do fd aberto é conferida contra a identidade de
+  todos os protegidos antes de escrever: hardlink plantado na
+  corrida conferência→open (inclusive alvo de symlink pendurado
+  que vira hardlink de protegido) é FALHA sem nenhuma linha no
+  protegido.
 - arquivo não regular (FIFO, dispositivo, socket, diretório) em
-  destino, monitorado, config, superficies, base, pendente ou log
-  nunca é aberto (abrir FIFO penduraria): FALHA
-  reason=not_regular_file código 2. Tamanho declarado: monitorado
+  destino, monitorado, config, superficies, base, pendente, log
+  ou dono.txt nunca bloqueia: toda abertura de caminho conferido
+  usa O_NONBLOCK e confere o tipo pelo fstat do fd antes de ler
+  ou escrever (abrir FIFO sem O_NONBLOCK penduraria; com ele, o
+  fstat reprova e nada é lido/escrito): FALHA
+  reason=not_regular_file código 2, inclusive na corrida em que o
+  caminho conferido vira FIFO entre a conferência e a abertura. Tamanho declarado: monitorado
   acima de 100.000.000 de bytes e JSON (config/superficies/base/
   pendente) acima de 10.000.000 são FALHA reason=file_too_large
   sem ler inteiro; URL tem prazo total de 60 s além do timeout de
@@ -440,14 +465,15 @@ _SEGMENTOS_SENSIVEIS = {
     "oauth", "oauth2", "senha", "senhas", "clave", "contrasena",
     "passwort", "parola", "palavrapasse", "motdepasse",
     "refreshtoken", "idtoken", "privatekey", "sessionid", "authkey",
+    "nonce", "cnonce",
 }
 _PADRAO_SEGREDO = re.compile(
-    r"((?:token|access_token|refresh_token|id_token|api[_-]?key|"
+    r"((?<![A-Za-z0-9_-])(?:token|access_token|refresh_token|id_token|api[_-]?key|"
     r"access[_-]?key|auth[_-]?key|private[_-]?key|secret|client_secret|"
     r"password|passwd|pwd|senha|senhas|clave|contrase(?:n|\u00f1)a|"
     r"passwort|parola|palavra[-_ ]?passe|mot[-_ ]de[-_ ]passe|"
     r"signature|sig|auth|authorization|oauth2?|credential|"
-    r"session|cookie|jwt|bearer|otp|code|key)"
+    r"session|cookie|jwt|bearer|otp|code|key|nonce|cnonce)"
     r"\s*[=:]\s*)(?:\"[^\"]*\"|'[^']*'|[^\s&;\"']+)",
     re.IGNORECASE)
 # Nomes fortes para token no caminho (path): /token/<valor>,
@@ -662,17 +688,46 @@ def _regular(caminho):
         return False
 
 
+def _abrir_regular(caminho, flags, modo=0o644):
+    """Abre sem nunca bloquear e confere o tipo pelo fd.
+
+    O_NONBLOCK em toda abertura de caminho conferido: FIFO
+    plantado na corrida conferência→open abre na hora e o fstat
+    reprova antes de qualquer leitura/escrita — não-regular
+    nunca pendura nem é lido/escrito. Devolve (fd, fstat)."""
+    fd = os.open(caminho, flags | getattr(os, "O_NONBLOCK", 0), modo)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
+            raise OSError("not_regular_file")
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd, info
+
+
+def _ler_bytes_limitado(caminho, limite):
+    """Bytes de arquivo regular até o limite, pelo fd conferido."""
+    try:
+        fd, info = _abrir_regular(caminho, os.O_RDONLY)
+    except FileNotFoundError:
+        raise ErroColeta("not_regular_file", caminho)
+    except OSError:
+        raise ErroColeta("not_regular_file", caminho)
+    if info.st_size > limite:
+        os.close(fd)
+        raise ErroColeta("file_too_large", caminho)
+    with os.fdopen(fd, "rb") as f:
+        bruto = f.read(limite + 1)
+    if len(bruto) > limite:
+        raise ErroColeta("file_too_large", caminho)
+    return bruto
+
+
 def _ler_json_limitado(caminho):
     """JSON de arquivo regular até o limite; FIFO/enorme é FALHA
-    sem abrir nem carregar inteiro na memória."""
-    if _regular(caminho) is not True:
-        raise ErroColeta("not_regular_file", caminho)
-    if os.path.getsize(caminho) > LIMITE_BYTES_JSON:
-        raise ErroColeta("file_too_large", caminho)
-    with open(caminho, "rb") as f:
-        bruto = f.read(LIMITE_BYTES_JSON + 1)
-    if len(bruto) > LIMITE_BYTES_JSON:
-        raise ErroColeta("file_too_large", caminho)
+    sem bloquear nem carregar inteiro na memória."""
+    bruto = _ler_bytes_limitado(caminho, LIMITE_BYTES_JSON)
     return json.loads(bruto.decode("utf-8"),
                       object_pairs_hook=_sem_duplicadas)
 
@@ -844,22 +899,48 @@ def sanitizar(texto):
     """Mascara credencial/token em qualquer texto antes de imprimir/gravar.
 
     Família inteira: Authorization com QUALQUER esquema
-    (Basic/Token/Bearer/Digest/... ou sem esquema) mascara o
-    valor, inclusive entre aspas; Bearer/Token soltos idem;
-    nome sensível percent-codificado (%6f%61uth = oauth) é
-    decodificado antes de conferir; senha= e equivalentes
-    (clave/contraseña/passwort/parola/palavra-passe) mascaram.
+    (Digest/Hawk/AWS4/Basic/Token/Bearer/... ou sem esquema,
+    com parâmetros nome=valor) mascara a LINHA INTEIRA depois
+    de "Authorization:"; cabeçalho da família de credencial
+    (Proxy-Authorization, WWW-Authenticate, Cookie, Set-Cookie,
+    X-Api-Key, X-Auth-Token e qualquer nome com segmento
+    sensível) idem; "password:" e equivalentes mascaram a
+    frase inteira até o fim da linha; Bearer/Token soltos
+    mascaram o valor; nome sensível percent-codificado
+    (%6f%61uth = oauth) é decodificado antes de conferir;
+    senha= e equivalentes (clave/contraseña/passwort/parola/
+    palavra-passe) mascaram. Nome sem segmento sensível
+    ("author:", "monkey:") não é mascarado.
     """
     texto = str(texto)
     texto = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^/@\s]+@",
                    r"\1***@", texto)
-    # Authorization: <esquema> <valor> — mascara esquema+valor,
-    # valor entre aspas incluído; sem esquema, mascara o valor.
+    # Cabeçalho de credencial: mascara tudo depois dos dois
+    # pontos até o fim da linha — parâmetros nome=valor de
+    # Digest/Hawk/AWS4 e frase de password incluídos. O nome
+    # precisa ter segmento sensível inteiro (separado por -/_),
+    # para "author:"/"monkey:" ficarem intactos.
+    _segmento = (r"(?:token|secret|password|passwd|pwd|senha|senhas|"
+                 r"clave|contrase(?:n|\u00f1)a|passwort|parola|"
+                 r"auth|authorization|credential|credentials|session|"
+                 r"cookie|key|sig|signature|jwt|bearer|otp|private|"
+                 r"apikey|accesstoken|refreshtoken|idtoken|"
+                 r"clientsecret|privatekey|sessionid|authkey|"
+                 r"oauth2?|nonce|cnonce)")
     texto = re.sub(
-        r"(?i)(authorization\s*:\s*)"
-        r"(?:[A-Za-z][A-Za-z0-9+.-]*\s+)?"
-        r"(?:\"[^\"]*\"|'[^']*'|[^\s,;]+)",
+        r"(?im)(?<![A-Za-z0-9_./-])"
+        r"((?:[A-Za-z0-9]+[-_])*" + _segmento +
+        r"(?:[-_][A-Za-z0-9]+)*\s*:\s*)[^\n]*",
         r"\1***", texto)
+    texto = re.sub(
+        r"(?im)(?<![A-Za-z0-9_./-])(authorization\s*=\s*)[^\n]*",
+        r"\1***", texto)
+    # Esquema com parâmetros solto, sem o nome do cabeçalho:
+    # Digest username="...", response="..." / Hawk id="...", mac=
+    texto = re.sub(
+        r"(?i)\b(digest|hawk|aws4-hmac-sha256)(\s+)"
+        r"[A-Za-z][A-Za-z0-9_-]*=[^\n]*",
+        r"\1\2***", texto)
     texto = re.sub(
         r"(?i)\b(bearer|token)\s+"
         r"(?:\"[^\"]*\"|'[^']*'|[^\s,;]+)",
@@ -896,7 +977,7 @@ def sanitizar(texto):
     texto = _PADRAO_SEGREDO.sub(r"\1***", texto)
     # token no caminho em texto solto: nome forte/<valor>
     texto = re.sub(
-        r"((?:token|secret|password|passwd|pwd|senha|clave|"
+        r"((?<![A-Za-z0-9_-])(?:token|secret|password|passwd|pwd|senha|clave|"
         r"credential|session|cookie|jwt|bearer|otp|auth|"
         r"authorization|oauth2?|api[_-]?key|access[_-]?token|"
         r"refresh[_-]?token|client[_-]?secret|private[_-]?key)/)"
@@ -982,18 +1063,21 @@ class RedirecionamentoValidado(urllib.request.HTTPRedirectHandler):
 
 
 def assinatura_arquivo(caminho):
-    # FIFO/dispositivo/socket/diretório nunca é aberto (abrir FIFO
-    # pendura); arquivo enorme acima do limite declarado é FALHA
-    # sem ler. Symlink para arquivo regular assina o alvo.
-    if _regular(caminho) is not True:
+    # FIFO/dispositivo/socket/diretório nunca bloqueia: abertura
+    # O_NONBLOCK + fstat do fd reprova não-regular antes de ler,
+    # inclusive FIFO plantado na corrida conferência→open.
+    # Arquivo enorme acima do limite declarado é FALHA sem ler.
+    # Symlink para arquivo regular assina o alvo.
+    try:
+        fd, info = _abrir_regular(caminho, os.O_RDONLY)
+    except OSError:
         raise ErroColeta("not_regular_file")
-    if os.path.getsize(caminho) > LIMITE_BYTES_ARQUIVO:
+    if info.st_size > LIMITE_BYTES_ARQUIVO:
+        os.close(fd)
         raise ErroColeta("file_too_large")
     h = hashlib.sha256()
     lidos = 0
-    with open(caminho, "rb") as f:
-        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
-            raise ErroColeta("not_regular_file")
+    with os.fdopen(fd, "rb") as f:
         for bloco in iter(lambda: f.read(65536), b""):
             lidos += len(bloco)
             if lidos > LIMITE_BYTES_ARQUIVO:
@@ -1253,13 +1337,7 @@ def _primeiro_da_config(argv, chave):
         return None, None
     try:
         caminho = _absoluto(caminho_config, os.getcwd())
-        if _regular(caminho) is not True or \
-                os.path.getsize(caminho) > LIMITE_BYTES_JSON:
-            return None, None
-        with open(caminho, "rb") as f:
-            bruto = f.read(LIMITE_BYTES_JSON + 1)
-        if len(bruto) > LIMITE_BYTES_JSON:
-            return None, None
+        bruto = _ler_bytes_limitado(caminho, LIMITE_BYTES_JSON)
         pares = json.loads(bruto.decode("utf-8"),
                            object_pairs_hook=lambda p: p)
         if isinstance(pares, list):
@@ -1364,7 +1442,7 @@ def carimbo(destinos):
             fuso, None)
 
 
-def gravar_atomico(caminho, objeto):
+def gravar_atomico(caminho, objeto, proibidos=None):
     """Grava sem quebrar symlink nem hardlink.
 
     Symlink (inclusive pendurado): o alvo é gravado e o link fica.
@@ -1379,10 +1457,19 @@ def gravar_atomico(caminho, objeto):
     declarado, nunca prometido. No ramo hardlink o inode é o
     mesmo, então dono/ACL/xattr ficam por construção.
     Alvo existente não regular (FIFO/dispositivo/diretório) é
-    FALHA sem abrir.
+    FALHA sem bloquear (O_NONBLOCK + fstat do fd). O alvo do
+    symlink é conferido contra `proibidos` (destinos aprovados/
+    protegidos conhecidos) e contra contenção em pasta proibida
+    (a trava): alvo protegido ou dentro dela é FALHA sem
+    escrever, e a identidade do fd no ramo hardlink é conferida
+    contra os proibidos antes de truncar.
     """
     alvo = os.path.realpath(caminho) if os.path.islink(caminho) \
         else caminho
+    for proibido in proibidos or []:
+        if _mesmo_destino(alvo, proibido) or \
+                _dentro(_real(alvo), _real(proibido)):
+            raise ErroColeta("coincident_destinations", caminho)
     if _regular(alvo) is False:
         raise ErroColeta("not_regular_file", caminho)
     pasta = os.path.dirname(os.path.abspath(alvo))
@@ -1400,8 +1487,25 @@ def gravar_atomico(caminho, objeto):
         except OSError:
             info = None
         if info is not None and info.st_nlink > 1:
-            with open(temporario, "rb") as origem, \
-                    open(alvo, "r+b") as destino:
+            fd_origem, _info_origem = _abrir_regular(
+                temporario, os.O_RDONLY)
+            try:
+                fd_destino, info_destino = _abrir_regular(
+                    alvo, os.O_RDWR | getattr(os, "O_NOFOLLOW", 0))
+            except BaseException:
+                os.close(fd_origem)
+                raise
+            identidades_proibidas = {
+                _identidade(p) for p in proibidos or []}
+            if (info_destino.st_dev, info_destino.st_ino) != \
+                    (info.st_dev, info.st_ino) or \
+                    (info_destino.st_dev, info_destino.st_ino) in \
+                    identidades_proibidas:
+                os.close(fd_origem)
+                os.close(fd_destino)
+                raise ErroColeta("coincident_destinations", caminho)
+            with os.fdopen(fd_origem, "rb") as origem, \
+                    os.fdopen(fd_destino, "r+b") as destino:
                 destino.seek(0)
                 while True:
                     bloco = origem.read(65536)
@@ -1425,6 +1529,11 @@ def gravar_atomico(caminho, objeto):
                                     os.getxattr(alvo, nome_x))
                 except (OSError, AttributeError):
                     pass  # xattr não preservável: limite declarado
+            # Corrida conferência→rename: alvo que existia e
+            # trocou de identidade não é substituído no escuro.
+            if info is not None and _identidade(alvo) != \
+                    (info.st_dev, info.st_ino):
+                raise ErroColeta("coincident_destinations", caminho)
             os.replace(temporario, alvo)
     except Exception:
         try:
@@ -1444,25 +1553,40 @@ class Trava:
         self._parar_heartbeat = threading.Event()
         self._fio_heartbeat = None
         self._inicio = None
-        # Token único de posse: renovar/soltar só com o token
-        # conferido no dono.txt e a identidade do diretório
-        # igual à da aquisição — nunca escrever dono.txt alheio
-        # nem remover trava alheia.
-        self._token = secrets.token_hex(16)
+        # Token único de posse: só é gerado depois de o
+        # diretório da trava existir e só vale depois de o
+        # dono.txt inicial existir (criação exclusiva).
+        # Renovar/soltar só com o token conferido no dono.txt e
+        # as identidades do diretório e do dono.txt iguais às da
+        # aquisição — nunca escrever dono.txt alheio nem remover
+        # trava alheia.
+        self._token = None
         self._identidade_trava = None
+        self._identidade_dono = None
 
     def _posse_conferida(self):
-        if not self.adquirida or os.path.islink(self.caminho):
+        if not self.adquirida or not self._token or \
+                os.path.islink(self.caminho):
             return False
         if _identidade(self.caminho, seguir=False) != \
                 self._identidade_trava:
             return False
         dono = os.path.join(self.caminho, "dono.txt")
+        if os.path.islink(dono):
+            return False
         try:
-            with open(dono, encoding="utf-8") as f:
-                conteudo = f.read()
+            # O_NONBLOCK + fstat: dono.txt trocado por FIFO na
+            # corrida nunca pendura a conferência de posse.
+            fd, info = _abrir_regular(
+                dono, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
         except OSError:
             return False
+        if self._identidade_dono is not None and \
+                (info.st_dev, info.st_ino) != self._identidade_dono:
+            os.close(fd)
+            return False
+        with os.fdopen(fd, "rb") as f:
+            conteudo = f.read(65536).decode("utf-8", "replace")
         return f"token={self._token}" in conteudo.split()
 
     def _gravar_dono(self, primeira=False):
@@ -1475,10 +1599,35 @@ class Trava:
                  f"start={self._inicio} heartbeat={iso} "
                  f"tz={rotulo} token={self._token}\n")
         dono = os.path.join(self.caminho, "dono.txt")
-        fd = os.open(dono, os.O_WRONLY | os.O_CREAT | os.O_TRUNC
-                     | getattr(os, "O_NOFOLLOW", 0), 0o644)
+        if primeira:
+            # Criação exclusiva dentro do diretório recém-criado:
+            # dono.txt já presente é plantado/corrida (hardlink
+            # para protegido incluído) — nunca truncar nem
+            # escrever através; a aquisição falha declarada.
+            fd, info = _abrir_regular(
+                dono, os.O_WRONLY | os.O_CREAT | os.O_EXCL
+                | getattr(os, "O_NOFOLLOW", 0))
+            self._identidade_dono = (info.st_dev, info.st_ino)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(texto)
+                f.flush()
+                os.fsync(f.fileno())
+            return
+        # Renovação sem O_CREAT nem O_TRUNC na abertura: confere
+        # tipo e identidade pelo fd antes de truncar — dono
+        # trocado (FIFO, hardlink plantado, outro inode) nunca é
+        # truncado nem escrito.
+        fd, info = _abrir_regular(
+            dono, os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0))
+        if self._identidade_dono is not None and \
+                (info.st_dev, info.st_ino) != self._identidade_dono:
+            os.close(fd)
+            raise OSError("lock owner identity changed")
         with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.truncate(0)
             f.write(texto)
+            f.flush()
+            os.fsync(f.fileno())
 
     def _renovar_heartbeat(self):
         # Coleta longa (URL lenta, muitos itens) renova o heartbeat
@@ -1510,10 +1659,24 @@ class Trava:
         self.adquirida = True
         self._identidade_trava = _identidade(self.caminho,
                                              seguir=False)
+        # Token só depois de a trava existir; dono inicial por
+        # criação exclusiva. Falha (dono plantado/ilegível):
+        # remove só o próprio diretório se ainda vazio e com a
+        # identidade da aquisição, e falha declarado — nunca
+        # segue sem dono nem trunca o plantado.
+        self._token = secrets.token_hex(16)
         try:
             self._gravar_dono(primeira=True)
         except OSError:
-            pass
+            self.adquirida = False
+            self._token = None
+            if _identidade(self.caminho, seguir=False) == \
+                    self._identidade_trava:
+                try:
+                    os.rmdir(self.caminho)
+                except OSError:
+                    pass  # plantado dentro: evidência fica
+            raise ErroColeta("lock_owner_unwritable", self.caminho)
         self._fio_heartbeat = threading.Thread(
             target=self._renovar_heartbeat, daemon=True)
         self._fio_heartbeat.start()
@@ -1538,10 +1701,26 @@ class Trava:
         self.adquirida = False
         if not posse:
             return
+        # Ordem escrita de soltar: reconferir a identidade do
+        # diretório antes de remover o dono.txt, remover o
+        # dono.txt só com a identidade da aquisição, reconferir
+        # o diretório e só então removê-lo. Divergiu: parar sem
+        # tocar no que restou.
+        dono = os.path.join(self.caminho, "dono.txt")
+        if _identidade(self.caminho, seguir=False) != \
+                self._identidade_trava:
+            return
+        if self._identidade_dono is not None and \
+                _identidade(dono, seguir=False) != \
+                self._identidade_dono:
+            return
         try:
-            os.unlink(os.path.join(self.caminho, "dono.txt"))
+            os.unlink(dono)
         except OSError:
-            pass
+            return
+        if _identidade(self.caminho, seguir=False) != \
+                self._identidade_trava:
+            return
         try:
             os.rmdir(self.caminho)
         except OSError:
@@ -1659,6 +1838,14 @@ def executar(destinos):
             else "restore" if destinos["restabelecer"] else "collect")
     base = destinos["base"]
     pendente_caminho = base + ".pendente.json"
+    _comuns = [destinos["superficies"], destinos["log"],
+               base + ".lock",
+               os.path.join(base + ".lock", "dono.txt"),
+               os.path.abspath(__file__)]
+    if destinos.get("config"):
+        _comuns.append(destinos["config"])
+    proibidos_pendente = _comuns + [base]
+    proibidos_base = _comuns + [pendente_caminho]
     trava = Trava(base, modo, destinos)
     try:
         trava.adquirir()
@@ -1683,7 +1870,8 @@ def executar(destinos):
             if problemas or linhas:
                 try:
                     gravar_atomico(pendente_caminho,
-                                   {"atual": atual, "removidos": removidos})
+                                   {"atual": atual, "removidos": removidos},
+                                   proibidos_pendente)
                 except Exception as exc:
                     print(f"FALHA reason=pending_write_failed "
                           f"detail={_q(_detalhe_excecao(exc))}")
@@ -1702,7 +1890,8 @@ def executar(destinos):
             if problemas:
                 try:
                     gravar_atomico(pendente_caminho,
-                                   {"atual": atual, "removidos": removidos})
+                                   {"atual": atual, "removidos": removidos},
+                                   proibidos_pendente)
                 except Exception as exc:
                     print(f"FALHA reason=pending_write_failed "
                           f"detail={_q(_detalhe_excecao(exc))}")
@@ -1737,7 +1926,8 @@ def executar(destinos):
                     or sorted(pendente["removidos"]) != sorted(removidos)):
                 try:
                     gravar_atomico(pendente_caminho,
-                                   {"atual": atual, "removidos": removidos})
+                                   {"atual": atual, "removidos": removidos},
+                                   proibidos_pendente)
                 except Exception as exc:
                     print(f"FALHA reason=pending_write_failed "
                           f"detail={_q(_detalhe_excecao(exc))}")
@@ -1746,7 +1936,7 @@ def executar(destinos):
                 print(_linha_novidade("changed_since_pending"))
                 return 2
             try:
-                gravar_atomico(base, atual)
+                gravar_atomico(base, atual, proibidos_base)
                 if os.path.exists(pendente_caminho):
                     os.unlink(pendente_caminho)
             except Exception as exc:
@@ -1778,7 +1968,7 @@ def executar(destinos):
                     if k not in proprios]
         if absorvidos:
             try:
-                gravar_atomico(base, nova_base)
+                gravar_atomico(base, nova_base, proibidos_base)
             except Exception as exc:
                 print(f"FALHA reason=baseline_write_failed "
                       f"detail={_q(_detalhe_excecao(exc))}")
@@ -1791,7 +1981,8 @@ def executar(destinos):
                     pendente_caminho,
                     {"atual": restantes,
                      "removidos": [r for r in removidos
-                                   if r not in proprios]})
+                                   if r not in proprios]},
+                    proibidos_pendente)
             except Exception as exc:
                 print(f"FALHA reason=pending_write_failed "
                       f"detail={_q(_detalhe_excecao(exc))}")
@@ -1892,13 +2083,7 @@ def _config_com_duplicada(argv):
         return False
     try:
         caminho = _absoluto(caminho_config, os.getcwd())
-        if _regular(caminho) is not True or \
-                os.path.getsize(caminho) > LIMITE_BYTES_JSON:
-            return False
-        with open(caminho, "rb") as f:
-            bruto = f.read(LIMITE_BYTES_JSON + 1)
-        if len(bruto) > LIMITE_BYTES_JSON:
-            return False
+        bruto = _ler_bytes_limitado(caminho, LIMITE_BYTES_JSON)
         duplicada = []
 
         def _pares(pares):
@@ -2021,16 +2206,20 @@ def _falha_log_antes(destinos):
     return None
 
 
-def _escrever_log(log, linha):
-    """Acrescenta UMA linha ao log sem corrida de symlink e sem
-    intercalar com outro processo.
+def _escrever_log(log, linha, protegidos=None):
+    """Acrescenta UMA linha ao log sem corrida de symlink/hardlink
+    e sem intercalar com outro processo.
 
     Symlink para destino não protegido é seguido pelo alvo
-    conferido: abre o alvo real com O_NOFOLLOW e confere a
-    identidade (dev+inode) do fd contra a do alvo antes de
-    escrever — troca conferência→open vira FALHA, nunca escrita
-    no destino trocado. Arquivo comum/inexistente: O_NOFOLLOW
-    (symlink plantado na corrida falha, não é seguido).
+    conferido: abre o alvo real com O_NOFOLLOW|O_NONBLOCK e
+    confere a identidade (dev+inode) do fd, depois de abrir e
+    antes de escrever, contra a do alvo e contra a identidade
+    de TODOS os protegidos — hardlink de protegido plantado na
+    corrida conferência→open (inclusive alvo de symlink
+    pendurado que vira hardlink) vira FALHA sem nenhuma linha
+    no protegido. Arquivo comum/inexistente: O_NOFOLLOW
+    (symlink plantado na corrida falha, não é seguido) e
+    O_NONBLOCK + fstat (FIFO plantado nunca pendura).
     O_APPEND + uma única escrita da linha inteira: linhas de
     processos concorrentes não se intercalam.
     """
@@ -2038,14 +2227,19 @@ def _escrever_log(log, linha):
     identidade_antes = _identidade(alvo)
     flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | \
         getattr(os, "O_NOFOLLOW", 0)
-    fd = os.open(alvo, flags, 0o644)
+    fd, info = _abrir_regular(alvo, flags)
     try:
-        info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode):
-            raise OSError("log not regular")
         if identidade_antes is not None and \
                 (info.st_dev, info.st_ino) != identidade_antes:
             raise OSError("log identity changed")
+        identidades_protegidas = set()
+        for protegido in protegidos or []:
+            for seguir in (True, False):
+                identidade = _identidade(protegido, seguir=seguir)
+                if identidade is not None:
+                    identidades_protegidas.add(identidade)
+        if (info.st_dev, info.st_ino) in identidades_protegidas:
+            raise OSError("log protected identity")
         dados = linha.encode("utf-8")
         escritos = os.write(fd, dados)
         if escritos != len(dados):
@@ -2135,7 +2329,8 @@ def main(argv=None):
                 destinos or {"fuso": extrair_fuso(argv)})
             _escrever_log(log, f"{iso} tz={rotulo} mode={modo} "
                           f"exit={codigo} "
-                          f"output={texto.strip()!r}\n")
+                          f"output={texto.strip()!r}\n",
+                          protegidos)
         except Exception as exc:
             print(f"FALHA reason=log_write_failed "
                   f"detail={_q(_detalhe_excecao(exc))}")
