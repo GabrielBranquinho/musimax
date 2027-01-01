@@ -58,8 +58,9 @@ da instalação (README, partes A/B); nenhum fica órfão:
                             todos os arquivos governantes, sem remissão.
   {{EXCECOES_ADICIONAIS}} — adicionais B18 com o texto exato, ou
                             "nenhuma adicional" escrito por extenso só
-                            com B18 aprovado em branco (não aprovado:
-                            seção pendente nomeada, nunca essa frase).
+                            com A2 aprovado e B18 aprovado em branco
+                            (sem A2 ou B18 não aprovado: seção
+                            pendente nomeada, nunca essa frase).
   {{PASTAS_PROTEGIDAS}}   — A6/B16; "nenhuma declarada" só com os dois explícitos:
                             A6 aprovado e B16 aprovado em branco (um só
                             dos dois, ou qualquer um não aprovado: seção

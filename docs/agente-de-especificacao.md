@@ -256,7 +256,7 @@ longos. Loop sem limite definido antes é só retrabalho com nome bonito.
   índice, fichas, outbox, Detail Files e os 4 docs de `metodo/`), sem
   remissão no lugar do texto:
   ‹EXCECOES_APROVADAS› (padrão sem correção: (1) gastar qualquer valor; (2) comercial, proposta ou sensível; (3) excluir ou cancelar; (4) falar por você fora do texto aprovado; (5) tornar público o que é privado; (6) reescrever histórico — instrução de preenchimento, não texto instalado: na instalação esta parentética inteira sai sempre, aprovada, corrigida ou rejeitada qualquer exceção; fica só a lista final renumerada com a contagem dela, e exceção rejeitada/corrigida nunca sobrevive aqui nem como exemplo).
-  Adicionais: ‹EXCECOES_ADICIONAIS› ("nenhuma adicional" só com B18 aprovado em branco (não aprovado: seção pendente nomeada), escrito
+  Adicionais: ‹EXCECOES_ADICIONAIS› ("nenhuma adicional" só com A2 aprovado e B18 aprovado em branco (sem A2 ou B18 não aprovado: seção pendente nomeada, nunca essa frase), escrito
   assim). Pastas protegidas: ‹PASTAS_PROTEGIDAS› ("nenhuma declarada" só
   com A6/B16 aprovado em branco (não aprovado: seção pendente
   nomeada, nunca essa frase), escrito assim). Na precedência, exceção aprovada e pasta

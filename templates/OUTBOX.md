@@ -6,8 +6,9 @@ instalação (padrão ~/workspace/musimax-estado/outbox.md; caminho
 corrigido no bloco substitui o padrão). É o registro de intenções de
 efeito externo que não pode duplicar nem sumir (publicar, responder,
 candidatar, enviar). Preencha {{EXCECOES_APROVADAS}} (lista final
-aprovada A2/B18, renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma adicional" só com B18 aprovado em
-branco (não aprovado: seção pendente nomeada, nunca essa frase)) e {{PASTAS_PROTEGIDAS}} ("nenhuma declarada" só com os dois explícitos: A6 aprovado e B16 aprovado em branco (um só dos dois, ou qualquer um não aprovado: seção pendente nomeada, nunca essa frase) (não aprovado: seção pendente nomeada, nunca essa frase)) com
+aprovada A2/B18, renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma adicional" só com A2 aprovado e
+B18 aprovado em branco (sem A2 ou B18 não aprovado: seção pendente
+nomeada, nunca essa frase)) e {{PASTAS_PROTEGIDAS}} ("nenhuma declarada" só com os dois explícitos: A6 aprovado e B16 aprovado em branco (um só dos dois, ou qualquer um não aprovado: seção pendente nomeada, nunca essa frase) (não aprovado: seção pendente nomeada, nunca essa frase)) com
 o mesmo texto de todos os arquivos governantes. Arquivo GOVERNANTE:
 a linha de exemplo fictício abaixo é apagada na instalação, sempre.
 Apague este bloco da cópia.
@@ -49,7 +50,7 @@ intenção: não cria segunda linha nem segundo efeito; quem encontra a
 chave lê o estado dela e segue a recuperação, não executa de novo.
 Repetição legítima só com discriminador novo (janela de repetição
 aprovada registrada na ficha/CONFIG, vencida, gera o discriminador da
-janela); sem discriminador novo, mesma intenção para sempre. Célula de tabela escapa, nesta ordem: barra invertida como `\\`, barra vertical como `\|`, crase como `\``, colchetes como `\[` e `\]`, parênteses sempre como `\(` e `\)` (sem julgamento de se formariam link), exclamação sempre como `\!` e ênfase literal como `\*`, `\_` e `\~` (dado literal em célula nunca vira link, imagem nem ênfase), quebra de linha como `<br>` e `<`, `>` e `&` como entidade (`&lt;`, `&gt;`, `&amp;`) quando não é HTML pretendido, com a contagem de colunas conferida na leitura de volta.
+janela); sem discriminador novo, mesma intenção para sempre. Célula de tabela escapa, nesta ordem: barra invertida como `\\`, barra vertical como `\|`, crase como `` \` ``, colchetes como `\[` e `\]`, parênteses sempre como `\(` e `\)` (sem julgamento de se formariam link), exclamação sempre como `\!` e ênfase literal como `\*`, `\_` e `\~` (dado literal em célula nunca vira link, imagem nem ênfase), quebra de linha como `<br>` e `<`, `>` e `&` como entidade (`&lt;`, `&gt;`, `&amp;`) quando não é HTML pretendido, com a contagem de colunas conferida na leitura de volta.
 
 **Reivindicação com exclusividade (um executor por linha).**
 1. Antes de adquirir, confira se existe qualquer

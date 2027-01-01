@@ -18,7 +18,7 @@ data não informada", sem presumir); superfícies/regras "nenhuma
 registrada" (regras: "nenhuma registrada além das regras gerais e
 das exceções aprovadas"); onde mora/fonte padrão A7 escrito como
 padrão. Preencha {{EXCECOES_APROVADAS}} (lista final A2/B18
-renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma adicional" só com B18 aprovado em branco (B18 não aprovado: seção pendente nomeada, nunca essa frase)) e
+renumerada), {{EXCECOES_ADICIONAIS}} (ou "nenhuma adicional" só com A2 aprovado e B18 aprovado em branco (sem A2 ou B18 não aprovado: seção pendente nomeada, nunca essa frase)) e
 {{PASTAS_PROTEGIDAS}} ("nenhuma declarada" só com os dois explícitos: A6 aprovado e B16 aprovado em branco (um só dos dois, ou qualquer um não aprovado: seção pendente nomeada, nunca essa frase) (não aprovado: seção pendente nomeada, nunca essa frase)) com o mesmo texto
 de todos os arquivos governantes. Arquivo GOVERNANTE e monitorado:
 exemplo fictício é apagado na instalação, e quem escreve aqui

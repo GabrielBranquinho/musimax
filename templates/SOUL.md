@@ -45,7 +45,7 @@ da instalação (README, partes A/B); nenhum fica órfão:
                           pelo número + adicionais B18), renumerada, com
                           a contagem dela; o mesmo texto em todos os
                           arquivos governantes, sem remissão.
-  {{EXCECOES_ADICIONAIS}}— adicionais B18, ou "nenhuma adicional" só com B18 aprovado em branco (B18 não aprovado: seção pendente nomeada, nunca essa frase).
+  {{EXCECOES_ADICIONAIS}}— adicionais B18, ou "nenhuma adicional" só com A2 aprovado e B18 aprovado em branco (sem A2 ou B18 não aprovado: seção pendente nomeada, nunca essa frase).
   {{CANAL_DAS_ROTINAS}} — A8; padrão: chat da instalação.
 
   Arquivo GOVERNANTE: exemplo fictício neste template (inclusive o de
