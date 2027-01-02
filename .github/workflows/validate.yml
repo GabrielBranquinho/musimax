@@ -1,0 +1,118 @@
+# Validação deste repositório público (produto ou perfil).
+#
+# Este workflow é idêntico nos repositórios de produto e no de
+# perfil: em todo push e pull request, sem filtro de caminhos,
+# roda o validador do repositório (stdlib Python 3.12, sem
+# dependências), compila o Python que existir e roda os testes
+# unittest que existirem. Uma vez por semana, mesmo sem push, o
+# job de links externos roda de novo: link externo apodrece
+# sozinho, sem ninguém tocar no repositório.
+#
+# O validador (scripts/validar_repo.py, idêntico entre os
+# repositórios) confere frontmatter das skills, links internos e
+# âncoras em todo .md, padrões proibidos, paridade estrutural
+# entre idiomas, cópia em skills/<nome>/ por hash contra a
+# SKILL.md da raiz e código de convite uma vez por vitrine.
+# O job links-externos confere com Lychee as URLs externas dos
+# .md da raiz (vitrines, skills e instalação). Fora, declarado:
+# subpastas de documentação/exemplo, domínio de exemplo fictício
+# (exemplo.invalid, example.com, exemplo.com), placeholder
+# https://... e LinkedIn, que bloqueia robô e responderia erro
+# sem o link estar quebrado.
+#
+# Higiene: permissão só de leitura e actions fixadas por SHA de
+# commit (versão no comentário), em vez de tag mutável.
+
+name: Validar repositório
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Segunda-feira 12:00 UTC: link externo apodrece sem push.
+    - cron: "0 12 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Validar repositório
+        run: python3 scripts/validar_repo.py --check
+
+      - name: Compilar Python do repositório
+        run: |
+          python3 - <<'PY'
+          import os, py_compile
+          from pathlib import Path
+          arquivos = [
+              p for p in Path(".").rglob("*.py")
+              if ".git" not in p.parts
+          ]
+          for arquivo in arquivos:
+              py_compile.compile(
+                  arquivo,
+                  cfile="/tmp/" + arquivo.name + ".pyc",
+                  doraise=True,
+              )
+          print(f"{len(arquivos)} arquivo(s) Python compilado(s).")
+          PY
+
+      - name: Testes unittest, quando existirem
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+          pastas = sorted({
+              p.parent for p in Path(".").rglob("test_*.py")
+              if ".git" not in p.parts
+          })
+          if not pastas:
+              print("Sem testes unittest neste repositório.")
+          for pasta in pastas:
+              print(f"Testes em {pasta}:")
+              resultado = subprocess.run(
+                  [sys.executable, "-m", "unittest", "discover",
+                   "-s", str(pasta), "-p", "test_*.py", "-v"]
+              )
+              if resultado.returncode != 0:
+                  sys.exit(resultado.returncode)
+          PY
+
+  links-externos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Conferir links externos das vitrines (Lychee)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: >-
+            --no-progress --max-retries 3 --timeout 20
+            --exclude 'linkedin\.com'
+            --exclude 'exemplo\.invalid'
+            --exclude 'example\.com'
+            --exclude 'exemplo\.com'
+            --exclude 'https://\.\.\.'
+            '*.md'
